@@ -1,0 +1,140 @@
+[
+  {
+    "page": 3,
+    "file": "products/red-coated-work-gloves.webp",
+    "product": "RED COATED WORK GLOVES",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 3,
+    "file": "products/blue-coated-work-gloves.webp",
+    "product": "BLUE COATED WORK GLOVES",
+    "note": "cropped from page render (no extracted image)"
+  },
+  {
+    "page": 3,
+    "file": "products/white-cotton-work-gloves.webp",
+    "product": "WHITE COTTON WORK GLOVES",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 4,
+    "file": "products/heavy-rubber-gloves-pink.webp",
+    "product": "HEAVY-DUTY RUBBER GLOVES (Pink)",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 4,
+    "file": "products/heavy-rubber-gloves-orange.webp",
+    "product": "HEAVY-DUTY RUBBER GLOVES (Orange)",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 5,
+    "file": "products/showa-atlas-451.webp",
+    "product": "SHOWA ATLAS 451",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 5,
+    "file": "products/showa-atlas-300-blue.webp",
+    "product": "SHOWA ATLAS 300 (Blue)",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 5,
+    "file": "products/showa-atlas-300-black.webp",
+    "product": "SHOWA ATLAS 300 (Black)",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 6,
+    "file": "products/shamrock-latex-gloves.webp",
+    "product": "SHAMROCK 5-MIL EXAMINATION LATEX GLOVES",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 6,
+    "file": "products/emerald-vinyl-gloves.webp",
+    "product": "EMERALD 4-MIL VINYL GLOVES",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 6,
+    "file": "products/emerald-nitrile-3mil.webp",
+    "product": "EMERALD 3-MIL NITRILE GLOVES",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 7,
+    "file": "products/emerald-nitrile-6mil.webp",
+    "product": "EMERALD 6-MIL NITRILE GLOVES",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 7,
+    "file": "products/total-max-15mil.webp",
+    "product": "TOTAL MAX 15-MIL HIGH RISK GLOVES",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 8,
+    "file": "products/blue-poly-tarp.webp",
+    "product": "BLUE POLY TARP",
+    "note": "extracted from PDF"
+  },
+  {
+    "page": 8,
+    "file": "products/tarp-application-1.webp",
+    "product": "BLUE POLY TARP",
+    "note": "extracted from PDF - tarp covering a truck load"
+  },
+  {
+    "page": 8,
+    "file": "products/tarp-application-2.webp",
+    "product": "BLUE POLY TARP",
+    "note": "extracted from PDF - tarp used as a shelter"
+  },
+  {
+    "page": 8,
+    "file": "products/tarp-application-3.webp",
+    "product": "BLUE POLY TARP",
+    "note": "extracted from PDF - tarp covering firewood"
+  },
+  {
+    "page": 9,
+    "file": "products/sandbag.webp",
+    "product": "SANDBAG",
+    "note": "cropped from page render - pair of bags"
+  },
+  {
+    "page": 9,
+    "file": "products/sandbag-single.webp",
+    "product": "SANDBAG",
+    "note": "extracted from PDF - single bag"
+  },
+  {
+    "page": 10,
+    "file": "products/stretch-film.webp",
+    "product": "SIGMA STRETCH FILM",
+    "note": "cropped from page render"
+  },
+  {
+    "page": 16,
+    "file": "contact.webp",
+    "product": "Worker wearing white / red-dipped gloves",
+    "note": "extracted - same photo as the p16 hero (p16 placement is clipped by the dark diagonal panel)"
+  },
+  {
+    "page": 1,
+    "file": "logo.webp",
+    "product": "MOONGOON CORPORATION logo",
+    "note": "cropped from cover render (img-p01-01 is a photo, not the logo)"
+  },
+  {
+    "page": 1,
+    "file": "hero.webp",
+    "product": "Cover hero - worker in white/red-dipped gloves",
+    "note": "extracted - cover hero photo (img-p01-00 turned out to be the striped page background)"
+  }
+]

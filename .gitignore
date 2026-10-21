@@ -39,11 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# PDF extraction scratch (regenerable from the source catalog, not part of the site)
-/_pdf_images/
-/_pdf_pages/
-/_pdf_maps/
-
-# source catalog PDF (binary source material, not code)
-/cube7788 Catalog.pdf
