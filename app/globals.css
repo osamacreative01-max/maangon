@@ -12,6 +12,16 @@
   --accent-red: #e0262e; /* small red accent */
 }
 
+@theme {
+  /* Desktop layout width. Tailwind's stock `--container-7xl` is 80rem
+     (1280px), which left ~320px of empty gutter on each side of a 1920px
+     monitor. Every layout wrapper in this site is `mx-auto max-w-7xl px-4`,
+     so raising this one token widens header, footer, hero and all page
+     sections at once. 1800px runs nearly edge-to-edge on 1080p/1440p/4K
+     while keeping line lengths sane on ultra-wide screens. */
+  --container-7xl: 1800px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -28,6 +38,15 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+}
+
+/* Layout containers are `mx-auto max-w-7xl px-4` on every page. Now that the
+   container can stretch to 1800px, a flat 16px gutter would look cramped on
+   large monitors — scale the side padding with the viewport instead
+   (16px on phones → 32px on desktop). Declared outside `@layer` on purpose:
+   it must win over the `px-4` utility. */
+.max-w-7xl {
+  padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 /* Headings: 800/900 weight, tight tracking (catalog display type). */

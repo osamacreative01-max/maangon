@@ -204,7 +204,7 @@ export default function Home() {
                   className="group relative block h-full overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-[0_18px_40px_-16px_rgba(35,31,32,0.3)]"
                 >
                   <span className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100" />
-                  <div className="stripe-bg relative h-64 overflow-hidden">
+                  <div className="stripe-bg relative h-72 overflow-hidden xl:h-96">
                     {c.image && (
                       <Image
                         src={c.image}
@@ -291,8 +291,21 @@ export default function Home() {
 
       {/* 8. CTA banner (catalog back-cover style) */}
       <section className="panel-bg relative overflow-hidden py-16 text-white">
-        <span className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
-        <div className="mx-auto max-w-7xl px-4 text-center">
+        {/* Background image with dark overlay for readability */}
+        <Image
+          src="/images/hero-jobsite.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          aria-hidden
+        />
+        <span
+          className="absolute inset-0 bg-panel/85"
+          aria-hidden
+        />
+        <span className="absolute inset-x-0 top-0 z-10 h-1.5 bg-brand" aria-hidden />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center">
           <Reveal>
             <h2 className="text-3xl font-black md:text-4xl">
               Wholesale &amp; Bulk Orders <span className="text-accent">Welcome</span>

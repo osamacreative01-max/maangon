@@ -78,13 +78,13 @@ export default function Header() {
               alt={`${siteConfig.company} logo`}
               width={194}
               height={50}
-              className={`w-auto transition-all duration-300 ${scrolled ? "h-9" : "h-11"}`}
+              className={`w-auto transition-all duration-300 ${scrolled ? "h-11" : "h-14"}`}
               priority
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold" aria-label="Main">
+          <nav className="hidden lg:flex items-center gap-1 text-base font-semibold" aria-label="Main">
             {NAV.map((link) =>
               link.mega ? (
                 <div key={link.href} className="relative" onMouseEnter={() => setMegaOpen(true)}>
@@ -116,7 +116,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative inline-flex items-center gap-2 rounded border border-zinc-300 px-3 py-2 text-sm font-semibold hover:border-brand transition-colors"
+              className="relative inline-flex items-center gap-2 rounded border border-zinc-300 px-3.5 py-2 text-base font-semibold hover:border-brand transition-colors"
               aria-label={`Quote list, ${count} item${count === 1 ? "" : "s"}`}
             >
               <ClipboardList size={18} />
@@ -131,7 +131,7 @@ export default function Header() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-black font-semibold px-4 py-2 rounded transition-colors text-sm"
+              className="hidden sm:inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-black font-semibold px-4 py-2 rounded transition-colors text-base"
             >
               Request a Quote
             </Link>
@@ -160,12 +160,12 @@ export default function Header() {
               <p className="text-xs font-bold uppercase tracking-widest text-brand-dark mb-4">
                 Product Categories
               </p>
-              <div className="grid grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-1">
+              <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-1">
                 {CATEGORIES.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/category/${c.slug}`}
-                    className="rounded px-2 py-1.5 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-brand-dark transition-colors"
+                    className="rounded px-2 py-1.5 text-base text-zinc-700 hover:bg-zinc-100 hover:text-brand-dark transition-colors"
                     onClick={() => setMegaOpen(false)}
                   >
                     {c.name}
@@ -187,7 +187,7 @@ export default function Header() {
           />
           <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-              <Image src="/logo.webp" alt={`${siteConfig.company} logo`} width={140} height={36} className="h-9 w-auto" />
+              <Image src="/logo.webp" alt={`${siteConfig.company} logo`} width={160} height={42} className="h-10 w-auto" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -197,7 +197,7 @@ export default function Header() {
                 <X size={18} />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-4 py-4 text-sm font-semibold" aria-label="Mobile">
+            <nav className="flex-1 overflow-y-auto px-4 py-4 text-base font-semibold" aria-label="Mobile">
               {NAV.filter((l) => !l.mega).map((link) => (
                 <Link
                   key={link.href}
