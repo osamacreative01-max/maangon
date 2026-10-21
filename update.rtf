@@ -1,0 +1,215 @@
+{\rtf1\ansi\deff0\nouicompat{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset1 Segoe UI Symbol;}}
+{\colortbl ;\red0\green0\blue255;}
+{\*\generator Riched20 10.0.19041}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9 # ROLE & GOAL\par
+You are a senior Next.js (App Router) + UI engineer. Upgrade my existing website for MOONGOON CORPORATION, a US-based importer and supplier of industrial work gloves and safety supplies serving B2B/wholesale buyers (distributors, retailers, contractors, industrial buyers). The site currently runs locally. Restructure and polish it so its sections, navigation and animations follow the reference site {{\field{\*\fldinst{HYPERLINK https://www.karachisafetypro.com/ }}{\fldrslt{https://www.karachisafetypro.com/\ul0\cf0}}}}\f0\fs22 , but with Moongoon's own brand, content and honest claims.\par
+Content source: the attached catalog PDF plus the DATA APPENDIX at the end of this prompt.\par
+\par
+# 0. RULES BEFORE YOU CODE\par
+1. Audit the existing project first (routes, components, styling, package versions). Reply with a short plan, then work phase by phase (see section 11). Reuse what already works. Keep the current Next.js version.\par
+2. Take from the reference: structure, UX patterns, animation feel. Do NOT copy its text, images, logo, colors, certifications, stats, or claims.\par
+3. Content integrity: Moongoon is an IMPORTER/SUPPLIER. Never write "manufacturer", never mention Pakistan, and never invent stats, years in business, client counts, testimonials, certifications (no CE/FDA/ANSI claims), prices or lead times. Prices are not shown; the catalog says "Call for pricing", so the whole site runs on a Request-a-Quote model. If data is missing, show "Contact us" or hide the element. Add `// TODO confirm with client` comments where needed.\par
+4. Keep item numbers exactly as in the appendix. Apply the spelling corrections listed in the appendix.\par
+\par
+# 1. BRAND & DESIGN SYSTEM (match the printed catalog)\par
+- Colors (approximate, sample exact values from the logo file): charcoal #231F20, orange #F8A51B, off-white #F7F7F8, small red accent #E0262E. Expose as CSS variables/Tailwind tokens.\par
+- Contrast: never put small text in orange on white. Use charcoal text on orange fills; orange text only for large bold headings (24px+).\par
+- Typography via next/font: Montserrat (headings 800/900, tight tracking; body 400/500).\par
+- Catalog design language to reuse:\par
+  - Two-tone headings (first words charcoal, last word(s) orange), e.g. "PRODUCT / CATALOG".\par
+  - Diagonal clip-path section dividers.\par
+  - Rounded cards alternating dark-filled and orange-outlined.\par
+  - Slanted orange "MADE IN VIETNAM / KOREA" origin tags.\par
+  - Faint diagonal-stripe light background texture.\par
+- Tone: confident, short, B2B.\par
+\par
+# 2. TECH STACK\par
+Next.js App Router + TypeScript + Tailwind, Framer Motion, lucide-react, next/image (WebP/AVIF), react-hook-form + zod, Zustand (quote list). No heavy extra libraries. Targets: Lighthouse mobile 90+, CLS ~0, animate only transform/opacity, and honor `prefers-reduced-motion` everywhere.\par
+\par
+# 3. SITEMAP\par
+/ , /products (all, with search/filter), /category/[slug], /product/[slug], /about, /certifications (includes Glove Sizing Guide), /contact (Request a Quote), /quote (Quote List + form), sitemap.xml, robots.txt, custom 404.\par
+No login/account for now; the Quote List replaces it.\par
+Use generateStaticParams for category and product pages.\par
+\par
+# 4. GLOBAL COMPONENTS\par
+- **Header:** sticky; shrinks and gets backdrop-blur on scroll. Links: Home, Products (mega-menu), About, Certifications, Contact. Right side: orange "Request a Quote" button with a live badge showing the quote-list count. The mega-menu lists all categories in 3-4 columns, opens on hover/focus with a fade+slide, and is keyboard accessible. Mobile: slide-in drawer with a Products accordion.\par
+- **Footer:** logo, short blurb (from About copy), Navigation, Top Categories (6), contact block (T/C/F/E, hours, address from siteConfig), certification logos, dynamic copyright year.\par
+- **Floating actions:** bottom-right "Request Quote" and "Call" buttons. Add WhatsApp only if the client confirms a number (config flag).\par
+- **`<Reveal>` utility:** fade-up on scroll-in, once, with stagger support.\par
+\par
+# 5. HOMEPAGE (in this order)\par
+1. **Hero slider (5 slides).** Full-viewport, dark left-to-right gradient overlay for text legibility. Each slide has eyebrow, animated headline, one-line subtext, CTAs ("Explore Products" scrolls to #categories, "Request a Quote").\par
+   Slides: (a) Industrial Work Gloves, (b) Disposable Gloves: Nitrile, Vinyl & Latex, (c) Hi-Vis Workwear & Winter Apparel, (d) Boots, Rainwear & Site Safety, (e) Tarps, Sandbags & Packaging.\par
+   Behavior:\par
+   - Background crossfade (1s) plus Ken Burns zoom (scale 1.08 to 1 over ~8s).\par
+   - Headline animation: split into words, each word in an overflow-hidden mask, inner span y:110% to 0 with opacity, stagger 0.08s, 0.7s, ease [0.22,1,0.36,1]. The highlighted word is orange with an underline sweeping scaleX 0 to 1 after ~0.6s. Exit is a short fade-up.\par
+   - Autoplay 6s with progress-bar indicators that fill per slide, arrows on desktop, swipe on mobile, and pause on hover/focus plus an explicit pause button.\par
+   - A bouncing "Scroll" indicator.\par
+   - First slide image `priority`.\par
+   - ARIA carousel semantics.\par
+   - Reduced motion: no autoplay and no zoom.\par
+2. **Marquee strip:** category names separated by orange \f1\u9733?\f0 , CSS keyframes infinite loop (~30s), duplicated list (aria-hidden copy), pause on hover, edge-fade mask.\par
+3. **About ("Your Trusted Partner in Industrial Work Gloves"):** 2 columns. Image with diagonal clip and a floating badge on the left. On the right, eyebrow, two-tone H2, the catalog About paragraphs, and 4 value cards (Quality Products, Customer Focus, Global Supply, Sustainable Practices; text from the catalog). Below, a count-up stats row (1.8s easeOut, triggers once on view). Stats come from `siteConfig.stats`: totalProducts and totalCategories are computed from data. Show years/clients/countries ONLY if the client provides them, otherwise hide.\par
+4. **Popular Picks** (do not call them "Bestsellers" unless the client confirms): auto-scrolling, pausable, draggable product-card carousel driven by a `featured` flag.\par
+5. **Product Categories (id="categories"):** grid of all 13 category cards (4 cols desktop, 2 tablet, 1-2 mobile). Each shows image, name, product count. Hover: lift, image zoom, orange bottom-border sweep, arrow. Staggered reveal.\par
+6. **Featured Gear:** 6 products plus "View All Products".\par
+7. **How Wholesale Ordering Works:** 3 steps (Browse, Add to Quote List, Get your custom quote).\par
+8. **CTA banner:** "Wholesale & Bulk Orders Welcome" (diagonal charcoal block with orange line, like the catalog back cover). Buttons: Call 201-814-0813 and Request a Quote.\par
+\par
+# 6. CATEGORY PAGE\par
+- Hero banner (charcoal diagonal, category image, breadcrumb, two-tone title, short description, "N Products" badge).\par
+- Left sticky "Collections" sidebar listing all categories with the active one highlighted (horizontal scroll chips on mobile).\par
+- Top bar: client-side search (name/SKU), sort (Default, Name A-Z, Item No.), filter chips (Origin and tags: Hi-Vis, Winter, Disposable).\par
+- Product grid with staggered reveal.\par
+- Bottom CTA "Ready to order \{category\}?"\par
+\par
+# 7. PRODUCT PAGE\par
+- Breadcrumb, previous/next product in the category.\par
+- Gallery: main image with click-to-zoom lightbox plus thumbnails.\par
+- Title, short description, badges built ONLY from data (e.g., "Made in Korea", "ISO 9001 Certified" where the catalog states it).\par
+- **Variants table or color swatches:** Item No., Size, Packaging, Origin, quantity input, "Add to Quote" per row.\par
+- **Tabs:** Specifications, Features & Applications, Packaging & Ordering (packaging from data; ordering = "Call for pricing. Wholesale and bulk orders welcome.").\par
+- CTAs: Request a Quote, Call, More in \{category\}.\par
+- Related products, bottom CTA banner.\par
+- Glove products show a link/modal for the Sizing Guide (S 7", M 8", L 9", XL 10"; measure around the widest part of the palm).\par
+\par
+# 8. QUOTE FLOW & CONTACT\par
+- Quote List in Zustand + localStorage, with a header drawer and the /quote page (edit quantity/size, remove items).\par
+- Form fields: name, company, email, phone, state/country, business type (Distributor / Retailer / Contractor / Industrial buyer / Other), message.\par
+- Route handler `/api/quote`: zod validation, honeypot field, simple rate limit, email via Resend or Nodemailer. Env: RESEND_API_KEY, QUOTE_TO_EMAIL=sales@moongooncorp.com. Success and error states.\par
+- /contact: same form plus phones, email, hours, address, and a Google Maps link (no API key).\par
+\par
+# 9. ABOUT & CERTIFICATIONS\par
+- /about: expanded version of the catalog About copy plus value cards.\par
+- /certifications: show only certifications stated in the catalog (ISO 9001:2015 and JAS-ANZ), labelled accurately as relating to the Heavy-Duty Rubber Gloves (Korea) line. Leave a clearly marked TODO slot for more. Include the Glove Sizing Guide here.\par
+\par
+# 10. SEO, A11Y, PERFORMANCE\par
+- generateMetadata per page, OG tags, canonical URLs, sitemap.ts, robots.ts.\par
+- JSON-LD: Organization (name, address, telephone, email, url), Product (no price/offers), BreadcrumbList.\par
+- Alt text for all images, visible focus states, keyboard-friendly menus/carousels.\par
+- Images: a `ProductImage` component expects `/public/images/products/\{SKU or slug\}.webp` and falls back to a branded placeholder if missing (I will supply cropped catalog images). Hero images go in `/public/images/hero/`.\par
+\par
+# 11. PHASES (build + lint after each, then give me a short summary)\par
+1. Data layer (`/data/products.ts`, `siteConfig`), design tokens, layout, header/footer.\par
+2. Homepage sections and animations.\par
+3. Category and product pages.\par
+4. Quote list, /quote, /contact, API route.\par
+5. About, Certifications, Sizing Guide, SEO, performance pass.\par
+6. (Optional) Rule-based FAQ chat widget with quick-reply chips (What do you supply? / Wholesale & pricing / Request a quote / Contact & hours), answers from siteConfig, no external API.\par
+Finish with a README (env vars, how to add a product or category).\par
+\par
+# DATA APPENDIX\par
+siteConfig:\par
+- Company: Moongoon Corporation. Tagline: "Industrial Work Gloves"\par
+- T 201-814-0813 | C 201-240-1838 | F 201-814-0814\par
+- sales@moongooncorp.com | {{\field{\*\fldinst{HYPERLINK www.moongooncorp.com }}{\fldrslt{www.moongooncorp.com\ul0\cf0}}}}\f0\fs22\par
+- Hours: Monday-Friday, 8:00 AM-4:00 PM EST\par
+- Warehouse/Office: 100 Industrial Ave Unit B, Little Ferry, NJ 07643 USA\par
+\par
+Schema:\par
+- Product \{ slug, name, categorySlug, tags[], description?, applications[]?, features[]?, origin?, fit?, weight?, featured?, variants[] \}\par
+- Variant \{ sku, label?, sizes?, packaging, origin?, image? \}\par
+- Tag rule: "hi-vis" for Lime/Orange/reflective apparel; "winter" for Winter/Fleece/Fur-Lined/Thermal items.\par
+\par
+Spelling corrections to apply: "Warn thermal" -> "Warm thermal"; "NITRIL" -> "NITRILE"; "Heavey" -> "Heavy"; "GeneralPurpose" -> "General-Purpose"; "EM6752BK-L x EM6753BK-XL" -> "/"; "S/Split Driver Gloves" -> "Split Driver Gloves"; "Sizes: 09-11/10-13, 12 / Pairs" -> "Sizes 9-11 / 10-13, 12 pairs".\par
+Flag as TODO confirm: "IAS-ANZ" (catalog text) vs "JAS-ANZ" (logo); Sandbag size "18' x 30'" (likely 18" x 30").\par
+\par
+CATEGORIES (slug: name)\par
+coated-work-gloves: Coated Work Gloves\par
+cotton-jersey-dotted-gloves: Cotton, Jersey & Dotted Gloves\par
+coated-foam-gloves: Coated & Foam Gloves\par
+showa-atlas-gloves: SHOWA Atlas Gloves\par
+disposable-gloves: Disposable Gloves (Latex, Vinyl, Nitrile)\par
+rubber-pvc-gloves: Rubber, Flock & PVC Gloves\par
+leather-driver-gloves: Leather & Driver Gloves\par
+safety-eyewear: Safety Eyewear\par
+hi-vis-jackets-vests: Hi-Vis Jackets & Vests\par
+hoodies-shirts-pants-rainwear: Hoodies, Shirts, Pants & Rainwear\par
+footwear-socks-headwear: Boots, Socks & Headwear\par
+traffic-site-safety: Traffic & Site Safety\par
+tarps-sandbags-packaging: Tarps, Sandbags & Packaging\par
+\par
+PRODUCTS\par
+[coated-work-gloves]\par
+- Red Coated Work Gloves | fits Medium-Large hands | approx. 30-35 g/pair\par
+  Vietnam: VTRD200T (200 pairs/box, individually tagged, 10x20 bags) | VTRD240BDL (240 pairs/bundle, 8x30 bags) | VTRD300BDL (300 pairs/bundle, 10x30 bags) | VTRD300BX (300 pairs/box, 10x30 bags)\par
+  Korea: KRRD240BDL (240 pairs/bundle, 8x30 bags) | KRRD300BDL (300 pairs/bundle, 10x30 bags) | KRRD300BX (300 pairs/box, 10x30 bags)\par
+- Blue Coated Work Gloves | fits Large-X-Large hands | approx. 45-50 g/pair | Vietnam: VTBL200T (200 pairs/box, individually tagged, 10x20 bags) | VTBL250BX (250 pairs/box, 10x25 bags)\par
+\par
+[cotton-jersey-dotted-gloves]\par
+- White Cotton Work Gloves | fits Medium-Large | approx. 25-30 g/pair | Vietnam: VTWH300BX (300 pairs/box, 10x30 bags)\par
+- Brown Jersey Gloves: CW1400T (14 oz, 144/case) | CW900T (9 oz, 300/case)\par
+- Dotted Gloves: T961L (single dotted, 300/case) | DDT-GV (double dotted, 300/case)\par
+\par
+[coated-foam-gloves]\par
+- Golden Elephant Foam Gloves (240/case): SF621C Blue | SF626C Red | SF628C Yellow | SF629C Orange | SF630C Green\par
+- Heng Rui Coated Gloves (240/case): HR240YW Light Yellow | CHBK240 Black/Black | CHGY240 Grey/Blue | CHOR240 Grey/Orange | CHRD240 White/Red\par
+- SG Winter Gloves (72/case): SG1712ANF Lime | SG1712AWH Black | SG1712AWR Orange\par
+- SG Nitrile Gloves: SG1612ANF Lime (144/case)\par
+\par
+[showa-atlas-gloves] (sizes S, M, L, XL; 12 dozen/box; "T" items come with individual hanging tag)\par
+- SHOWA Atlas 451: warm thermal acrylic liner protects against cold; rough textured surface for excellent wet/dry grip. SW451T (hanging tag) | SW451\par
+- SHOWA Atlas 300 (Blue): naturally contoured fingers for comfort; durable poly/cotton liner, crinkle finish. SW300TBL (hanging tag) | SW300BL\par
+- SHOWA Atlas 300 (Black/Grey): SW300TBK (hanging tag) | SW300BK\par
+\par
+[disposable-gloves] (powder-free)\par
+- Shamrock 5-Mil Examination Latex Gloves: excellent barrier protection, durability, tactile sensitivity, fully textured grip. Apps: Medical, Examination, Healthcare, Laboratory, General Use. SHR10111S | SHR10112M | SHR10113L | SHR10114XL. Pack: 100 gloves x 10 boxes/case.\par
+- Emerald 4-Mil Vinyl Gloves: latex-free, tear-resistant beaded cuffs. EMVN9705-S | EMVN9706-M | EMVN9708-L | EMVN9709-XL. Pack: 100 x 10 boxes/case.\par
+- Emerald 3-Mil Nitrile Gloves (black): economical, ideal for food service and general use. EM6750BK-S | EM6751BK-M | EM6752BK-L | EM6753BK-XL. Pack: 100 x 10 boxes/case.\par
+- Emerald 6-Mil Nitrile Gloves (black): heavy-duty, exam-grade, latex-free. Apps: automotive, tattoo, industrial, general purpose. EM6100-S | EM6101-M | EM6102-L | EM6103-XL. Pack: 100 x 10 boxes/case.\par
+- Total Max 15-Mil High Risk Gloves (blue latex): extra-thick, enhanced protection and tactile sensitivity. Apps: Healthcare, Emergency Services, Law Enforcement, Technicians, Examination, High-Risk Tasks. TM4600-M | TM4601-L | TM4602-XL. Pack: 50 x 10 boxes/case.\par
+\par
+[rubber-pvc-gloves]\par
+- Premium Heavy-Duty Rubber Gloves (Made in Korea; ISO 9001 Certified; JAS-ANZ per logo): long cuff, textured grip, excellent wet grip, water resistant, durable, flexible. Ideal for: Fish Markets, Seafood Handling, Food Processing, Commercial Kitchens, Dishwashing, Janitorial & Cleaning, Wet Work Environments, Household Cleaning. OTG100M (Medium, Pink) | ITY100L (Large, Orange) | ITY100XL (X-Large, Orange). Pack: 100 pairs/box.\par
+- Rubber Flock Gloves (yellow): HL-100, sizes S-XL, 144/case\par
+- Orange Heavy PVC Gloves: OR2648D, 72/case\par
+- Navy Heavy PVC Gloves: OR2740D, 72/case\par
+\par
+[leather-driver-gloves]\par
+- Leather Winter Gloves: LK425 (72/case)\par
+- Split Leather Palm Gloves: LK-DP (72/case)\par
+- Split Driver Gloves: DG100 / DG100L (S-XL)\par
+- Full Grain Leather Gloves: DG200 / DG200L (S-XL)\par
+- Full Cowhide Driver Gloves: DGC200 (S-XL)\par
+\par
+[safety-eyewear]\par
+- SAS Eyewear (144/case): SAS5330 Clear | SAS5331 Black | SAS5332 Yellow | SAS5333 Blue\par
+\par
+[hi-vis-jackets-vests] (12/case)\par
+- Winter Bomber Jacket: J203F-LM Lime (M-3XL) | J203K-BK Black (M-3XL) | J203R-OR Orange (M-3XL) | J203M-LM Lime marble print (M-3XL) | J203S-BK Black marble print (S-XL, 12 pcs/case)\par
+- Waterproof Light Jacket (S-3XL, 12 pcs/case): J208F-LM | J208K-BK | J208R-OR\par
+- Waterproof Winter Jacket (M-3XL): J206F-LM | J206K-BK\par
+- Winter Fleece Vest: V0518F-LM (S-3XL) | V0518K-BK (S-XL) | V0518R-OR (S-3XL) | V0518M-LM marble print (S-2XL) | V0518S-BK marble print (S-2XL)\par
+\par
+[hoodies-shirts-pants-rainwear]\par
+- Winter Fur-Lined Hoodie (S-3XL, 12/case): H0515F-LM | H0518R-OR | H0521K-BK | H0523C-GY\par
+- Solid Polyester Hoodie (S-3XL, 12/case): H0522F-LM | H0522R-OR\par
+- Reflective Dry-Fit Hoodie (S-3XL, 48/case): TH0518X-LM | TH0518X-OR | TH0518X-BK\par
+- Solid Bird Eye Hoodie (S-3XL, 48/case): TH0518M-LM | TH0518M-OR\par
+- Solid Long Sleeves (S-3XL, 48/case): TL0518F-LM | TL0518R-OR\par
+- Reflective Long Sleeves (S-3XL, 48/case): TL0518SF-LM | TL0518SH-BK | TL0518SR-OR\par
+- Solid Short Sleeves (S-3XL, 48/case): TL0519F-LM | TL0519H-BK | TL0519R-OR\par
+- Fleece Lined Pants (sizes 30/32/34/36/38/40-30): P016B-NV Navy (24/case) | P016K-BK Black (24/case) | P016T-BG Beige (12/case) | P016M-CM Camo (12/case)\par
+- 3-Piece Rainwear: RW300 (S-5XL, 10/case)\par
+- 2-Piece Raincoat: RC300 (S-5XL, 10/case)\par
+\par
+[footwear-socks-headwear]\par
+- Jacata Work Boots (12/case): B061-CL (sizes 6-13) | B8601-TN (5-13) | B8602-BR (5-13) | B8603-BK (5-13)\par
+- Jacata Steel Toe: B8605-BR (5-13, 12/case)\par
+- Army Boots (5-13, 12/case): B8821-BK | B8821-BR\par
+- Waterproof Boots: B0705-BR (6-13, 12/case)\par
+- 17" Slush Boot: S-BOOT (6-15, 6/case) | 17" Black Boot: B-BOOT (6-15, 6/case)\par
+- Crew Socks (sizes 9-11 / 10-13, 12 pairs): S012BK Black | S012GY Grey | S012WH White | S012MT Multi Color\par
+- Winter Trooper Hat (one size, 72/case): HT608F-LM Lime | HT608K-BK Black | HT608M-CM Camo\par
+\par
+[traffic-site-safety]\par
+- Safety Cone 18" (CONE18) | Reflective Safety Cone 18" (CONE18-RE) | Safety Cone 28" (CONE28) | Reflective Safety Cone 28" (CONE28-RE), each 1/pc\par
+- Orange Construction Flag: FLAG-OR (100/case)\par
+\par
+[tarps-sandbags-packaging]\par
+- Blue Poly Tarp: heavy-duty polyethylene; waterproof, UV resistant, tear resistant. Apps: construction, industrial use, vehicles, equipment, outdoor storage. Sizes (item, size, case pack): BLT-810 8'x10' 24 | BLT-1012 10'x12' 18 | BLT-1016 10'x16' 15 | BLT-1020 10'x20' 12 | BLT-1216 12'x16' 12 | BLT-1220 12'x20' 10 | BLT-1620 16'x20' 8 | BLT-2020 20'x20' 6 | BLT-2030 20'x30' 4 | BLT-2040 20'x40' 2 | BLT-3040 30'x40' 2 | BLT-3050 30'x50' 1 | BLT-4040 40'x40' 1 | BLT-4050 40'x50' 1 | BLT-4060 40'x60' 1\par
+- Sandbag: SBW1830, polypropylene (PP), white, size 18" x 30" (TODO confirm), capacity approx. 25-30 kg. Features: durable woven PP, heavy-duty, easy to fill & tie, multi-purpose, indoor & outdoor use. Uses: flood control, erosion control, construction sites, waste handling, landscaping, traffic & barrier support, emergency preparedness.\par
+- Sigma Stretch Film: durable all-purpose cast hand film, high clarity, easy unwind. SG1880-4R (18" x 1500ft x 0.80mil) | SG1890-4R (18" x 1500ft x 0.90mil), 4 rolls/box. Apps: Warehousing, Distribution, Shipping & Logistics, Manufacturing, Food Distribution, Building Materials, Pallet Wrapping, Heavy-Duty Packaging, General-Purpose Use.\par
+- Tuf Tape 2" x 110 yd (36/case): TUF30CL Clear | TUF30BR Brown\par
+}
+ 
