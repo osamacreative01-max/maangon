@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off PDF extraction / image pipeline helpers (CommonJS, not shipped):
+    "scripts/**",
+    "_pdf_*/**",
   ]),
 ]);
 

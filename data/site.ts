@@ -35,6 +35,10 @@ export const siteConfig = {
   // Quote model: the catalog says "Call for pricing" — no prices anywhere.
   pricing: "Call for pricing",
 
+  // Full printed catalog, served from /public for download (16 pages).
+  catalogPdf: "/moongoon-product-catalog.pdf",
+  catalogPdfSize: "16.8 MB",
+
   // Stats — computed where possible; optional ones stay hidden until confirmed.
   // TODO confirm with client: years in business, client count, countries served.
   stats: {

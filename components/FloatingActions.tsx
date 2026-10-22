@@ -1,20 +1,19 @@
 "use client";
 
 import { Phone, ClipboardList } from "lucide-react";
-import { useEffect, useState } from "react";
 import { siteConfig, CONTACT } from "@/data/site";
 import { useQuoteStore } from "@/lib/quote-store";
+import { useMounted } from "@/lib/use-mounted";
 
 /**
  * Floating action buttons (bottom-right): Request Quote + Call.
  * WhatsApp appears only when the client confirms a number (config flag).
  */
 export default function FloatingActions() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const items = useQuoteStore((s) => s.items);
   const setOpen = useQuoteStore((s) => s.setOpen);
 
-  useEffect(() => setMounted(true), []);
   const count = mounted ? items.reduce((n, i) => n + i.qty, 0) : 0;
 
   return (

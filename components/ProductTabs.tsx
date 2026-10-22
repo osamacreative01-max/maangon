@@ -26,7 +26,7 @@ export default function ProductTabs({ product }: { product: Product }) {
   );
 
   return (
-    <div>
+    <div className="max-w-5xl">
       <div role="tablist" aria-label="Product details" className="flex flex-wrap gap-1 border-b border-zinc-200">
         {TABS.map((t) => (
           <button

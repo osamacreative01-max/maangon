@@ -16,7 +16,7 @@ export default function QuoteList() {
   const clear = useQuoteStore((s) => s.clear);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_420px]">
+    <div className="grid max-w-6xl gap-10 lg:grid-cols-[1fr_420px]">
       {/* List */}
       <div>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

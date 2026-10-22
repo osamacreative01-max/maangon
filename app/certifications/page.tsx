@@ -71,7 +71,7 @@ export default function CertificationsPage() {
             </p>
           </Reveal>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
             {certs.map((c, i) => (
               <Reveal key={c.name} delay={i * 100}>
                 <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_18px_40px_-16px_rgba(35,31,32,0.25)]">
@@ -156,7 +156,7 @@ export default function CertificationsPage() {
               How we approach <span className="text-accent">quality</span>
             </h2>
           </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid max-w-6xl gap-6 md:grid-cols-3">
             {PROMISES.map((p, i) => (
               <Reveal key={p.title} delay={i * 100}>
                 <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, Clock, MapPin, Printer } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, Printer, Download } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
 import { siteConfig, CONTACT, FULL_ADDRESS } from "@/data/site";
 
@@ -26,6 +26,14 @@ export default function Footer() {
             safety supplies, serving distributors, retailers, contractors and
             industrial buyers worldwide.
           </p>
+          <a
+            href={siteConfig.catalogPdf}
+            download
+            className="mt-4 inline-flex items-center gap-2 rounded border border-brand/60 px-3.5 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-black transition-colors"
+          >
+            <Download size={15} />
+            Download Catalog (PDF)
+          </a>
         </div>
 
         {/* Navigation */}

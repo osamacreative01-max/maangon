@@ -29,14 +29,19 @@
   --color-brand-dark: var(--brand-dark);
   --color-panel: var(--panel);
   --color-accent-red: var(--accent-red);
-  --font-sans: var(--font-montserrat), var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-diagramm), var(--font-montserrat), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The self-hosted families ship 400–700 only. Tailwind utilities like
+     `font-black` (900) would otherwise trigger synthetic bolding — turn
+     synthesis off so heavy weights render at the real bold file instead.
+     (No italics/small-caps are used anywhere, so `none` is safe.) */
+  font-synthesis: none;
   overflow-x: hidden;
 }
 
@@ -49,12 +54,15 @@ body {
   padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
-/* Headings: 800/900 weight, tight tracking (catalog display type). */
+/* Headings: Diagramm display face (client-supplied), tight tracking to match
+   the catalog's industrial display type. Weight caps at 700 (the family's
+   heaviest file) so no synthetic bolding is triggered. */
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 

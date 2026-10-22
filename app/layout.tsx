@@ -1,25 +1,34 @@
 import type { Metadata } from "next";
-import { Montserrat, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import { siteConfig } from "@/data/site";
 
-const montserrat = Montserrat({
+// Self-hosted brand fonts supplied by the client (no external font requests).
+// Montserrat carries the UI/body text; Diagramm is the catalog display face
+// used for headings (see `--font-display` in globals.css).
+const montserrat = localFont({
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+  src: [
+    { path: "../public/fonts/Montserrat-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/Montserrat-Medium.otf", weight: "500", style: "normal" },
+    { path: "../public/fonts/Montserrat-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/Montserrat-Bold.ttf", weight: "700", style: "normal" },
+  ],
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const diagramm = localFont({
+  variable: "--font-diagramm",
+  display: "swap",
+  src: [
+    { path: "../public/fonts/Diagramm-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/Diagramm-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/Diagramm-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/Diagramm-Bold.ttf", weight: "700", style: "normal" },
+  ],
 });
 
 // Organization structured data (single instance, injected in the layout).
@@ -64,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${diagramm.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, ClipboardList, FileText, Mail } from "lucide-react";
+import { Phone, ClipboardList, FileText, Mail, Download } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import Marquee from "@/components/Marquee";
 import ProductCarousel from "@/components/ProductCarousel";
@@ -8,13 +8,7 @@ import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import { CATEGORIES } from "@/data/categories";
-import {
-  ALL_PRODUCTS,
-  TOTAL_PRODUCTS,
-  TOTAL_CATEGORIES,
-  featuredProducts,
-  productImage,
-} from "@/data/products";
+import { TOTAL_PRODUCTS, TOTAL_CATEGORIES, featuredProducts } from "@/data/products";
 import { siteConfig, CONTACT } from "@/data/site";
 
 const VALUES = [
@@ -57,6 +51,19 @@ const STEPS = [
 export default function Home() {
   const picks = featuredProducts(8);
   const gear = featuredProducts(6);
+
+  // Stat cells — the grid columns must follow this count, otherwise the dark
+  // bar renders half-empty when the optional stats are unconfigured.
+  const stats = [
+    { value: `${TOTAL_PRODUCTS}+`, label: "Catalog Products" },
+    { value: String(TOTAL_CATEGORIES), label: "Product Categories" },
+    ...(siteConfig.stats.countries
+      ? [{ value: String(siteConfig.stats.countries), label: "Countries Served" }]
+      : []),
+    ...(siteConfig.stats.years
+      ? [{ value: `${siteConfig.stats.years}+`, label: "Years in Business" }]
+      : []),
+  ];
 
   return (
     <>
@@ -105,7 +112,7 @@ export default function Home() {
                 gloves, dedicated to providing high-quality hand protection
                 solutions to businesses worldwide.
               </p>
-              <p className="mt-4 leading-relaxed text-zinc-600">
+              <p className="mt-4 max-w-xl leading-relaxed text-zinc-600">
                 With a strong commitment to reliability, quality and customer
                 satisfaction, we serve B2B and wholesale customers — including
                 distributors, retailers, contractors and industrial buyers. Our
@@ -131,17 +138,12 @@ export default function Home() {
 
           {/* Count-up stats (computed from data; optional stats stay hidden) */}
           <Reveal delay={100}>
-            <div className="mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-panel px-6 py-10 text-center md:grid-cols-4">
-              {[
-                { value: `${TOTAL_PRODUCTS}+`, label: "Catalog Products" },
-                { value: String(TOTAL_CATEGORIES), label: "Product Categories" },
-                ...(siteConfig.stats.countries
-                  ? [{ value: String(siteConfig.stats.countries), label: "Countries Served" }]
-                  : []),
-                ...(siteConfig.stats.years
-                  ? [{ value: `${siteConfig.stats.years}+`, label: "Years in Business" }]
-                  : []),
-              ].map((s) => (
+            <div
+              className={`mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-panel px-6 py-10 text-center${
+                stats.length > 2 ? " md:grid-cols-4" : ""
+              }`}
+            >
+              {stats.map((s) => (
                 <div key={s.label} className="text-white">
                   <div className="text-3xl font-black md:text-4xl">
                     <StatCounter value={s.value} />
@@ -272,7 +274,7 @@ export default function Home() {
               </h2>
             </div>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.title} delay={i * 120}>
                 <div className="relative h-full rounded-2xl border border-zinc-200 bg-white p-8 text-center">
@@ -327,6 +329,13 @@ export default function Home() {
               >
                 <Mail size={17} /> Request a Quote
               </Link>
+              <a
+                href={siteConfig.catalogPdf}
+                download
+                className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-6 py-3 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
+              >
+                <Download size={17} /> Download Catalog (PDF)
+              </a>
             </div>
           </Reveal>
         </div>

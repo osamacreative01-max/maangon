@@ -20,10 +20,9 @@ export default function StatCounter({ value }: { value: string }) {
     if (!el) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setDisplay(target + suffix);
-      return;
-    }
+    // Reduced motion → zero-length animation, so the first frame lands on the
+    // final value (state is still only set inside the rAF callback below).
+    const duration = reduced ? 0 : 1300;
 
     let raf = 0;
     let started = false;
@@ -31,10 +30,9 @@ export default function StatCounter({ value }: { value: string }) {
       if (started) return;
       started = true;
       cleanup();
-      const duration = 1300;
       const t0 = performance.now();
       const tick = (now: number) => {
-        const t = Math.min(1, (now - t0) / duration);
+        const t = duration === 0 ? 1 : Math.min(1, (now - t0) / duration);
         // easeOutCubic
         const eased = 1 - Math.pow(1 - t, 3);
         setDisplay(Math.round(target * eased) + suffix);

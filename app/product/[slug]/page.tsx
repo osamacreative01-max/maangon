@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: Params) {
               </h1>
 
               {product.description && (
-                <p className="mt-4 text-lg leading-relaxed text-zinc-600">
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600">
                   {product.description}
                 </p>
               )}
@@ -183,7 +183,7 @@ export default async function ProductPage({ params }: Params) {
                 )}
               </div>
 
-              <p className="mt-5 rounded-lg bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-700">
+              <p className="mt-5 max-w-2xl rounded-lg bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-700">
                 {siteConfig.pricing} · Wholesale &amp; bulk orders welcome
               </p>
 

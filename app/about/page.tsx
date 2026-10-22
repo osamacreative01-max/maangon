@@ -110,7 +110,7 @@ export default function AboutPage() {
               <h2 className="text-3xl font-black text-panel">
                 Who <span className="text-accent">We Are</span>
               </h2>
-              <p className="mt-5 leading-relaxed text-zinc-600">
+              <p className="mt-5 max-w-xl leading-relaxed text-zinc-600">
                 We are a professional importer and supplier of industrial work
                 gloves, dedicated to providing high-quality hand protection
                 solutions to businesses worldwide. From general-purpose knit
@@ -118,7 +118,7 @@ export default function AboutPage() {
                 apparel and jobsite consumables, our catalog covers the everyday
                 needs of working crews.
               </p>
-              <p className="mt-4 leading-relaxed text-zinc-600">
+              <p className="mt-4 max-w-xl leading-relaxed text-zinc-600">
                 With a strong commitment to reliability, quality and customer
                 satisfaction, we serve B2B and wholesale customers — importing
                 and distributing products from{" "}
@@ -147,7 +147,11 @@ export default function AboutPage() {
 
           {/* Stats */}
           <Reveal delay={100}>
-            <div className="mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-panel px-6 py-10 text-center md:grid-cols-4">
+            <div
+              className={`mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-panel px-6 py-10 text-center${
+                stats.length > 2 ? " md:grid-cols-4" : ""
+              }`}
+            >
               {stats.map((s) => (
                 <div key={s.label} className="text-white">
                   <div className="text-3xl font-black md:text-4xl">
@@ -163,7 +167,7 @@ export default function AboutPage() {
 
       {/* Mission & vision */}
       <section className="stripe-bg py-16">
-        <div className="mx-auto max-w-7xl px-4 grid gap-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-6 px-4 md:grid-cols-2">
           <Reveal>
             <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8">
               <span className="text-sm font-bold uppercase tracking-widest text-brand-dark">

@@ -130,7 +130,7 @@ export default function ProductCarousel({
         {products.map((p) => (
           <div
             key={p.slug}
-            className="w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-[31vw] lg:w-[23vw] xl:w-[18.5vw]"
+            className="w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-[31vw] lg:w-[300px] xl:w-[360px]"
             onClickCapture={(e) => {
               // Suppress link navigation after a drag.
               if (movedRef.current) {

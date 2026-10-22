@@ -23,7 +23,7 @@ export default function ProductGallery({
   const list = images.length ? images : [undefined];
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 lg:max-w-[640px]">
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-b from-zinc-50 to-zinc-100">
         <button
           type="button"

@@ -78,7 +78,7 @@ export default function SizingGuidePage() {
       {/* Measure steps */}
       <section className="py-14">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.title} delay={i * 100}>
                 <div className="relative h-full rounded-2xl border border-zinc-200 bg-white p-8 text-center">

@@ -3,10 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone, ChevronDown, ClipboardList } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ClipboardList, Download } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
 import { siteConfig, CONTACT } from "@/data/site";
 import { useQuoteStore } from "@/lib/quote-store";
+import { useMounted } from "@/lib/use-mounted";
 import QuoteDrawer from "./QuoteDrawer";
 
 const NAV = [
@@ -15,6 +16,7 @@ const NAV = [
   { href: "/about", label: "About" },
   { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
+  { href: siteConfig.catalogPdf, label: "Catalog", download: true },
 ];
 
 export default function Header() {
@@ -22,12 +24,11 @@ export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const items = useQuoteStore((s) => s.items);
   const setDrawerOpen = useQuoteStore((s) => s.setOpen);
 
   useEffect(() => {
-    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -86,7 +87,17 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1 text-base font-semibold" aria-label="Main">
             {NAV.map((link) =>
-              link.mega ? (
+              link.download ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  download
+                  className="px-3 py-2 rounded inline-flex items-center gap-1 font-semibold text-brand-dark hover:bg-zinc-100 transition-colors"
+                >
+                  <Download size={15} />
+                  {link.label}
+                </a>
+              ) : link.mega ? (
                 <div key={link.href} className="relative" onMouseEnter={() => setMegaOpen(true)}>
                   <Link
                     href={link.href}
@@ -198,7 +209,7 @@ export default function Header() {
               </button>
             </div>
             <nav className="flex-1 overflow-y-auto px-4 py-4 text-base font-semibold" aria-label="Mobile">
-              {NAV.filter((l) => !l.mega).map((link) => (
+              {NAV.filter((l) => !l.mega && !l.download).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -240,6 +251,15 @@ export default function Header() {
                   ))}
                 </div>
               )}
+
+              <a
+                href={siteConfig.catalogPdf}
+                download
+                className="mt-2 flex items-center gap-2 rounded border border-zinc-300 px-2 py-3 text-brand-dark"
+                onClick={() => setMobileOpen(false)}
+              >
+                <Download size={16} /> Download Catalog (PDF)
+              </a>
 
               <a href={CONTACT.tel} className="mt-4 flex items-center gap-2 rounded bg-brand px-3 py-3 text-black">
                 <Phone size={16} /> Call {siteConfig.phone}

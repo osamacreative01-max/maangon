@@ -152,7 +152,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative isolate min-h-[86vh] overflow-hidden panel-bg text-white md:min-h-[640px]"
+      className="relative isolate min-h-[86vh] overflow-hidden panel-bg text-white md:min-h-[700px] xl:min-h-[760px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -196,7 +196,7 @@ export default function HeroSlider() {
       ))}
 
       {/* Content */}
-      <div className="relative mx-auto flex min-h-[86vh] max-w-7xl items-center px-4 py-24 md:min-h-[640px]">
+      <div className="relative mx-auto flex min-h-[86vh] max-w-7xl items-center px-4 py-24 md:min-h-[700px] xl:min-h-[760px]">
         <div className="grid w-full items-center gap-8 md:grid-cols-2">
           <AnimatePresence mode="wait">
             <motion.div
