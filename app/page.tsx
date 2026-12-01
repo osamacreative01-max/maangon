@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Warehouse,
+  Store,
+  HardHat,
+  SprayCan,
+  UtensilsCrossed,
+  Building2,
+} from "lucide-react";
 import CinematicHero from "@/components/home/CinematicHero";
 import SupplyChain from "@/components/home/SupplyChain";
 import StockImage from "@/components/StockImage";
@@ -11,15 +20,22 @@ import { TOTAL_PRODUCTS, TOTAL_CATEGORIES } from "@/data/products";
 import { siteConfig } from "@/data/site";
 
 const BUYERS = [
-  { name: "Distributors", note: "Full-case and pallet replenishment across every line." },
-  { name: "Retailers & hardware stores", note: "Individually tagged gloves, ready for the peg hook." },
-  { name: "Contractors & construction", note: "Gloves, hi-vis, boots, tarps and sandbags for the site." },
-  { name: "Janitorial & sanitation", note: "Rubber, PVC and disposable gloves in bulk." },
-  { name: "Food service & healthcare", note: "Latex, vinyl and nitrile examination gloves." },
-  { name: "Property & facilities", note: "Seasonal winter wear and everyday site supplies." },
+  { icon: Warehouse, name: "Distributors", note: "Full-case and pallet replenishment across every line." },
+  { icon: Store, name: "Retailers & hardware stores", note: "Individually tagged gloves, ready for the peg hook." },
+  { icon: HardHat, name: "Contractors & construction", note: "Gloves, hi-vis, boots, tarps and sandbags for the site." },
+  { icon: SprayCan, name: "Janitorial & sanitation", note: "Rubber, PVC and disposable gloves in bulk." },
+  { icon: UtensilsCrossed, name: "Food service & healthcare", note: "Latex, vinyl and nitrile examination gloves." },
+  { icon: Building2, name: "Property & facilities", note: "Seasonal winter wear and everyday site supplies." },
 ];
 
-const BRANDS = ["SHOWA", "Shamrock", "Emerald", "Total Max", "Jacata", "Sigma"];
+const BRANDS = [
+  { name: "SHOWA", line: "Atlas grip gloves" },
+  { name: "Shamrock", line: "Latex exam gloves" },
+  { name: "Emerald", line: "Vinyl & nitrile gloves" },
+  { name: "Total Max", line: "High-risk gloves" },
+  { name: "Jacata", line: "Work boots" },
+  { name: "Sigma", line: "Stretch film" },
+];
 
 const STEPS = [
   {
@@ -126,11 +142,16 @@ export default function Home() {
             {BUYERS.map((b, i) => (
               <li
                 key={b.name}
-                className="group bg-[#f4f3f0] p-8 transition-colors duration-300 hover:bg-white"
+                className="group bg-[#f4f3f0] p-8 transition-colors duration-300 hover:bg-white md:p-10"
               >
-                <p className="text-sm font-semibold text-brand-dark">0{i + 1}</p>
-                <h3 className="mt-3 text-2xl text-panel transition-colors group-hover:text-brand-dark">{b.name}</h3>
-                <p className="mt-2 text-zinc-600">{b.note}</p>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-panel text-brand transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <b.icon size={24} strokeWidth={1.8} />
+                  </span>
+                  <span className="text-sm font-semibold text-zinc-400">0{i + 1}</span>
+                </div>
+                <h3 className="mt-6 text-2xl text-panel transition-colors group-hover:text-brand-dark md:text-[1.7rem]">{b.name}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-zinc-600">{b.note}</p>
               </li>
             ))}
           </ul>
@@ -157,7 +178,7 @@ export default function Home() {
               <Link
                 key={c.slug}
                 href={`/category/${c.slug}`}
-                className="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-xl bg-[#f4f5f7] transition-transform duration-300 hover:-translate-y-0.5"
+                className="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-xl bg-[#f4f5f7] transition-transform duration-300 hover:-translate-y-0.5 lg:aspect-[6/7]"
               >
                 <div className="relative flex-1">
                   {c.image && (
@@ -219,10 +240,15 @@ export default function Home() {
             <ul className="grid grid-cols-2 self-center border-l border-t border-zinc-200 sm:grid-cols-3 lg:col-span-7">
               {BRANDS.map((b) => (
                 <li
-                  key={b}
-                  className="flex aspect-[3/2] items-center justify-center border-b border-r border-zinc-200 px-4 text-center font-display text-2xl font-bold tracking-tight text-zinc-400 transition-colors duration-300 hover:text-panel md:text-3xl"
+                  key={b.name}
+                  className="group flex aspect-[3/2] flex-col items-center justify-center gap-2 border-b border-r border-zinc-200 px-4 text-center transition-colors duration-300 hover:bg-panel"
                 >
-                  {b}
+                  <span className="font-display text-2xl font-bold tracking-tight text-panel transition-colors duration-300 group-hover:text-white md:text-3xl">
+                    {b.name}
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-dark transition-colors duration-300 group-hover:text-brand">
+                    {b.line}
+                  </span>
                 </li>
               ))}
             </ul>

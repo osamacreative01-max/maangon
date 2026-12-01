@@ -112,6 +112,7 @@ export default function SupplyChain() {
           ))}
           <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0d0c0c]/90 via-[#0d0c0c]/60 to-[#0d0c0c]/10" />
           <div className="absolute inset-x-0 top-0 z-10 h-48 bg-gradient-to-b from-[#0d0c0c]/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 z-10 h-56 bg-gradient-to-t from-[#0d0c0c]/95 via-[#0d0c0c]/60 to-transparent" />
         </div>
 
         <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-10 pt-[calc(var(--header-h)+2.5rem)]">
@@ -138,7 +139,7 @@ export default function SupplyChain() {
 
           {/* Route rail */}
           <div className="mt-10">
-            <div className="relative h-px w-full bg-white/20">
+            <div className="relative h-0.5 w-full rounded-full bg-white/25">
               <motion.div
                 className="absolute inset-y-0 left-0 w-full origin-left bg-brand"
                 style={{ scaleX: bar }}
@@ -148,7 +149,7 @@ export default function SupplyChain() {
               {CHAPTERS.map((ch, i) => (
                 <li
                   key={ch.key}
-                  className={`transition-colors duration-500 ${i === active ? "text-brand" : i < active ? "text-white" : "text-zinc-500"}`}
+                  className={`transition-colors duration-500 ${i === active ? "text-brand" : i < active ? "text-white" : "text-zinc-400"}`}
                 >
                   <span className="hidden sm:inline">0{i + 1} </span>
                   {ch.label}

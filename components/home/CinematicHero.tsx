@@ -16,8 +16,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const LINES = [
   ["Importer", "&", "distributor"],
-  ["of", "work", "gloves", "and"],
-  ["jobsite", "supplies."],
+  ["of", "work", "gloves"],
+  ["and", "jobsite", "supplies."],
 ];
 
 export default function CinematicHero({
@@ -80,7 +80,7 @@ export default function CinematicHero({
         </>
       )}
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-10 pt-[calc(var(--header-h)+3rem)] md:pb-14">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-8 pt-[calc(var(--header-h)+2rem)] md:pb-14 md:pt-[calc(var(--header-h)+3rem)]">
         <motion.p
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -91,7 +91,7 @@ export default function CinematicHero({
           Wholesale import &middot; {siteConfig.address.city}, {siteConfig.address.state}
         </motion.p>
 
-        <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">
+        <h1 className="mt-6 max-w-[16ch] text-[clamp(2.3rem,7vw,6.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">
           {LINES.map((line, li) => (
             <span key={li} className="block">
               {line.map((w) => {
@@ -141,7 +141,7 @@ export default function CinematicHero({
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.9, duration: 0.9 }}
-          className="mt-10 grid grid-cols-2 border-t border-white/15 pt-6 md:mt-14 md:grid-cols-4"
+          className="mt-8 grid grid-cols-2 border-t border-white/15 pt-4 md:mt-14 md:grid-cols-4 md:pt-6"
         >
           {facts.map((f, i) => (
             <div
