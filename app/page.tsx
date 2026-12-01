@@ -21,6 +21,7 @@ import { BRANDS } from "@/data/brands";
 import { CATEGORIES } from "@/data/categories";
 import { ALL_PRODUCTS, productsByCategory, getProduct } from "@/data/products";
 import { siteConfig, CONTACT } from "@/data/site";
+import RevealObserver from "@/components/RevealObserver";
 
 // Brief section 5.2, "What We Do".
 const APPROACH = [
@@ -95,18 +96,17 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#111]/90 via-[#111]/70 to-[#111]/25" />
         </div>
         <div className="mx-auto flex min-h-[calc(100svh-var(--header-h))] max-w-7xl flex-col justify-center px-4 py-20 md:min-h-[640px] lg:min-h-[calc(100svh-var(--header-h))] lg:max-h-[820px]">
-          <span className="enter-1 tag tag-light">Importer &amp; distributor · Little Ferry, NJ</span>
-          <h1 className="enter-2 mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04]">
+          <h1 className="enter-1 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04]">
             Your Partner in Industrial <span className="text-brand">Hand Protection</span>
           </h1>
-          <p className="enter-3 mt-6 max-w-2xl text-lg leading-relaxed text-zinc-200">
+          <p className="enter-2 mt-6 max-w-2xl text-lg leading-relaxed text-zinc-200">
             {siteConfig.shortName} Corp. specializes in the import and distribution of
             industrial safety work gloves, personal protective equipment and
             industrial supplies, connecting quality products with business
             customers and building long-term partnerships with brands and
             manufacturers.
           </p>
-          <div className="enter-4 mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="enter-3 mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/products" className="btn-primary">
               Explore Our Products <ArrowRight size={17} />
             </Link>
@@ -149,8 +149,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <span data-reveal="up" className="tag">About us</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">
               Your Trusted Partner in Industrial Hand Protection
             </h2>
             <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -185,8 +184,7 @@ export default function Home() {
       <section className="bg-[#f6f4ef] py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <span data-reveal="up" className="tag">Product categories</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">What we distribute</h2>
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">What we distribute</h2>
             <p data-reveal="up-3" className="mt-4 text-lg text-zinc-600">
               {ALL_PRODUCTS.length} catalog products across eight categories of
               hand protection, PPE and industrial supplies.
@@ -210,8 +208,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <span data-reveal="up" className="tag">Featured products</span>
-              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">From the Moongoon catalog</h2>
+              <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">From the Moongoon catalog</h2>
             </div>
             <Link href="/products" className="link-draw text-sm font-semibold uppercase tracking-[0.1em] text-panel">
               View all products
@@ -230,8 +227,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
-              <span data-reveal="up" className="tag tag-light">What we do</span>
-              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">
+              <h2 data-reveal="up-2" className="text-3xl leading-tight md:text-5xl">
                 Our business approach and distribution capabilities
               </h2>
             </div>
@@ -267,8 +263,7 @@ export default function Home() {
             </div>
           </div>
           <div>
-            <span data-reveal="up" className="tag">Brand partnership</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">
               Supplier and brand partnership opportunities
             </h2>
             <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -296,8 +291,7 @@ export default function Home() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <span data-reveal="up" className="tag">Why Moongoon</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">Why partner with Moongoon</h2>
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">Why partner with Moongoon</h2>
           </div>
           <div data-reveal-stagger="up" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w) => (
@@ -326,8 +320,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-[#111]/75" />
         </div>
         <div className="mx-auto max-w-4xl px-4 py-24 text-center md:py-32">
-          <span data-reveal="up" className="tag tag-light">Business inquiries</span>
-          <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Connect</h2>
+          <h2 data-reveal="up-2" className="text-3xl leading-tight md:text-5xl">Let&apos;s Connect</h2>
           <p data-reveal="up-3" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
             Whether you are interested in our products, wholesale opportunities
             or becoming a business partner, we welcome the opportunity to
@@ -343,6 +336,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

@@ -6,6 +6,7 @@ import CategoryTile from "@/components/CategoryTile";
 import { CATEGORIES } from "@/data/categories";
 import { ALL_PRODUCTS, productsByCategory } from "@/data/products";
 import { siteConfig } from "@/data/site";
+import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   title: "Product Categories",
@@ -16,7 +17,6 @@ export default function ProductCategoriesPage() {
   return (
     <>
       <PageBanner
-        tag="Product Categories"
         title="Industrial safety products for business"
         text="Choose a category to see every product in it, then open a product for item numbers, sizes and packaging."
         photo="warehouseAisle"
@@ -50,6 +50,7 @@ export default function ProductCategoriesPage() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

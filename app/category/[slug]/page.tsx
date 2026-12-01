@@ -7,6 +7,7 @@ import CategoryTile from "@/components/CategoryTile";
 import PageBanner from "@/components/PageBanner";
 import { CATEGORIES, getCategory } from "@/data/categories";
 import { productsByCategory, groupsOf } from "@/data/products";
+import RevealObserver from "@/components/RevealObserver";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -44,7 +45,6 @@ export default async function CategoryPage({ params }: Params) {
   return (
     <>
       <PageBanner
-        tag="Product Categories"
         title={cat.name}
         text={cat.description}
         photo="warehouseWarm"
@@ -65,8 +65,7 @@ export default async function CategoryPage({ params }: Params) {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span data-reveal="up" className="tag">More categories</span>
-              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-4xl">Explore other categories</h2>
+              <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-4xl">Explore other categories</h2>
             </div>
             <Link href="/products" className="btn-dark">
               All categories <ArrowRight size={17} />
@@ -79,6 +78,7 @@ export default async function CategoryPage({ params }: Params) {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

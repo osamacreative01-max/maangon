@@ -7,18 +7,16 @@ export type Crumb = { href?: string; label: string };
 
 /**
  * Inner-page banner in the reference site's style: a photograph under a dark
- * shade, the page name as a small boxed tag, a large light headline and one
- * supporting line, centred.
+ * shade, the page name is the large headline, with one supporting line,
+ * centred.
  */
 export default function PageBanner({
-  tag,
   title,
   text,
   photo,
   src,
   crumbs,
 }: {
-  tag: string;
   title: string;
   text?: string;
   photo?: PhotoKey;
@@ -36,13 +34,10 @@ export default function PageBanner({
         <div className="absolute inset-0 bg-[#111]/70" />
       </div>
       <div className="mx-auto flex min-h-[340px] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center md:min-h-[420px]">
-        <span className="enter-1 tag tag-light">
-          {tag}
-        </span>
-        <h1 className="enter-2 mt-5 max-w-4xl text-4xl font-medium leading-[1.1] md:text-6xl">{title}</h1>
-        {text && <p className="enter-3 mt-5 max-w-2xl text-base leading-relaxed text-zinc-200 md:text-lg">{text}</p>}
+        <h1 className="enter-1 max-w-4xl text-4xl font-medium leading-[1.1] md:text-6xl">{title}</h1>
+        {text && <p className="enter-2 mt-5 max-w-2xl text-base leading-relaxed text-zinc-200 md:text-lg">{text}</p>}
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="enter-4 mt-6 text-sm text-zinc-300">
+          <nav aria-label="Breadcrumb" className="enter-3 mt-6 text-sm text-zinc-300">
             <ol className="flex flex-wrap items-center justify-center gap-2">
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">

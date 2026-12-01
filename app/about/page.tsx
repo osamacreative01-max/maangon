@@ -5,6 +5,7 @@ import { ArrowRight, Ship, SearchCheck, Handshake, Building2 } from "lucide-reac
 import PageBanner from "@/components/PageBanner";
 import StockImage from "@/components/StockImage";
 import { siteConfig } from "@/data/site";
+import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -40,7 +41,6 @@ export default function AboutPage() {
   return (
     <>
       <PageBanner
-        tag="About Us"
         title="Your Trusted Partner in Industrial Hand Protection"
         text="An importer and distributor specializing in industrial safety work gloves, hand protection, PPE and industrial supplies."
         photo="hiVisCrew"
@@ -60,8 +60,7 @@ export default function AboutPage() {
             />
           </div>
           <div>
-            <span data-reveal="up" className="tag">Who we are</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">
               A specialized industrial safety business
             </h2>
             <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -87,8 +86,8 @@ export default function AboutPage() {
       {/* Mission */}
       <section className="bg-[#f6f4ef] py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center">
-          <span data-reveal="up" className="tag">Our mission</span>
-          <p data-reveal="up-3" className="mt-6 text-2xl font-medium leading-snug text-panel md:text-4xl">
+          <h2 data-reveal="up" className="text-3xl leading-tight text-panel md:text-5xl">Our Mission</h2>
+          <p data-reveal="up-2" className="mt-6 text-2xl font-medium leading-snug text-panel md:text-4xl">
             Our mission is to provide reliable industrial safety solutions
             through strategic product sourcing, effective distribution, and
             strong business partnerships.
@@ -104,8 +103,7 @@ export default function AboutPage() {
       <section className="bg-panel py-20 text-white md:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span data-reveal="up" className="tag tag-light">What we do</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight md:text-5xl">
               From sourcing to supply, one dependable partner
             </h2>
             <div data-reveal="image" className="photo-frame relative mt-10 aspect-[4/3]">
@@ -130,8 +128,7 @@ export default function AboutPage() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span data-reveal="up" className="tag">Our commitment</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-5xl">
               Built on trust, transparency, reliability and mutual growth
             </h2>
             <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -165,8 +162,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-[#111]/75" />
         </div>
         <div className="mx-auto max-w-4xl px-4 py-24 text-center md:py-32">
-          <span data-reveal="up" className="tag tag-light">Growing together</span>
-          <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">
+          <h2 data-reveal="up-2" className="text-3xl leading-tight md:text-5xl">
             We welcome opportunities to collaborate
           </h2>
           <p data-reveal="up-3" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
@@ -189,6 +185,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

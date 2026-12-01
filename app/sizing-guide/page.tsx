@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Ruler, Hand, ArrowRight } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   title: "Glove Sizing Guide",
@@ -42,7 +43,6 @@ export default function SizingGuidePage() {
   return (
     <>
       <PageBanner
-        tag="Fit reference"
         title="Glove Sizing Guide"
         text="How to measure a hand and match it to the S–XL size runs printed in our catalog."
         src="/hero.webp"
@@ -132,6 +132,7 @@ export default function SizingGuidePage() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

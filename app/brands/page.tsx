@@ -5,6 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import BrandTile from "@/components/BrandTile";
 import StockImage from "@/components/StockImage";
 import { BRANDS } from "@/data/brands";
+import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   title: "Our Brands",
@@ -17,7 +18,6 @@ export default function BrandsPage() {
   return (
     <>
       <PageBanner
-        tag="Our Brands"
         title="Building Strong Partnerships with Quality Brands"
         text="Quality brands across industrial safety, hand protection and workplace supplies."
         photo="leatherGloves"
@@ -27,7 +27,7 @@ export default function BrandsPage() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <span data-reveal="up" className="tag">Featured brands</span>
+            <h2 data-reveal="up" className="text-3xl leading-tight text-panel md:text-5xl">Featured Brands</h2>
             <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
               Explore our portfolio of brands across industrial safety, hand
               protection, and workplace supplies. At Moongoon, we are committed
@@ -50,8 +50,7 @@ export default function BrandsPage() {
           <div className="absolute inset-0 bg-[#111]/75" />
         </div>
         <div className="mx-auto max-w-4xl px-4 py-24 text-center md:py-32">
-          <span data-reveal="up" className="tag tag-light">Brand partnership</span>
-          <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Grow Together</h2>
+          <h2 data-reveal="up-2" className="text-3xl leading-tight md:text-5xl">Let&apos;s Grow Together</h2>
           <p data-reveal="up-3" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
             We welcome opportunities to collaborate with brands and
             manufacturers looking to develop new distribution opportunities and
@@ -64,6 +63,7 @@ export default function BrandsPage() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

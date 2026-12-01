@@ -288,28 +288,6 @@ h4 {
   text-transform: uppercase;
 }
 
-/* Section label: uppercase text led by a short yellow rule (no box). */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--panel);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.tag::before {
-  content: "";
-  width: 2.25rem;
-  height: 2px;
-  flex-shrink: 0;
-  background: var(--brand);
-}
-/* On dark grounds. */
-.tag-light {
-  color: var(--brand);
-}
 
 /* One button pair across the site: solid orange + light outline on dark. */
 .btn-primary,
@@ -454,44 +432,47 @@ h4 {
   }
 }
 
-/* Scroll reveals use CSS scroll-driven animations: each marked element
-   animates as it enters the viewport, tied to scroll position. No script, so
-   nothing can fight React; browsers without support (and reduced motion)
-   just show the content. Animations touch `transform`, `opacity` and
-   `clip-path` only — Tailwind's hover lift uses the separate `translate` /
-   `scale` properties, so hover effects keep working.
+/* Scroll reveals (components/RevealObserver.tsx sets `data-in` when an
+   element scrolls into view; works in every current browser).
 
-   data-reveal="up" | "up-2" | "up-3"  rise in (-2 / -3 start a little later)
+   data-reveal="up" | "up-2" | "up-3"  rise in (-2 / -3 a beat later)
    data-reveal="image"                  photo opens from the bottom
-   data-reveal-stagger="up"             each child rises in, left to right  */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal^="up"],
-    [data-reveal-stagger] > * {
-      animation: revealUp linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 75%;
-    }
-    [data-reveal="up-2"] {
-      animation-range: entry 12% entry 82%;
-    }
-    [data-reveal="up-3"] {
-      animation-range: entry 18% entry 88%;
-    }
-    [data-reveal-stagger] > :nth-child(4n + 2) {
-      animation-range: entry 12% entry 82%;
-    }
-    [data-reveal-stagger] > :nth-child(4n + 3) {
-      animation-range: entry 18% entry 88%;
-    }
-    [data-reveal-stagger] > :nth-child(4n + 4) {
-      animation-range: entry 24% entry 94%;
-    }
-    [data-reveal="image"] {
-      animation: revealImage linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
+   data-reveal-stagger                  children rise in one after another
+
+   Hidden only when scripting is on and motion is allowed; a failsafe
+   animation shows anything still hidden after 3.5 s, so content can never
+   stay invisible. Animations use `transform`/`opacity`/`clip-path` only,
+   so Tailwind's hover lift (`translate`/`scale`) keeps working.        */
+@keyframes revealFailsafe {
+  to {
+    opacity: 1;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :is([data-reveal], [data-reveal-stagger] > *):not([data-in]) {
+    opacity: 0;
+    animation: revealFailsafe 0.6s ease 3.5s forwards;
+  }
+  :is([data-reveal^="up"], [data-reveal-stagger] > *)[data-in] {
+    animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-reveal="up-2"][data-in] {
+    animation-delay: 0.12s;
+  }
+  [data-reveal="up-3"][data-in] {
+    animation-delay: 0.24s;
+  }
+  [data-reveal-stagger] > :nth-child(4n + 2)[data-in] {
+    animation-delay: 0.1s;
+  }
+  [data-reveal-stagger] > :nth-child(4n + 3)[data-in] {
+    animation-delay: 0.2s;
+  }
+  [data-reveal-stagger] > :nth-child(4n + 4)[data-in] {
+    animation-delay: 0.3s;
+  }
+  [data-reveal="image"][data-in] {
+    animation: revealImage 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 }
 

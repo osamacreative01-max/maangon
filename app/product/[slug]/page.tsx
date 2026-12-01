@@ -16,6 +16,7 @@ import {
   productsByCategory,
 } from "@/data/products";
 import { siteConfig, CONTACT } from "@/data/site";
+import RevealObserver from "@/components/RevealObserver";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -156,17 +157,7 @@ export default async function ProductPage({ params }: Params) {
 
             {/* Info */}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                {category && (
-                  <Link href={`/category/${category.slug}`} className="tag transition-colors hover:text-brand-dark">
-                    {category.name}
-                  </Link>
-                )}
-                {product.group && (
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500">{product.group}</span>
-                )}
-              </div>
-              <h1 className="mt-5 text-4xl leading-[1.08] text-panel md:text-5xl">
+              <h1 className="text-4xl leading-[1.08] text-panel md:text-5xl">
                 {product.name}
               </h1>
 
@@ -231,7 +222,6 @@ export default async function ProductPage({ params }: Params) {
       {related.length > 0 && (
         <section className="bg-[#f6f4ef] py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-4">
-            <span data-reveal="up" className="tag">Same category</span>
             <h2 data-reveal="up-2" className="mb-10 mt-5 text-3xl leading-tight text-panel md:text-4xl">
               More {category?.name}
             </h2>
@@ -243,6 +233,7 @@ export default async function ProductPage({ params }: Params) {
           </div>
         </section>
       )}
+      <RevealObserver />
     </>
   );
 }

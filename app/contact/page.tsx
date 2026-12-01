@@ -4,6 +4,7 @@ import InquiryForm from "@/components/InquiryForm";
 import PageBanner from "@/components/PageBanner";
 import { ALL_PRODUCTS } from "@/data/products";
 import { siteConfig, CONTACT, FULL_ADDRESS } from "@/data/site";
+import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -28,7 +29,6 @@ export default function ContactPage() {
   return (
     <>
       <PageBanner
-        tag="Contact Us"
         title="Let's Connect"
         text="Whether you are interested in our products, wholesale opportunities, or becoming a business partner, we welcome the opportunity to connect with you."
         photo="forkliftLoading"
@@ -39,8 +39,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-12 lg:gap-16">
           {/* Company information */}
           <div className="lg:col-span-5">
-            <span data-reveal="up" className="tag">Get in touch</span>
-            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-4xl">
+            <h2 data-reveal="up-2" className="text-3xl leading-tight text-panel md:text-4xl">
               Explore how we can work together
             </h2>
             <p data-reveal="up-3" className="mt-4 leading-relaxed text-zinc-600">
@@ -106,6 +105,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }
