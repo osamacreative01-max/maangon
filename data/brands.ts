@@ -23,7 +23,7 @@ export const BRANDS: Brand[] = [
   { slug: "sigma", name: "Sigma Stretch Film", line: "Cast stretch film", category: "packaging-shipping" },
   { slug: "showa", name: "SHOWA", line: "Atlas grip gloves", category: "hand-protection" },
   { slug: "hengrui", name: "Hengrui", line: "Coated work gloves", category: "hand-protection" },
-  { slug: "safeguard", name: "Safeguard" },
+  { slug: "safeguard", name: "Safeguard", line: "Hi-vis winter & nitrile gloves", category: "hand-protection" },
   { slug: "emerald", name: "Emerald", line: "Vinyl & nitrile gloves", category: "hand-protection" },
   { slug: "shamrock", name: "Shamrock", line: "Latex exam gloves", category: "hand-protection" },
   { slug: "jumuk", name: "Jumuk Supplies" },

@@ -14,6 +14,7 @@ import {
   Phone,
 } from "lucide-react";
 import StockImage from "@/components/StockImage";
+import HeroSlider from "@/components/HeroSlider";
 import BrandTile from "@/components/BrandTile";
 import CategoryTile from "@/components/CategoryTile";
 import ProductCard from "@/components/ProductCard";
@@ -90,12 +91,11 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative isolate overflow-hidden bg-panel text-white">
-        <div className="absolute inset-0 -z-10">
-          <StockImage photo="gloveWorker" sizes="100vw" priority className="hero-zoom" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#111]/90 via-[#111]/70 to-[#111]/25" />
-        </div>
-        <div className="mx-auto flex min-h-[calc(100svh-var(--header-h))] max-w-7xl flex-col justify-center px-4 py-20 md:min-h-[640px] lg:min-h-[calc(100svh-var(--header-h))] lg:max-h-[820px]">
+      <HeroSlider
+        photos={["gloveWorker", "hiVisCrew", "forkliftLoading"]}
+        labels={["Gloves at work on the jobsite", "Site crew in hi-vis", "Loading orders at the warehouse dock"]}
+      >
+        <div className="mx-auto flex min-h-[calc(100svh-var(--header-h))] max-w-7xl flex-col justify-center px-4 pb-28 pt-20 md:min-h-[640px] lg:min-h-[calc(100svh-var(--header-h))] lg:max-h-[820px]">
           <h1 className="enter-1 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04]">
             Your Partner in Industrial <span className="text-brand">Hand Protection</span>
           </h1>
@@ -115,7 +115,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       {/* 2. Brand logos */}
       <section className="bg-[#f6f4ef] py-16 md:py-20">

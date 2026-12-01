@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: Params) {
   const brandKey = (n: string) => n.toLowerCase().replace(/[^a-z]/g, "");
   const brand = BRANDS.find((b) => {
     const first = brandKey(b.name.split(" ")[0]);
-    return brandKey(product.name).includes(first) || (b.slug === "hengrui" && /heng ?rui/i.test(product.name));
+    return brandKey(product.name).includes(first) || (b.slug === "hengrui" && /heng ?rui/i.test(product.name)) || (b.slug === "safeguard" && /^SG /.test(product.name));
   });
 
   // Product structured data (no prices anywhere — quote model).

@@ -404,23 +404,21 @@ h4 {
 @keyframes revealUp {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translate3d(0, 28px, 0);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 @keyframes revealImage {
   from {
     opacity: 0;
-    clip-path: inset(22% 0 0 0 round 12px);
-    transform: scale(1.06);
+    transform: translate3d(0, 40px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0 round 12px);
-    transform: none;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes heroZoom {
@@ -432,48 +430,41 @@ h4 {
   }
 }
 
-/* Scroll reveals (components/RevealObserver.tsx sets `data-in` when an
-   element scrolls into view; works in every current browser).
+/* Scroll reveals (components/RevealObserver.tsx marks elements with
+   `data-in` as they scroll into view; works in every current browser).
 
    data-reveal="up" | "up-2" | "up-3"  rise in (-2 / -3 a beat later)
-   data-reveal="image"                  photo opens from the bottom
+   data-reveal="image"                  photo rises and settles from a zoom
    data-reveal-stagger                  children rise in one after another
 
-   Hidden only when scripting is on and motion is allowed; a failsafe
-   animation shows anything still hidden after 3.5 s, so content can never
-   stay invisible. Animations use `transform`/`opacity`/`clip-path` only,
-   so Tailwind's hover lift (`translate`/`scale`) keeps working.        */
-@keyframes revealFailsafe {
-  to {
-    opacity: 1;
-  }
+   Content is hidden only once the observer has started (html has
+   data-reveal-ready), and on first load anything already on screen is
+   marked data-in="static" — so nothing ever flickers or replays. Only
+   transform and opacity animate (GPU-composited, smooth); Tailwind's hover
+   lift uses the separate translate/scale properties and keeps working.   */
+[data-reveal-ready] :is([data-reveal], [data-reveal-stagger] > *):not([data-in]) {
+  opacity: 0;
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  :is([data-reveal], [data-reveal-stagger] > *):not([data-in]) {
-    opacity: 0;
-    animation: revealFailsafe 0.6s ease 3.5s forwards;
-  }
-  :is([data-reveal^="up"], [data-reveal-stagger] > *)[data-in] {
-    animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  [data-reveal="up-2"][data-in] {
-    animation-delay: 0.12s;
-  }
-  [data-reveal="up-3"][data-in] {
-    animation-delay: 0.24s;
-  }
-  [data-reveal-stagger] > :nth-child(4n + 2)[data-in] {
-    animation-delay: 0.1s;
-  }
-  [data-reveal-stagger] > :nth-child(4n + 3)[data-in] {
-    animation-delay: 0.2s;
-  }
-  [data-reveal-stagger] > :nth-child(4n + 4)[data-in] {
-    animation-delay: 0.3s;
-  }
-  [data-reveal="image"][data-in] {
-    animation: revealImage 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
+[data-reveal-ready] :is([data-reveal^="up"], [data-reveal-stagger] > *)[data-in=""] {
+  animation: revealUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+[data-reveal-ready] [data-reveal="up-2"][data-in=""] {
+  animation-delay: 0.1s;
+}
+[data-reveal-ready] [data-reveal="up-3"][data-in=""] {
+  animation-delay: 0.2s;
+}
+[data-reveal-ready] [data-reveal-stagger] > :nth-child(4n + 2)[data-in=""] {
+  animation-delay: 0.09s;
+}
+[data-reveal-ready] [data-reveal-stagger] > :nth-child(4n + 3)[data-in=""] {
+  animation-delay: 0.18s;
+}
+[data-reveal-ready] [data-reveal-stagger] > :nth-child(4n + 4)[data-in=""] {
+  animation-delay: 0.27s;
+}
+[data-reveal-ready] [data-reveal="image"][data-in=""] {
+  animation: revealImage 1.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Banner content rises in once on page load (no script needed). */
@@ -501,11 +492,46 @@ h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal-ready] :is([data-reveal], [data-reveal-stagger] > *) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
   .enter-1,
   .enter-2,
   .enter-3,
   .enter-4,
   .hero-zoom {
+    animation: none !important;
+  }
+}
+
+/* Home hero slider: slow zoom while a photo shows, and the progress bar. */
+@keyframes slideZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slide-zoom {
+  animation: slideZoom 7.5s ease-out both;
+  will-change: transform;
+}
+@keyframes slideProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.slide-progress {
+  animation: slideProgress 6s linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-zoom,
+  .slide-progress {
     animation: none !important;
   }
 }
