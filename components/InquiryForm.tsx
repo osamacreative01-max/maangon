@@ -1,43 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Send, Phone, Mail, CheckCircle2 } from "lucide-react";
-import Link from "next/link";
-import { quoteRequestSchema, type QuoteRequest } from "@/lib/quote-schema";
-import { useQuoteStore, type QuoteItem } from "@/lib/quote-store";
+import { INQUIRY_TYPES, quoteRequestSchema, type QuoteRequest } from "@/lib/quote-schema";
 import { siteConfig, CONTACT } from "@/data/site";
 
-type Props = {
-  /** Include the quote-list items in the payload (quote page). */
-  withItems?: boolean;
-  submitLabel?: string;
-  /** Prefill a message (contact page uses a general-inquiry default). */
-  defaultMessage?: string;
+/** `?type=` values used by links across the site → inquiry type. */
+const TYPE_FROM_QUERY: Record<string, QuoteRequest["inquiryType"]> = {
+  brand: "Brand Partnership",
+  supplier: "Supplier Inquiry",
+  wholesale: "Wholesale Inquiry",
+  product: "Product Inquiry",
+  general: "General Business Inquiry",
 };
 
-function toQuoteItemInput(i: QuoteItem) {
-  return {
-    sku: i.sku,
-    productSlug: i.productSlug,
-    name: i.name,
-    label: i.label,
-    sizes: i.sizes,
-    packaging: i.packaging,
-    origin: i.origin,
-    image: i.image,
-    qty: i.qty,
-  };
-}
-
-export default function InquiryForm({
-  withItems = false,
-  submitLabel = "Send Quote Request",
-  defaultMessage = "",
-}: Props) {
-  const items = useQuoteStore((s) => s.items);
-  const clear = useQuoteStore((s) => s.clear);
+/**
+ * Business inquiry form (brief section 5.5): full name, company, business
+ * email, phone, inquiry type and message. Spam protection: a hidden honeypot
+ * field plus a per-IP rate limit in /api/quote. A product page link
+ * (?type=product&product=<slug>) preselects the type and names the product.
+ */
+export default function InquiryForm({ productName }: { productName?: Record<string, string> }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [delivered, setDelivered] = useState(true);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -48,106 +33,101 @@ export default function InquiryForm({
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<QuoteRequest>({
     resolver: zodResolver(quoteRequestSchema),
     defaultValues: {
+      inquiryType: undefined,
       name: "",
       company: "",
       email: "",
       phone: "",
-      message: defaultMessage,
+      message: "",
     },
   });
+
+  // Preselect from the link the visitor came through.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const type = TYPE_FROM_QUERY[params.get("type") ?? ""];
+    if (type) setValue("inquiryType", type);
+    const slug = params.get("product");
+    const name = slug && productName?.[slug];
+    if (name) setValue("message", `I would like more information about ${name}: `);
+  }, [setValue, productName]);
 
   const onSubmit = async (values: QuoteRequest) => {
     setStatus("sending");
     setServerError(null);
     try {
-      const payload = {
-        ...values,
-        items: withItems ? items.map(toQuoteItemInput) : [],
-        // Honeypot — humans never see this field; bots fill it.
-        website: honeypot,
-      };
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        // Honeypot — humans never see this field; bots fill it.
+        body: JSON.stringify({ ...values, items: [], website: honeypot }),
       });
       const data = (await res.json()) as { ok: boolean; delivered?: boolean; error?: string };
       if (!res.ok || !data.ok) {
         setStatus("error");
-        setServerError(data.error ?? "Something went wrong — please call us instead.");
+        setServerError(data.error ?? "Something went wrong. Please call or email us instead.");
         return;
       }
       setDelivered(Boolean(data.delivered));
       setStatus("done");
       reset();
       setHoneypot("");
-      if (withItems) clear();
     } catch {
       setStatus("error");
-      setServerError("Network error — please call us instead.");
+      setServerError("Network error. Please call or email us instead.");
     }
   };
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center">
+      <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center" role="status">
         <CheckCircle2 size={44} className="mx-auto text-brand-dark" />
-        <h3 className="mt-4 text-3xl text-panel">Request received</h3>
+        <h3 className="mt-4 text-3xl text-panel">Thank you, we received your inquiry</h3>
         {delivered ? (
-          <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-            Thank you — our team will review your request and reply by email,
-            usually within one business day.
+          <p className="mt-3 leading-relaxed text-zinc-600">
+            Our team will review it and reply by email, usually within one business day.
           </p>
         ) : (
-          <div className="mt-3 rounded-lg bg-zinc-50 p-4 text-left text-sm text-zinc-600">
-            <p className="font-semibold text-panel">Your details were validated.</p>
-            <p className="mt-1">
-              Online delivery is not configured on this site yet, so please
-              reach us directly — we don&apos;t want your request lost:
-            </p>
-          </div>
+          <p className="mt-3 leading-relaxed text-zinc-600">
+            Your details were checked, but email delivery is not switched on for this
+            site yet. Please also reach us directly so nothing is missed:
+          </p>
         )}
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
-          <a
-            href={CONTACT.tel}
-            className="btn-primary"
-          >
-            <Phone size={15} /> Call {siteConfig.phone}
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={CONTACT.tel} className="btn-primary">
+            <Phone size={15} /> {siteConfig.phone}
           </a>
-          <a
-            href={CONTACT.mail}
-            className="btn-ghost-dark"
-          >
+          <a href={CONTACT.mail} className="btn-ghost-dark">
             <Mail size={15} /> {siteConfig.email}
           </a>
-          <Link
-            href="/products"
-            className="inline-flex items-center rounded px-4 py-2.5 text-sm font-semibold text-brand-dark hover:underline"
-            onClick={() => setTimeout(() => setStatus("idle"), 0)}
-          >
-            Continue browsing
-          </Link>
         </div>
       </div>
     );
   }
 
   const field =
-    "w-full rounded-lg border bg-white px-4 py-3 text-base outline-none transition-colors placeholder:text-zinc-400";
-  const okBorder = "border-zinc-300 focus:border-brand focus:ring-2 focus:ring-brand/20";
+    "w-full rounded-md border bg-white px-4 py-3 text-base text-panel outline-none transition-colors placeholder:text-zinc-400";
+  const okBorder = "border-zinc-300 focus:border-brand focus:ring-2 focus:ring-brand/25";
   const errBorder = "border-accent-red focus:border-accent-red focus:ring-2 focus:ring-accent-red/20";
-
-  const errMsg = (key: keyof QuoteRequest) =>
-    errors[key]?.message as string | undefined;
+  const label = "mb-1.5 block text-sm font-semibold text-panel";
+  const errMsg = (key: keyof QuoteRequest) => errors[key]?.message as string | undefined;
+  const err = (k: keyof QuoteRequest) =>
+    errMsg(k) ? (
+      <p id={`qf-${k}-err`} className="mt-1.5 text-sm text-accent-red">
+        {errMsg(k)}
+      </p>
+    ) : null;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
       {/* Honeypot — hidden from humans */}
       <input
         type="text"
+        name="website"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
@@ -156,117 +136,120 @@ export default function InquiryForm({
         onChange={(e) => setHoneypot(e.target.value)}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="qf-name" className="mb-1 block text-sm font-semibold text-zinc-700">
-            Name *
+          <label htmlFor="qf-name" className={label}>
+            Full Name *
           </label>
           <input
             id="qf-name"
             type="text"
             autoComplete="name"
+            aria-invalid={!!errMsg("name")}
+            aria-describedby={errMsg("name") ? "qf-name-err" : undefined}
             className={`${field} ${errMsg("name") ? errBorder : okBorder}`}
             {...register("name")}
           />
-          {errMsg("name") && (
-            <p className="mt-1 text-xs text-accent-red">{errMsg("name")}</p>
-          )}
+          {err("name")}
         </div>
 
         <div>
-          <label htmlFor="qf-company" className="mb-1 block text-sm font-semibold text-zinc-700">
-            Company
+          <label htmlFor="qf-company" className={label}>
+            Company Name
           </label>
-          <input
-            id="qf-company"
-            type="text"
-            autoComplete="organization"
-            className={`${field} ${okBorder}`}
-            {...register("company")}
-          />
+          <input id="qf-company" type="text" autoComplete="organization" className={`${field} ${okBorder}`} {...register("company")} />
         </div>
 
         <div>
-          <label htmlFor="qf-email" className="mb-1 block text-sm font-semibold text-zinc-700">
-            Email *
+          <label htmlFor="qf-email" className={label}>
+            Business Email *
           </label>
           <input
             id="qf-email"
             type="email"
             autoComplete="email"
+            aria-invalid={!!errMsg("email")}
+            aria-describedby={errMsg("email") ? "qf-email-err" : undefined}
             className={`${field} ${errMsg("email") ? errBorder : okBorder}`}
             {...register("email")}
           />
-          {errMsg("email") && (
-            <p className="mt-1 text-xs text-accent-red">{errMsg("email")}</p>
-          )}
+          {err("email")}
         </div>
 
         <div>
-          <label htmlFor="qf-phone" className="mb-1 block text-sm font-semibold text-zinc-700">
-            Phone
+          <label htmlFor="qf-phone" className={label}>
+            Phone Number
           </label>
           <input
             id="qf-phone"
             type="tel"
             autoComplete="tel"
+            aria-invalid={!!errMsg("phone")}
+            aria-describedby={errMsg("phone") ? "qf-phone-err" : undefined}
             className={`${field} ${errMsg("phone") ? errBorder : okBorder}`}
             {...register("phone")}
           />
-          {errMsg("phone") && (
-            <p className="mt-1 text-xs text-accent-red">{errMsg("phone")}</p>
-          )}
+          {err("phone")}
         </div>
       </div>
 
       <div>
-        <label htmlFor="qf-message" className="mb-1 block text-sm font-semibold text-zinc-700">
-          {withItems ? "Message (optional)" : "How can we help? *"}
+        <label htmlFor="qf-inquiryType" className={label}>
+          Inquiry Type *
+        </label>
+        <select
+          id="qf-inquiryType"
+          defaultValue=""
+          aria-invalid={!!errMsg("inquiryType")}
+          aria-describedby={errMsg("inquiryType") ? "qf-inquiryType-err" : undefined}
+          className={`${field} ${errMsg("inquiryType") ? errBorder : okBorder} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23231f20' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+          {...register("inquiryType")}
+        >
+          <option value="" disabled>
+            Select an inquiry type
+          </option>
+          {INQUIRY_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+        {err("inquiryType")}
+      </div>
+
+      <div>
+        <label htmlFor="qf-message" className={label}>
+          Message *
         </label>
         <textarea
           id="qf-message"
-          rows={withItems ? 4 : 5}
+          rows={6}
+          aria-invalid={!!errMsg("message")}
+          aria-describedby={errMsg("message") ? "qf-message-err" : undefined}
           className={`${field} ${errMsg("message") ? errBorder : okBorder} resize-y`}
-          placeholder={
-            withItems
-              ? "Delivery location, target dates, or anything we should know…"
-              : "Tell us about your requirements…"
-          }
+          placeholder="Tell us about the products, brands or partnership you have in mind"
           {...register("message")}
         />
-        {errMsg("message") && (
-          <p className="mt-1 text-xs text-accent-red">{errMsg("message")}</p>
-        )}
+        {err("message")}
       </div>
 
       {serverError && (
-        <p className="rounded-md bg-accent-red/10 px-3 py-2 text-sm font-semibold text-accent-red">
+        <p className="rounded-md bg-accent-red/10 px-4 py-3 text-sm font-semibold text-accent-red" role="alert">
           {serverError}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="btn-primary w-full disabled:opacity-60 sm:w-auto"
-      >
+      <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
         {status === "sending" ? (
           <>
             <Loader2 size={16} className="animate-spin" /> Sending…
           </>
         ) : (
           <>
-            <Send size={16} /> {submitLabel}
+            <Send size={16} /> Send Inquiry
           </>
         )}
       </button>
-
-      <p className="text-xs text-zinc-400">
-        No prices online — we reply with wholesale pricing. Prefer to talk?{" "}
-        <a href={CONTACT.tel} className="font-semibold text-brand-dark hover:underline">
-          Call {siteConfig.phone}
-        </a>
-      </p>
     </form>
   );
 }

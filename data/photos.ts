@@ -60,6 +60,21 @@ export const PHOTOS = {
     alt: "Aerial view of a freight truck on a country highway",
     focus: "center",
   },
+  gloveWorker: {
+    id: "photo-1589939705384-5185137a7f0f",
+    alt: "Worker in a hard hat, hi-vis vest and work gloves cutting lumber on a jobsite bench",
+    focus: "70% 45%",
+  },
+  leatherGloves: {
+    id: "photo-1634852836003-c0aa5b67d243",
+    alt: "Pair of yellow leather work gloves on a workbench beside tools",
+    focus: "45% center",
+  },
+  hiVisCrew: {
+    id: "photo-1652303518379-c0ef1c9fb2b1",
+    alt: "Two site workers in hi-vis vests and hard hats on a construction site",
+    focus: "center 40%",
+  },
 } satisfies Record<string, StockPhoto>;
 
 export type PhotoKey = keyof typeof PHOTOS;

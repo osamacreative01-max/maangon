@@ -4,7 +4,7 @@
 /* Brand tokens (sampled from the printed catalog)                   */
 /* ---------------------------------------------------------------- */
 :root {
-  --background: #f7f7f8; /* off-white */
+  --background: #ffffff;
   --foreground: #231f20; /* charcoal */
   --brand: #f8a51b; /* catalog orange */
   --brand-dark: #d98c0a; /* pressed / hover orange */
@@ -29,8 +29,8 @@
   --color-brand-dark: var(--brand-dark);
   --color-panel: var(--panel);
   --color-accent-red: var(--accent-red);
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
-  --font-display: var(--font-diagramm), var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-saira), system-ui, sans-serif;
+  --font-display: var(--font-saira), system-ui, sans-serif;
 }
 
 body {
@@ -42,6 +42,7 @@ body {
      synthesis off so heavy weights render at the real bold file instead.
      (No italics/small-caps are used anywhere, so `none` is safe.) */
   font-synthesis: none;
+  font-size: 16px;
   overflow-x: hidden;
 }
 
@@ -62,8 +63,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: inherit;
 }
 
 /* Two-tone heading accent — orange last word(s). Only for large bold
@@ -276,28 +278,48 @@ h4 {
 /* ---------------------------------------------------------------- */
 :root {
   /* Height of the sticky masthead; the home hero slides under it. */
-  --header-h: 76px;
+  --header-h: 88px;
 }
 
 .eyebrow {
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Small boxed section tag (e.g. "ABOUT US") in the catalog yellow. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  background: #fff6e3;
+  color: var(--panel);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 /* One button pair across the site: solid orange + light outline on dark. */
 .btn-primary,
+.btn-dark,
 .btn-ghost-light,
 .btn-ghost-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 52px;
+  min-height: 50px;
   padding: 0 1.6rem;
-  border-radius: 999px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.25s,
@@ -313,6 +335,15 @@ h4 {
   background: #ffb73d;
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -12px rgba(248, 165, 27, 0.65);
+}
+.btn-dark {
+  background: var(--panel);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #000;
+  color: var(--brand);
+  transform: translateY(-2px);
 }
 .btn-ghost-light {
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -332,6 +363,7 @@ h4 {
   transform: translateY(-2px);
 }
 .btn-primary:active,
+.btn-dark:active,
 .btn-ghost-light:active,
 .btn-ghost-dark:active {
   transform: translateY(0) scale(0.98);

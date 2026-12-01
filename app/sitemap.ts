@@ -11,10 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/products`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/certifications`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/brands`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/sizing-guide`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/quote`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((c) => ({

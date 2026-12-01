@@ -6,50 +6,58 @@ import { siteConfig, CONTACT, FULL_ADDRESS } from "@/data/site";
 
 const YEAR = new Date().getFullYear();
 
-export default function Footer() {
-  const topCategories = CATEGORIES.slice(0, 6);
+const QUICK_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/brands", label: "Brands" },
+  { href: "/products", label: "Product Categories" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/sizing-guide", label: "Glove Sizing Guide" },
+];
 
+export default function Footer() {
   return (
-    <footer className="panel-bg text-zinc-300">
-      <div className="mx-auto max-w-7xl px-4 py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:pr-28">
-        {/* Brand */}
-        <div className="lg:col-span-1">
+    <footer className="bg-[#141213] text-zinc-400">
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 md:flex-row md:items-center">
+          <p className="text-xl font-medium uppercase tracking-[0.1em] text-white md:text-2xl">
+            {siteConfig.slogan}
+          </p>
+          <Link href="/contact" className="btn-primary">
+            Contact Now
+          </Link>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]">
+        <div>
           <Image
             src="/logo.webp"
             alt={`${siteConfig.company} logo`}
-            width={194}
-            height={50}
-            className="h-11 w-auto mb-4"
+            width={232}
+            height={60}
+            className="h-12 w-auto"
           />
-          <p className="text-sm leading-6 text-zinc-400">
-            Importer and wholesale distributor of work gloves, safety apparel
-            and jobsite supplies, shipping from Little Ferry, New Jersey to
-            distributors, retailers and contractors.
+          <p className="mt-5 max-w-sm leading-relaxed">
+            Importer and distributor of industrial safety work gloves, personal
+            protective equipment, packaging supplies and general industrial
+            supplies.
           </p>
           <a
             href={siteConfig.catalogPdf}
             download
-            className="mt-4 inline-flex items-center gap-2 rounded border border-brand/60 px-3.5 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-black transition-colors"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-brand/60 px-4 text-sm font-semibold uppercase tracking-[0.08em] text-brand transition-colors hover:bg-brand hover:text-panel"
           >
-            <Download size={15} />
-            Download Catalog (PDF)
+            <Download size={15} /> Product catalog (PDF)
           </a>
         </div>
 
-        {/* Navigation */}
         <div>
-          <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Navigation</h3>
-          <ul className="space-y-2 text-sm">
-            {[
-              { href: "/", label: "Home" },
-              { href: "/products", label: "Products" },
-              { href: "/about", label: "About" },
-              { href: "/certifications", label: "Certifications" },
-              { href: "/contact", label: "Contact" },
-              { href: "/quote", label: "Quote List" },
-            ].map((l) => (
+          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Quick links</h3>
+          <ul className="space-y-1">
+            {QUICK_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-brand transition-colors">
+                <Link href={l.href} className="inline-flex min-h-9 items-center transition-colors hover:text-brand">
                   {l.label}
                 </Link>
               </li>
@@ -57,13 +65,12 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Top categories */}
         <div>
-          <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Top Categories</h3>
-          <ul className="space-y-2 text-sm">
-            {topCategories.map((c) => (
+          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Categories</h3>
+          <ul className="space-y-1">
+            {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link href={`/category/${c.slug}`} className="hover:text-brand transition-colors">
+                <Link href={`/category/${c.slug}`} className="inline-flex min-h-9 items-center transition-colors hover:text-brand">
                   {c.name}
                 </Link>
               </li>
@@ -71,47 +78,34 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact */}
         <div>
-          <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Reach Out</h3>
-          <ul className="space-y-2.5 text-sm text-zinc-400">
-            <li className="flex items-start gap-2">
-              <Phone size={15} className="mt-0.5 shrink-0 text-brand" />
+          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Contact info</h3>
+          <ul className="space-y-3">
+            <li className="flex items-start gap-3">
+              <Phone size={16} className="mt-1 shrink-0 text-brand" />
               <span>
-                <a href={CONTACT.tel} className="hover:text-brand transition-colors">{siteConfig.phone}</a>
-                <span className="text-zinc-500"> (T)</span>
+                <a href={CONTACT.tel} className="transition-colors hover:text-brand">{siteConfig.phone}</a>
+                <span className="text-zinc-600"> (T) · </span>
+                <a href={`tel:${siteConfig.cell.replace(/-/g, "")}`} className="transition-colors hover:text-brand">{siteConfig.cell}</a>
+                <span className="text-zinc-600"> (C)</span>
               </span>
             </li>
-            <li className="flex items-start gap-2">
-              <Phone size={15} className="mt-0.5 shrink-0 text-brand" />
-              <span>
-                <a href={`tel:${siteConfig.cell.replace(/-/g, "")}`} className="hover:text-brand transition-colors">
-                  {siteConfig.cell}
-                </a>
-                <span className="text-zinc-500"> (C)</span>
-              </span>
+            <li className="flex items-start gap-3">
+              <Printer size={16} className="mt-1 shrink-0 text-brand" />
+              <span>{siteConfig.fax} <span className="text-zinc-600">(F)</span></span>
             </li>
-            <li className="flex items-start gap-2">
-              <Printer size={15} className="mt-0.5 shrink-0 text-brand" />
-              <span>
-                {siteConfig.fax}
-                <span className="text-zinc-500"> (F)</span>
-              </span>
+            <li className="flex items-start gap-3">
+              <Mail size={16} className="mt-1 shrink-0 text-brand" />
+              <a href={CONTACT.mail} className="break-all transition-colors hover:text-brand">{siteConfig.email}</a>
             </li>
-            <li className="flex items-start gap-2">
-              <Mail size={15} className="mt-0.5 shrink-0 text-brand" />
-              <a href={CONTACT.mail} className="hover:text-brand transition-colors break-all">
-                {siteConfig.email}
-              </a>
-            </li>
-            <li className="flex items-start gap-2">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-brand" />
-              <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="hover:text-brand transition-colors">
+            <li className="flex items-start gap-3">
+              <MapPin size={16} className="mt-1 shrink-0 text-brand" />
+              <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-brand">
                 {FULL_ADDRESS}
               </a>
             </li>
-            <li className="flex items-start gap-2">
-              <Clock size={15} className="mt-0.5 shrink-0 text-brand" />
+            <li className="flex items-start gap-3">
+              <Clock size={16} className="mt-1 shrink-0 text-brand" />
               <span>{siteConfig.hours}</span>
             </li>
           </ul>
@@ -119,11 +113,10 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 text-xs text-zinc-500 flex flex-wrap justify-between gap-2 md:pb-6 md:pr-28">
-          <span>© {YEAR} {siteConfig.company}. All rights reserved.</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-xs text-zinc-500">
+          <span>© {YEAR} {siteConfig.company} All rights reserved.</span>
           <span>
-            Wholesale &amp; bulk orders welcome. Call for pricing. Logistics
-            photographs via{" "}
+            Wholesale &amp; B2B only. Banner photographs via{" "}
             <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand">
               Unsplash
             </a>

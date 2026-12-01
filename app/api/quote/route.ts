@@ -37,6 +37,7 @@ function clientIp(req: Request): string {
 }
 
 function buildEmailBody(data: {
+  inquiryType: string;
   name: string;
   company?: string;
   email: string;
@@ -53,7 +54,8 @@ function buildEmailBody(data: {
   }[];
 }): string {
   const lines: string[] = [
-    `Name: ${data.name}`,
+    `Inquiry type: ${data.inquiryType}`,
+    `Full name: ${data.name}`,
     data.company ? `Company: ${data.company}` : null,
     `Email: ${data.email}`,
     data.phone ? `Phone: ${data.phone}` : null,
@@ -71,7 +73,7 @@ function buildEmailBody(data: {
     }
   }
 
-  lines.push("", "— Sent from moongooncorp.com website quote form");
+  lines.push("", "— Sent from the moongooncorp.com contact form");
   return lines.join("\n");
 }
 
@@ -138,10 +140,11 @@ export async function POST(req: Request) {
 
   const hasItems = (data.items?.length ?? 0) > 0;
   const subject = hasItems
-    ? `Website quote request — ${data.name} (${data.items!.length} line(s))`
-    : `Website inquiry — ${data.name}`;
+    ? `${data.inquiryType} — ${data.name} (${data.items!.length} line(s))`
+    : `${data.inquiryType} — ${data.name}${data.company ? ` (${data.company})` : ""}`;
 
   const text = buildEmailBody({
+    inquiryType: data.inquiryType,
     name: data.name,
     company: data.company || undefined,
     email: data.email,

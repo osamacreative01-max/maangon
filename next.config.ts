@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_CATEGORY_REDIRECTS } from "./data/categories";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -10,6 +11,18 @@ const nextConfig: NextConfig = {
     // An omitted `quality` snaps to the closest allowed value (85).
     qualities: [85, 92],
     formats: ["image/avif", "image/webp"],
+  },
+  // Old category URLs (before the brief's 8 categories) and removed pages.
+  async redirects() {
+    return [
+      ...Object.entries(LEGACY_CATEGORY_REDIRECTS).map(([from, to]) => ({
+        source: `/category/${from}`,
+        destination: `/category/${to}`,
+        permanent: true,
+      })),
+      { source: "/quote", destination: "/contact", permanent: false },
+      { source: "/certifications", destination: "/about", permanent: false },
+    ];
   },
   turbopack: {
     rules: {

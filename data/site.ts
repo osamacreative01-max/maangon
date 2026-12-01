@@ -9,11 +9,11 @@
  */
 
 export const siteConfig = {
-  company: "Moongoon Corporation",
+  company: "Moongoon Corp.",
   shortName: "Moongoon",
-  tagline: "Industrial Work Gloves",
+  tagline: "Industrial Hand Protection, PPE & Industrial Supplies",
   description:
-    "Wholesale importer and supplier of industrial work gloves, safety apparel, tarps, sandbags and stretch film. Bulk and B2B orders welcome.",
+    "Moongoon Corp. imports and distributes industrial safety work gloves, personal protective equipment, packaging supplies and general industrial supplies for business customers.",
 
   // Contact — T/C/F/E per catalog back cover.
   phone: "201-814-0813", // Main (tel)
@@ -41,6 +41,9 @@ export const siteConfig = {
 
   // Stats — computed where possible; optional ones stay hidden until confirmed.
   // TODO confirm with client: years in business, client count, countries served.
+  /** Corporate tagline from the brief. */
+  slogan: "Quality Products. Reliable Distribution. Strong Partnerships.",
+
   stats: {
     totalProducts: 0, // computed at build from PRODUCTS
     totalCategories: 0, // computed at build from CATEGORIES

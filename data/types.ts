@@ -32,6 +32,8 @@ export type Product = {
   slug: string;
   name: string;
   categorySlug: string;
+  /** Sub-group inside the category (e.g. "Latex Gloves"), used as a filter. */
+  group?: string;
   /** Origin / theme tags for filtering. */
   tags: ProductTag[];
   /** One-line description used on cards. */

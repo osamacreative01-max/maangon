@@ -15,10 +15,96 @@ export const PRODUCTS: Product[] = [
   ...APPAREL_PRODUCTS,
 ];
 
-// Deduplicate by slug (last occurrence wins) so a SKU is never listed twice.
+/**
+ * Brief section 5.4: every product belongs to one of eight main categories,
+ * with a sub-group shown as a filter on the category page. The source data
+ * files keep their original catalog grouping; this table maps each product.
+ * Order of groups inside a category follows the order of this table.
+ */
+const ASSIGN: Record<string, [category: string, group: string]> = {
+  // Hand Protection
+  "red-coated-work-gloves": ["hand-protection", "Work Gloves"],
+  "blue-coated-work-gloves": ["hand-protection", "Work Gloves"],
+  "golden-elephant-foam-gloves": ["hand-protection", "Work Gloves"],
+  "heng-rui-coated-gloves": ["hand-protection", "Work Gloves"],
+  "sg-nitrile-gloves": ["hand-protection", "Nitrile-Coated Gloves"],
+  "showa-atlas-451": ["hand-protection", "SHOWA Atlas Gloves"],
+  "showa-atlas-300-blue": ["hand-protection", "SHOWA Atlas Gloves"],
+  "showa-atlas-300-black": ["hand-protection", "SHOWA Atlas Gloves"],
+  "premium-heavy-duty-rubber-gloves": ["hand-protection", "Rubber Gloves"],
+  "rubber-flock-gloves": ["hand-protection", "Rubber Gloves"],
+  "heavy-pvc-gloves": ["hand-protection", "Rubber Gloves"],
+  "shamrock-5-mil-exam-latex-gloves": ["hand-protection", "Latex Gloves"],
+  "total-max-15-mil-high-risk-gloves": ["hand-protection", "Latex Gloves"],
+  "emerald-3-mil-nitrile-gloves": ["hand-protection", "Nitrile Gloves"],
+  "emerald-6-mil-nitrile-gloves": ["hand-protection", "Nitrile Gloves"],
+  "emerald-4-mil-vinyl-gloves": ["hand-protection", "Vinyl Gloves"],
+  "sg-winter-gloves": ["hand-protection", "Lined Winter Gloves"],
+  "leather-winter-gloves": ["hand-protection", "Lined Winter Gloves"],
+  "white-cotton-work-gloves": ["hand-protection", "Cotton Gloves"],
+  "dotted-gloves": ["hand-protection", "Cotton Gloves"],
+  "brown-jersey-gloves": ["hand-protection", "Cotton Gloves"],
+  "split-leather-palm-gloves": ["hand-protection", "Leather & Driver Gloves"],
+  "split-driver-gloves": ["hand-protection", "Leather & Driver Gloves"],
+  "full-grain-leather-gloves": ["hand-protection", "Leather & Driver Gloves"],
+  "full-cowhide-driver-gloves": ["hand-protection", "Leather & Driver Gloves"],
+  // Eye Protection
+  "sas-eyewear": ["eye-protection", "SAS Safety Eyewear"],
+  // Safety Apparel
+  "solid-polyester-hoodie": ["safety-apparel", "Safety Clothing"],
+  "reflective-dry-fit-hoodie": ["safety-apparel", "Safety Clothing"],
+  "solid-bird-eye-hoodie": ["safety-apparel", "Safety Clothing"],
+  "solid-long-sleeves": ["safety-apparel", "Safety Clothing"],
+  "reflective-long-sleeves": ["safety-apparel", "Safety Clothing"],
+  "solid-short-sleeves": ["safety-apparel", "Safety Clothing"],
+  "winter-fur-lined-hoodie": ["safety-apparel", "Safety Clothing"],
+  "winter-bomber-jacket": ["safety-apparel", "Safety Clothing"],
+  "waterproof-light-jacket": ["safety-apparel", "Safety Clothing"],
+  "waterproof-winter-jacket": ["safety-apparel", "Safety Clothing"],
+  "winter-fleece-vest": ["safety-apparel", "Safety Vests"],
+  "fleece-lined-pants": ["safety-apparel", "Safety Pants"],
+  "crew-socks": ["safety-apparel", "Socks & Headwear"],
+  "winter-trooper-hat": ["safety-apparel", "Socks & Headwear"],
+  // Safety Footwear
+  "jacata-work-boots": ["safety-footwear", "Work Boots"],
+  "jacata-steel-toe-boots": ["safety-footwear", "Work Boots"],
+  "army-boots": ["safety-footwear", "Work Boots"],
+  "waterproof-boots": ["safety-footwear", "Work Boots"],
+  "slush-boots": ["safety-footwear", "Rain Boots"],
+  // Rainwear
+  rainwear: ["rainwear", "Raincoats & Rain Suits"],
+  // Packaging & Shipping Supplies
+  "sigma-stretch-film": ["packaging-shipping", "Stretch Wrap"],
+  "tuf-tape": ["packaging-shipping", "Warehouse & Packaging Tapes"],
+  // Site Safety
+  "safety-cones": ["site-safety", "Safety Cones"],
+  "construction-flag": ["site-safety", "Construction Flags"],
+  // General Industrial Supplies
+  sandbag: ["general-industrial", "Sandbags"],
+  "blue-poly-tarp": ["general-industrial", "Blue Tarps"],
+};
+
+const ORDER = Object.keys(ASSIGN);
+
+// Deduplicate by slug (last occurrence wins) so a SKU is never listed twice,
+// then assign each product to its brief category and sort by the table order.
 const bySlug = new Map<string, Product>();
-for (const p of PRODUCTS) bySlug.set(p.slug, p);
-export const ALL_PRODUCTS: Product[] = Array.from(bySlug.values());
+for (const p of PRODUCTS) {
+  const a = ASSIGN[p.slug];
+  if (!a) throw new Error(`Product "${p.slug}" has no category in data/products.ts ASSIGN`);
+  bySlug.set(p.slug, { ...p, categorySlug: a[0], group: a[1] });
+}
+export const ALL_PRODUCTS: Product[] = Array.from(bySlug.values()).sort(
+  (x, y) => ORDER.indexOf(x.slug) - ORDER.indexOf(y.slug)
+);
+
+/** Sub-groups of a category, in table order. */
+export function groupsOf(categorySlug: string): string[] {
+  const seen: string[] = [];
+  for (const p of ALL_PRODUCTS)
+    if (p.categorySlug === categorySlug && p.group && !seen.includes(p.group)) seen.push(p.group);
+  return seen;
+}
 
 // ---------------------------------------------------------------------------
 // Lookups

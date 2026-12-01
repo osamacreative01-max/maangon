@@ -2,44 +2,51 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown, ClipboardList, Download } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
 import { siteConfig, CONTACT } from "@/data/site";
-import { useQuoteStore } from "@/lib/quote-store";
-import { useMounted } from "@/lib/use-mounted";
-import QuoteDrawer from "./QuoteDrawer";
 
+/** The five pages the brief asks for, in its order. */
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products", mega: true },
-  { href: "/about", label: "About" },
-  { href: "/certifications", label: "Certifications" },
-  { href: "/contact", label: "Contact" },
-  { href: siteConfig.catalogPdf, label: "Catalog", download: true },
+  { href: "/about", label: "About Us" },
+  { href: "/brands", label: "Brands" },
+  { href: "/products", label: "Product Categories", mega: true },
+  { href: "/contact", label: "Contact Us" },
 ];
 
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  if (href === "/products")
+    return pathname.startsWith("/products") || pathname.startsWith("/category") || pathname.startsWith("/product/");
+  return pathname.startsWith(href);
+}
+
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const mounted = useMounted();
-  const pathname = usePathname();
-  // Every page opens on a dark photo hero except product detail pages.
-  const overHero = !pathname.startsWith("/product/") && !scrolled && !megaOpen;
-  const items = useQuoteStore((s) => s.items);
-  const setDrawerOpen = useQuoteStore((s) => s.setOpen);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile drawer is open.
+  // Close menus on navigation (state adjusted during render when the route
+  // changes, as React recommends, instead of in an effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMobileOpen(false);
+    setMegaOpen(false);
+  }
+
+  // Lock page scroll while the phone menu is open.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -47,50 +54,38 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Count is hydration-safe: only shown after mount.
-  const count = mounted ? items.reduce((n, i) => n + i.qty, 0) : 0;
-
   return (
     <>
-      {/* Masthead: transparent over the home hero, dark glass everywhere else */}
       <header
-        className={`sticky top-0 z-40 h-[var(--header-h)] transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          overHero
-            ? "border-b border-transparent bg-transparent"
-            : "border-b border-white/10 bg-[#141213]/90 backdrop-blur-md"
-        } text-white`}
+        className={`sticky top-0 z-40 h-[var(--header-h)] border-b bg-white transition-shadow duration-300 ${
+          scrolled ? "border-zinc-200 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.35)]" : "border-transparent"
+        }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-4">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${siteConfig.company} home`}>
             <Image
               src="/logo.webp"
               alt={`${siteConfig.company} logo`}
-              width={194}
-              height={50}
-              className="h-10 w-auto md:h-12"
+              width={232}
+              height={60}
+              className="h-11 w-auto md:h-[52px]"
               priority
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 text-[15px] font-medium lg:flex" aria-label="Main">
-            {NAV.map((link) =>
-              link.download ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  download
-                  className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white xl:inline-flex"
-                >
-                  <Download size={15} />
-                  {link.label}
-                </a>
-              ) : link.mega ? (
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {NAV.map((link) => {
+              const active = isActive(pathname, link.href);
+              const cls = `relative inline-flex h-11 items-center gap-1 px-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                active ? "text-brand-dark" : "text-panel hover:text-brand-dark"
+              }`;
+              return link.mega ? (
                 <div key={link.href} className="relative" onMouseEnter={() => setMegaOpen(true)}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                    className={cls}
                     aria-haspopup="true"
                     aria-expanded={megaOpen}
                     onFocus={() => setMegaOpen(true)}
@@ -100,54 +95,28 @@ export default function Header() {
                   </Link>
                 </div>
               ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-full px-3 py-2 transition-colors hover:bg-white/10 hover:text-white ${
-                    pathname === link.href ? "text-brand" : "text-white/85"
-                  }`}
-                >
+                <Link key={link.href} href={link.href} className={cls} aria-current={active ? "page" : undefined}>
                   {link.label}
                 </Link>
-              )
-            )}
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
             <a
               href={CONTACT.tel}
-              className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm text-white/85 transition-colors hover:text-brand 2xl:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap px-2 text-sm font-semibold text-panel transition-colors hover:text-brand-dark xl:inline-flex"
             >
-              <Phone size={15} /> {siteConfig.phone}
+              <Phone size={16} className="text-brand-dark" /> {siteConfig.phone}
             </a>
-            {/* Quote list button */}
+            <span className="hidden sm:block">
+              <Link href="/contact" className="btn-primary !min-h-11">
+                Contact Now
+              </Link>
+            </span>
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-4 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
-              aria-label={`Quote list, ${count} item${count === 1 ? "" : "s"}`}
-            >
-              <ClipboardList size={17} />
-              <span className="hidden sm:inline">Quote list</span>
-              {count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold text-black">
-                  {count}
-                </span>
-              )}
-            </button>
-
-            {/* CTA */}
-            <Link
-              href="/contact"
-              className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] sm:inline-flex"
-            >
-              Request a quote
-            </Link>
-
-            {/* Mobile hamburger */}
-            <button
-              type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-zinc-300 text-panel lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
@@ -157,117 +126,85 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mega menu */}
+        {/* Product categories dropdown */}
         <div
-          className={`absolute inset-x-0 top-full hidden lg:block transition-all duration-300 ${
-            megaOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+          className={`absolute inset-x-0 top-full hidden transition-all duration-200 lg:block ${
+            megaOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
           }`}
           onMouseEnter={() => setMegaOpen(true)}
         >
           <div className="mx-auto max-w-7xl px-4">
-            <div className="rounded-b-2xl border border-t-0 border-white/10 bg-[#141213] p-6 shadow-2xl shadow-black/40">
-              <p className="eyebrow mb-4 text-brand">
-                Product Categories
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-1">
+            <div className="ml-auto max-w-3xl rounded-b-xl border border-t-0 border-zinc-200 bg-white p-6 shadow-xl shadow-black/10">
+              <p className="eyebrow mb-4 text-brand-dark">Product categories</p>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-1">
                 {CATEGORIES.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/category/${c.slug}`}
-                    className="rounded px-2 py-1.5 text-base text-zinc-300 transition-colors hover:bg-white/5 hover:text-brand"
-                    onClick={() => setMegaOpen(false)}
+                    className="flex min-h-11 items-center rounded-md px-3 text-[15px] font-medium text-panel transition-colors hover:bg-[#fff6e3] hover:text-brand-dark"
                   >
                     {c.name}
                   </Link>
                 ))}
               </div>
+              <Link
+                href="/products"
+                className="link-draw mt-4 inline-block text-sm font-semibold uppercase tracking-[0.08em] text-panel"
+              >
+                View all categories
+              </Link>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile drawer */}
+      {/* Phone menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-panel/60 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-            aria-hidden
-          />
-          <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-              <Image src="/logo.webp" alt={`${siteConfig.company} logo`} width={160} height={42} className="h-10 w-auto" />
-              <button
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                className="rounded border border-zinc-300 p-2"
-                aria-label="Close menu"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <nav className="flex-1 overflow-y-auto px-4 py-4 text-base font-semibold" aria-label="Mobile">
-              {NAV.filter((l) => !l.mega && !l.download).map((link) => (
+        <div className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-zinc-200 px-4">
+            <Image src="/logo.webp" alt={`${siteConfig.company} logo`} width={232} height={60} className="h-11 w-auto" />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-zinc-300"
+              aria-label="Close menu"
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <nav className="flex-1 overflow-y-auto px-4 py-4" aria-label="Phone">
+            {NAV.map((link) => (
+              <div key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
-                  className="block rounded px-2 py-3 hover:bg-zinc-100"
-                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-14 items-center border-b border-zinc-100 text-lg font-semibold uppercase tracking-[0.06em] ${
+                    isActive(pathname, link.href) ? "text-brand-dark" : "text-panel"
+                  }`}
                 >
                   {link.label}
                 </Link>
-              ))}
-
-              {/* Products accordion */}
-              <button
-                type="button"
-                className="flex w-full items-center justify-between rounded px-2 py-3 hover:bg-zinc-100"
-                onClick={() => setMobileProductsOpen((v) => !v)}
-                aria-expanded={mobileProductsOpen}
-              >
-                Products
-                <ChevronDown size={16} className={`transition-transform ${mobileProductsOpen ? "rotate-180" : ""}`} />
-              </button>
-              {mobileProductsOpen && (
-                <div className="mb-2 pl-3 border-l-2 border-brand ml-2">
-                  <Link
-                    href="/products"
-                    className="block rounded px-2 py-2 text-zinc-700 hover:bg-zinc-100"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    All Products
-                  </Link>
-                  {CATEGORIES.map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/category/${c.slug}`}
-                      className="block rounded px-2 py-2 font-normal text-zinc-700 hover:bg-zinc-100"
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {c.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              <a
-                href={siteConfig.catalogPdf}
-                download
-                className="mt-2 flex items-center gap-2 rounded border border-zinc-300 px-2 py-3 text-brand-dark"
-                onClick={() => setMobileOpen(false)}
-              >
-                <Download size={16} /> Download Catalog (PDF)
-              </a>
-
-              <a href={CONTACT.tel} className="mt-4 flex items-center gap-2 rounded bg-brand px-3 py-3 text-black">
-                <Phone size={16} /> Call {siteConfig.phone}
-              </a>
-            </nav>
+                {link.mega && (
+                  <div className="grid grid-cols-1 border-b border-zinc-100 py-2 pl-3">
+                    {CATEGORIES.map((c) => (
+                      <Link key={c.slug} href={`/category/${c.slug}`} className="flex min-h-11 items-center text-[15px] text-zinc-600">
+                        {c.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+          <div className="grid gap-3 border-t border-zinc-200 p-4">
+            <a href={CONTACT.tel} className="btn-primary w-full">
+              <Phone size={16} /> Call {siteConfig.phone}
+            </a>
+            <a href={CONTACT.mail} className="btn-ghost-dark w-full">
+              <Mail size={16} /> {siteConfig.email}
+            </a>
           </div>
         </div>
       )}
-
-      <QuoteDrawer />
     </>
   );
 }

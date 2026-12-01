@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ruler, Hand, ArrowRight } from "lucide-react";
-import PageHero from "@/components/PageHero";
+import PageBanner from "@/components/PageBanner";
 
 export const metadata: Metadata = {
   title: "Glove Sizing Guide",
@@ -41,22 +41,16 @@ const NOTES = [
 export default function SizingGuidePage() {
   return (
     <>
-      <PageHero
+      <PageBanner
+        tag="Fit reference"
+        title="Glove Sizing Guide"
+        text="How to measure a hand and match it to the S–XL size runs printed in our catalog."
         src="/hero.webp"
-        srcAlt="Worker wearing white and red-dipped work gloves"
-        eyebrow="Fit reference"
-        title="Glove sizing guide."
         crumbs={[
           { href: "/", label: "Home" },
-          { href: "/certifications", label: "Certifications" },
+          { href: "/category/hand-protection", label: "Hand Protection" },
           { label: "Sizing guide" },
         ]}
-        description={
-          <p>
-            How to measure a hand and match it to the S–XL size runs printed in
-            our catalog.
-          </p>
-        }
       />
 
       {/* Measure steps */}

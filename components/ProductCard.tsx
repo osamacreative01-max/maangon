@@ -1,17 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import type { Product } from "@/data/types";
 import { productImage } from "@/data/products";
-import { getCategory } from "@/data/categories";
-import { useQuoteStore } from "@/lib/quote-store";
 import ProductImage from "./ProductImage";
 
 /**
- * Product card (grid + carousel). Shows the primary image, origin tag (when
- * known), a few spec chips, and an "Add to Quote" button that adds the first
- * variant to the quote list.
+ * Product card in the reference site's style: a small tag with the product's
+ * group, the photo, the name, a short spec line, and one full-width
+ * "View details" button. No prices and no cart (brief section 5.4-2).
  */
 export default function ProductCard({
   product,
@@ -20,93 +15,50 @@ export default function ProductCard({
   product: Product;
   priority?: boolean;
 }) {
-  const add = useQuoteStore((s) => s.add);
   const img = productImage(product);
   const v = product.variants[0];
-  const origin = v?.origin;
-
-  const chips = [v?.sizes, v?.label].filter(Boolean) as string[];
+  const spec = [
+    product.variants.length > 1 ? `${product.variants.length} item numbers` : v?.sku,
+    v?.sizes,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const href = `/product/${product.slug}`;
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_20px_40px_-24px_rgba(20,18,19,0.35)]">
-      <Link
-        href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden bg-[#f4f5f7]"
-        aria-label={product.name}
-      >
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)]">
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-[#f4f5f7]" tabIndex={-1} aria-hidden>
         <ProductImage
           src={img}
-          alt={product.name}
+          alt=""
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           priority={priority}
-          className="p-[8%] mix-blend-multiply transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
+          className="p-[9%] mix-blend-multiply transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
         />
-        {origin && (
-          <span className="absolute left-3 top-3 rounded-full bg-panel px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
-            Made in {origin}
+        {product.group && (
+          <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-brand px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-panel sm:text-[11px]">
+            {product.group}
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <span className="block truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
-          {getCategory(product.categorySlug)?.name ?? "Product"} ·{" "}
-          {product.variants.length > 1
-            ? `${product.variants.length} SKUs`
-            : v?.sku}
-        </span>
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-panel">
-          <Link href={`/product/${product.slug}`}>{product.name}</Link>
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <h3 className="text-base font-medium leading-snug text-panel md:text-lg">
+          <Link href={href} className="transition-colors hover:text-brand-dark">
+            {product.name}
+          </Link>
         </h3>
-
-        {chips.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {chips.slice(0, 2).map((c) => (
-              <span
-                key={c}
-                title={c}
-                className="max-w-full truncate rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600 transition-colors group-hover:bg-zinc-200/70"
-              >
-                {c}
-              </span>
-            ))}
-          </div>
-        )}
-        {v?.packaging && (
-          <span title={v.packaging} className="mt-1.5 block truncate text-[11px] text-zinc-400">
-            {v.packaging}
-          </span>
-        )}
-
-        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+        {spec && <p className="mt-1.5 truncate text-sm text-zinc-500">{spec}</p>}
+        <div className="mt-auto pt-4">
           <Link
-            href={`/product/${product.slug}`}
-            className="link-draw hidden whitespace-nowrap text-sm font-semibold text-panel sm:inline"
+            href={href}
+            className="flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-xs font-semibold uppercase tracking-[0.1em] text-panel transition-colors duration-300 hover:bg-[#ffb73d] md:min-h-12"
+            aria-label={`View details: ${product.name}`}
           >
             View details
           </Link>
-          <button
-            type="button"
-            onClick={() =>
-              v &&
-              add({
-                sku: v.sku,
-                productSlug: product.slug,
-                name: product.name,
-                label: v.label,
-                sizes: v.sizes,
-                packaging: v.packaging,
-                origin: v.origin,
-                image: v.image,
-              })
-            }
-            className="inline-flex h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand px-4 text-sm font-semibold sm:h-10 sm:w-auto sm:text-xs text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] active:translate-y-0 active:scale-95"
-            aria-label={`Add ${product.name} to quote list`}
-          >
-            <Plus size={14} /> Add to quote
-          </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
