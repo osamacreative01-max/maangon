@@ -27,7 +27,8 @@ export default function Header() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const mounted = useMounted();
   const pathname = usePathname();
-  const overHero = pathname === "/" && !scrolled && !megaOpen;
+  // Every page opens on a dark photo hero except product detail pages.
+  const overHero = !pathname.startsWith("/product/") && !scrolled && !megaOpen;
   const items = useQuoteStore((s) => s.items);
   const setDrawerOpen = useQuoteStore((s) => s.setOpen);
 
@@ -80,7 +81,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                  className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white xl:inline-flex"
                 >
                   <Download size={15} />
                   {link.label}
@@ -89,7 +90,7 @@ export default function Header() {
                 <div key={link.href} className="relative" onMouseEnter={() => setMegaOpen(true)}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     aria-haspopup="true"
                     aria-expanded={megaOpen}
                     onFocus={() => setMegaOpen(true)}
@@ -102,7 +103,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-full px-3.5 py-2 transition-colors hover:bg-white/10 hover:text-white ${
+                  className={`rounded-full px-3 py-2 transition-colors hover:bg-white/10 hover:text-white ${
                     pathname === link.href ? "text-brand" : "text-white/85"
                   }`}
                 >
@@ -115,7 +116,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={CONTACT.tel}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-white/85 transition-colors hover:text-brand xl:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm text-white/85 transition-colors hover:text-brand 2xl:inline-flex"
             >
               <Phone size={15} /> {siteConfig.phone}
             </a>
@@ -123,7 +124,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
+              className="relative inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-4 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
               aria-label={`Quote list, ${count} item${count === 1 ? "" : "s"}`}
             >
               <ClipboardList size={17} />
@@ -138,7 +139,7 @@ export default function Header() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="hidden h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] sm:inline-flex"
+              className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] sm:inline-flex"
             >
               Request a quote
             </Link>

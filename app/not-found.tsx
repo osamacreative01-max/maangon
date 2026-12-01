@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { SearchX, Home, ArrowRight } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
+import StockImage from "@/components/StockImage";
 
 export default function NotFound() {
   return (
-    <section className="panel-bg flex min-h-[70vh] items-center py-20 text-white">
+    <section className="relative isolate -mt-[var(--header-h)] flex min-h-[100svh] items-center overflow-hidden bg-panel pb-20 pt-[calc(var(--header-h)+4rem)] text-white">
+      <div className="absolute inset-0 -z-10 opacity-40">
+        <StockImage photo="containers" sizes="100vw" />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0d0c0c]/80 via-[#0d0c0c]/85 to-[#0d0c0c]" />
       <div className="mx-auto max-w-7xl px-4 text-center">
         <SearchX size={52} className="mx-auto text-brand" />
-        <p className="mt-6 text-sm font-bold uppercase tracking-widest text-brand">
+        <p className="eyebrow mt-6 text-brand">
           404 — Page not found
         </p>
-        <h1 className="mt-3 text-3xl font-black md:text-4xl">
-          This page isn&apos;t in the <span className="text-accent">catalog</span>
+        <h1 className="mx-auto mt-4 max-w-[16ch] text-[clamp(2.4rem,5vw,4.6rem)] leading-[1]">
+          This page isn&apos;t in the catalog.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-zinc-300">
           The link may be outdated, or the product moved. Try the catalog index
@@ -21,20 +26,20 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 font-bold text-black transition-colors hover:bg-brand-dark"
+            className="btn-primary"
           >
             <Home size={16} /> Back to home
           </Link>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-5 py-3 font-semibold transition-colors hover:border-brand hover:text-brand"
+            className="btn-ghost-light"
           >
             Browse all products <ArrowRight size={15} />
           </Link>
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
+          <p className="eyebrow mb-4 text-zinc-400">
             Popular categories
           </p>
           <div className="flex flex-wrap justify-center gap-2">
@@ -42,7 +47,7 @@ export default function NotFound() {
               <Link
                 key={c.slug}
                 href={`/category/${c.slug}`}
-                className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm text-zinc-300 transition-colors hover:border-brand hover:text-brand"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-sm text-zinc-300 transition-colors hover:border-brand hover:text-brand"
               >
                 {c.name}
               </Link>

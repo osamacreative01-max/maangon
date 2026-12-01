@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, FileCheck2, Globe2, ArrowRight, Ruler } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
+import StockImage from "@/components/StockImage";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -39,158 +41,134 @@ export default function CertificationsPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="panel-bg relative overflow-hidden py-16 text-white">
-        <span className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
-        <div className="mx-auto max-w-7xl px-4">
-          <span className="text-sm font-bold uppercase tracking-widest text-brand">
-            Quality &amp; Compliance
-          </span>
-          <h1 className="mt-2 max-w-3xl text-3xl font-black leading-tight md:text-5xl">
-            Certifications &amp; <span className="text-accent">Sourcing</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-zinc-300">
-            We only state what we can document. Below are the certifications we
-            hold for specific lines, where our products come from, and how we
-            approach quality.
+      <PageHero
+        photo="warehouseAisle"
+        eyebrow="Quality and sourcing"
+        title="Certifications and where our goods are made."
+        crumbs={[{ href: "/", label: "Home" }, { label: "Certifications" }]}
+        description={
+          <p>
+            We only state what we can document: the certifications held for
+            specific lines, the countries we import from, and how we check
+            quality before goods ship.
           </p>
-        </div>
-      </section>
+        }
+      />
 
-      {/* Certifications list */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4">
-          <Reveal>
-            <h2 className="text-3xl font-black text-panel">
-              Product-line <span className="text-accent">certifications</span>
+      {/* Certifications */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-14 px-4 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-brand-dark">Product-line certifications</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              Certified per line, never across the board.
             </h2>
-            <p className="mt-3 max-w-2xl text-zinc-600">
-              Certifications apply per production line, not across the whole
-              catalog. If you need documentation for a specific item number,
-              ask us and we&apos;ll confirm what applies.
+            <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+              Certifications apply to a production line, not the whole
+              catalog. Need documentation for a specific item number? Ask and
+              we&apos;ll confirm what applies.
             </p>
-          </Reveal>
-
-          <div className="mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
-            {certs.map((c, i) => (
-              <Reveal key={c.name} delay={i * 100}>
-                <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_18px_40px_-16px_rgba(35,31,32,0.25)]">
-                  <div className="flex items-start gap-5">
-                    <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zinc-100 bg-zinc-50">
-                      <Image
-                        src={c.badge}
-                        alt={
-                          c.name.includes("ISO")
-                            ? `${c.name} certification badge`
-                            : `${c.appliesTo} origin`
-                        }
-                        fill
-                        sizes="80px"
-                        className="object-contain p-1.5"
-                      />
-                      <span className="absolute bottom-1 right-1 rounded bg-panel px-1 py-0.5 text-[8px] font-bold uppercase tracking-wider text-brand">
-                        {c.name}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-black text-panel">{c.name}</h3>
-                      <p className="mt-1 text-sm font-semibold text-brand-dark">
-                        Applies to: {c.appliesTo}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mt-5 leading-relaxed text-zinc-600">{c.note}</p>
+          </div>
+          <div className="grid gap-4 lg:col-span-7">
+            {certs.map((c) => (
+              <article
+                key={c.name}
+                className="grid gap-6 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_18px_40px_-20px_rgba(20,18,19,0.35)] sm:grid-cols-[96px_1fr] md:p-8"
+              >
+                <div className="relative h-24 w-24 overflow-hidden rounded-lg bg-[#f4f5f7]">
+                  <Image
+                    src={c.badge}
+                    alt={`${c.name} mark`}
+                    fill
+                    sizes="96px"
+                    className="object-contain p-2 mix-blend-multiply"
+                  />
                 </div>
-              </Reveal>
+                <div>
+                  <h3 className="text-3xl text-panel">{c.name}</h3>
+                  <p className="mt-1 text-sm font-semibold text-brand-dark">
+                    Applies to: {c.appliesTo}
+                  </p>
+                  <p className="mt-4 leading-relaxed text-zinc-600">{c.note}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* Origins */}
-      <section className="stripe-bg py-16">
-        <div className="mx-auto max-w-7xl px-4">
-          <Reveal>
-            <h2 className="text-3xl font-black text-panel">
-              Made in <span className="text-accent">Vietnam &amp; Korea</span>
+      <section className="bg-panel py-24 text-white md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-14 px-4 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <p className="eyebrow text-brand">Countries of origin</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              Made in Vietnam and Korea.
             </h2>
-            <p className="mt-3 max-w-2xl text-zinc-600">
-              We import from established factories in Vietnam and Korea. Every
-              item on this site and in our catalog shows its country of origin —
-              just look for the slanted tag, or filter by origin on any category
-              page.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
+              We import from established factories in both countries. Every
+              item on this site and in the catalog shows its country of origin,
+              and each category page can be filtered by it.
             </p>
-          </Reveal>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
-            {ORIGINS.map((o, i) => (
-              <Reveal key={o.name} delay={i * 100}>
-                <div className="flex items-center gap-5 rounded-2xl border border-zinc-200 bg-white p-6">
-                  <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md border border-zinc-100">
-                    <Image
-                      src={o.flag}
-                      alt={`${o.name} flag`}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {ORIGINS.map((o) => (
+                <div key={o.name} className="flex items-center gap-4 rounded-xl border border-white/15 p-5">
+                  <Image
+                    src={o.flag}
+                    alt={`Flag of ${o.name}`}
+                    width={64}
+                    height={44}
+                    className="h-11 w-auto rounded"
+                  />
                   <div>
-                    <h3 className="text-lg font-black text-panel">{o.name}</h3>
-                    <p className="mt-1 text-sm text-zinc-500">
-                      Gloves, apparel and more — imported direct.
-                    </p>
+                    <p className="font-display text-2xl font-bold">{o.name}</p>
+                    <p className="text-sm text-zinc-400">Gloves, apparel and more</p>
                   </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quality promise */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4">
-          <Reveal>
-            <h2 className="text-3xl font-black text-panel">
-              How we approach <span className="text-accent">quality</span>
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid max-w-6xl gap-6 md:grid-cols-3">
-            {PROMISES.map((p, i) => (
-              <Reveal key={p.title} delay={i * 100}>
-                <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8">
-                  <p.icon size={30} className="text-brand-dark" />
-                  <h3 className="mt-4 text-lg font-bold text-panel">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                    {p.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={250}>
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-panel px-8 py-10 text-center text-white">
-              <div className="text-left">
-                <h3 className="text-xl font-black">
-                  Need fit guidance for glove orders?
-                </h3>
-                <p className="mt-1 text-sm text-zinc-400">
-                  Our sizing guide covers palm measurement and the S–XL runs used
-                  across the catalog.
-                </p>
-              </div>
-              <Link
-                href="/sizing-guide"
-                className="inline-flex items-center gap-2 rounded bg-brand px-5 py-3 font-bold text-black transition-colors hover:bg-brand-dark"
-              >
-                <Ruler size={16} /> View sizing guide <ArrowRight size={15} />
-              </Link>
+              ))}
             </div>
-          </Reveal>
+          </div>
+          <div className="photo-frame relative aspect-[4/3] lg:col-span-6">
+            <StockImage photo="shipCranes" sizes="(max-width: 1024px) 100vw, 50vw" className="photo-zoom" />
+          </div>
         </div>
       </section>
+
+      {/* Quality */}
+      <section className="bg-[#f4f3f0] py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-brand-dark">Quality</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              How we keep every shipment right.
+            </h2>
+          </div>
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-zinc-300 bg-zinc-300 md:grid-cols-3">
+            {PROMISES.map((p) => (
+              <li key={p.title} className="bg-[#f4f3f0] p-8 transition-colors duration-300 hover:bg-white">
+                <p.icon size={30} className="text-brand-dark" />
+                <h3 className="mt-5 text-2xl text-panel">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-zinc-600">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-xl bg-panel p-8 text-white md:flex-row md:items-center md:p-10">
+            <div>
+              <h3 className="text-2xl md:text-3xl">Ordering gloves by size?</h3>
+              <p className="mt-2 text-zinc-400">
+                Our sizing guide covers palm measurement and the S–XL runs used
+                across the catalog.
+              </p>
+            </div>
+            <Link href="/sizing-guide" className="btn-primary shrink-0">
+              <Ruler size={17} /> Open the sizing guide <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand photo="dockDoors" />
     </>
   );
 }

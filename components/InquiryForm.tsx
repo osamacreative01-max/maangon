@@ -95,7 +95,7 @@ export default function InquiryForm({
     return (
       <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center">
         <CheckCircle2 size={44} className="mx-auto text-brand-dark" />
-        <h3 className="mt-4 text-xl font-black text-panel">Request received</h3>
+        <h3 className="mt-4 text-3xl text-panel">Request received</h3>
         {delivered ? (
           <p className="mt-2 text-sm leading-relaxed text-zinc-600">
             Thank you — our team will review your request and reply by email,
@@ -113,13 +113,13 @@ export default function InquiryForm({
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a
             href={CONTACT.tel}
-            className="inline-flex items-center gap-2 rounded bg-brand px-4 py-2.5 text-sm font-bold text-black hover:bg-brand-dark"
+            className="btn-primary"
           >
             <Phone size={15} /> Call {siteConfig.phone}
           </a>
           <a
             href={CONTACT.mail}
-            className="inline-flex items-center gap-2 rounded border border-zinc-300 px-4 py-2.5 text-sm font-semibold hover:border-brand"
+            className="btn-ghost-dark"
           >
             <Mail size={15} /> {siteConfig.email}
           </a>
@@ -136,7 +136,7 @@ export default function InquiryForm({
   }
 
   const field =
-    "w-full rounded-md border bg-white px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-zinc-400";
+    "w-full rounded-lg border bg-white px-4 py-3 text-base outline-none transition-colors placeholder:text-zinc-400";
   const okBorder = "border-zinc-300 focus:border-brand focus:ring-2 focus:ring-brand/20";
   const errBorder = "border-accent-red focus:border-accent-red focus:ring-2 focus:ring-accent-red/20";
 
@@ -248,7 +248,7 @@ export default function InquiryForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded bg-brand px-6 py-3 font-bold text-black transition-colors hover:bg-brand-dark disabled:opacity-60 sm:w-auto"
+        className="btn-primary w-full disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? (
           <>

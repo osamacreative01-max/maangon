@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Phone, Mail, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CinematicHero from "@/components/home/CinematicHero";
 import SupplyChain from "@/components/home/SupplyChain";
 import StockImage from "@/components/StockImage";
 import StatCounter from "@/components/StatCounter";
+import CtaBand from "@/components/CtaBand";
 import { CATEGORIES } from "@/data/categories";
 import { TOTAL_PRODUCTS, TOTAL_CATEGORIES } from "@/data/products";
-import { siteConfig, CONTACT } from "@/data/site";
+import { siteConfig } from "@/data/site";
 
 const BUYERS = [
   { name: "Distributors", note: "Full-case and pallet replenishment across every line." },
@@ -259,33 +260,7 @@ export default function Home() {
       </section>
 
       {/* 8. Closing band */}
-      <section className="relative isolate overflow-hidden bg-panel text-white">
-        <div className="absolute inset-0 -z-10">
-          <StockImage photo="truckDusk" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0d0c0c]/90 via-[#0d0c0c]/60 to-[#0d0c0c]/20" />
-        </div>
-        <div className="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-4 py-24">
-          <p className="eyebrow text-brand">Open an account</p>
-          <h2 className="mt-4 max-w-[14ch] text-[clamp(2.6rem,6vw,5.8rem)] leading-[0.98]">
-            Stock your shelves from New Jersey.
-          </h2>
-          <p className="mt-6 max-w-lg text-lg text-zinc-300">
-            Tell us what you move each month. We&apos;ll come back with pricing,
-            stock and a delivery plan.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn-primary group">
-              <Mail size={17} /> Request a quote
-            </Link>
-            <a href={CONTACT.tel} className="btn-ghost-light">
-              <Phone size={17} /> Call {siteConfig.phone}
-            </a>
-            <a href={siteConfig.catalogPdf} download className="btn-ghost-light">
-              <Download size={17} /> Catalog PDF
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand tall />
     </>
   );
 }

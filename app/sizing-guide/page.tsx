@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ruler, Hand, ArrowRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Glove Sizing Guide",
@@ -41,139 +41,101 @@ const NOTES = [
 export default function SizingGuidePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="panel-bg relative overflow-hidden py-14 text-white">
-        <span className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
-        <div className="mx-auto max-w-7xl px-4">
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-zinc-400">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-brand">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li>
-                <Link href="/certifications" className="hover:text-brand">
-                  Certifications &amp; Sourcing
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li className="text-zinc-200">Sizing Guide</li>
-            </ol>
-          </nav>
-          <span className="text-sm font-bold uppercase tracking-widest text-brand">
-            Fit reference
-          </span>
-          <h1 className="mt-2 text-3xl font-black md:text-4xl">
-            Glove <span className="text-accent">Sizing Guide</span>
-          </h1>
-          <p className="mt-3 max-w-2xl text-zinc-300">
-            How to measure your hand and match it to the S–XL size runs printed
-            in our catalog.
+      <PageHero
+        src="/hero.webp"
+        srcAlt="Worker wearing white and red-dipped work gloves"
+        eyebrow="Fit reference"
+        title="Glove sizing guide."
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/certifications", label: "Certifications" },
+          { label: "Sizing guide" },
+        ]}
+        description={
+          <p>
+            How to measure a hand and match it to the S–XL size runs printed in
+            our catalog.
           </p>
-        </div>
-      </section>
+        }
+      />
 
       {/* Measure steps */}
-      <section className="py-14">
+      <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 100}>
-                <div className="relative h-full rounded-2xl border border-zinc-200 bg-white p-8 text-center">
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-panel px-3.5 py-1.5 text-sm font-black text-brand">
-                    {i + 1}
-                  </span>
+          <p className="eyebrow text-brand-dark">How to measure</p>
+          <h2 className="mt-4 max-w-3xl text-4xl leading-[1.05] md:text-6xl">
+            Three steps, one tape measure.
+          </h2>
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-3">
+            {STEPS.map((st, i) => (
+              <li key={st.title} className="bg-white p-8 transition-colors duration-300 hover:bg-[#f4f3f0]">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-4xl font-bold text-brand-dark">0{i + 1}</span>
                   {i === 1 ? (
-                    <Ruler size={32} className="mx-auto mt-2 text-brand-dark" />
+                    <Ruler size={28} className="text-zinc-400" />
                   ) : (
-                    <Hand size={32} className="mx-auto mt-2 text-brand-dark" />
+                    <Hand size={28} className="text-zinc-400" />
                   )}
-                  <h2 className="mt-4 text-lg font-bold text-panel">{s.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                    {s.body}
-                  </p>
                 </div>
-              </Reveal>
+                <h3 className="mt-6 text-2xl text-panel">{st.title}</h3>
+                <p className="mt-3 leading-relaxed text-zinc-600">{st.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Size table */}
-      <section className="stripe-bg py-14">
-        <div className="mx-auto max-w-3xl px-4">
-          <Reveal>
-            <h2 className="mb-6 text-center text-3xl font-black text-panel">
-              Size <span className="text-accent">chart</span>
-            </h2>
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+      {/* Size table + notes */}
+      <section className="bg-[#f4f3f0] py-24 md:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 px-4 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="eyebrow text-brand-dark">Size chart</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-5xl">Palm measurement by size.</h2>
+            <div className="mt-10 overflow-hidden rounded-xl border border-zinc-300 bg-white">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-zinc-200 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
                     <th className="px-6 py-4">Size</th>
-                    <th className="px-6 py-4">Palm measurement</th>
+                    <th className="px-6 py-4">Palm</th>
                     <th className="px-6 py-4">Also known as</th>
                   </tr>
                 </thead>
                 <tbody>
                   {SIZES.map(([size, palm, label]) => (
-                    <tr
-                      key={size}
-                      className="border-b border-zinc-100 last:border-0"
-                    >
+                    <tr key={size} className="border-b border-zinc-100 transition-colors last:border-0 hover:bg-[#f4f3f0]">
                       <td className="px-6 py-4">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-black text-panel">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-panel text-sm font-bold text-white">
                           {size}
                         </span>
                       </td>
-                      <td className="px-6 py-4 font-mono text-lg font-bold text-panel">
-                        {palm}
-                      </td>
+                      <td className="px-6 py-4 font-display text-2xl font-bold text-panel">{palm}</td>
                       <td className="px-6 py-4 text-zinc-600">{label}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </Reveal>
+          </div>
 
-          {/* Notes */}
-          <Reveal delay={150}>
-            <ul className="mt-8 space-y-3">
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="eyebrow text-brand-dark">Ordering notes</p>
+            <ul className="mt-6 border-t border-zinc-300">
               {NOTES.map((n) => (
-                <li
-                  key={n}
-                  className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4 text-sm leading-relaxed text-zinc-600"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                <li key={n} className="flex items-start gap-4 border-b border-zinc-300 py-5 leading-relaxed text-zinc-700">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                   {n}
                 </li>
               ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={250}>
-            <div className="mt-10 text-center">
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded bg-brand px-6 py-3 font-bold text-black transition-colors hover:bg-brand-dark"
-              >
-                Browse gloves <ArrowRight size={16} />
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link href="/products" className="btn-primary">
+                Browse gloves <ArrowRight size={17} />
               </Link>
-              <p className="mt-3 text-sm text-zinc-500">
-                Still unsure about sizing?{" "}
-                <Link
-                  href="/contact"
-                  className="font-semibold text-brand-dark hover:underline"
-                >
-                  Ask us
-                </Link>{" "}
-                — we reply within one business day.
-              </p>
+              <Link href="/contact" className="btn-ghost-dark">
+                Ask about sizing
+              </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import StatCounter from "@/components/StatCounter";
 import { CATEGORIES } from "@/data/categories";
 import { TOTAL_PRODUCTS, TOTAL_CATEGORIES } from "@/data/products";
@@ -11,7 +12,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Moongoon Corporation is a professional importer and supplier of industrial work gloves and safety supplies, serving distributors, retailers, contractors and industrial buyers worldwide.",
+    "Moongoon Corporation imports work gloves and safety supplies from Vietnam and Korea and distributes them wholesale from Little Ferry, New Jersey to distributors, retailers and contractors.",
 };
 
 const VALUES = [
@@ -60,179 +61,143 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="panel-bg relative overflow-hidden py-16 text-white">
-        <span className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
-        <div className="mx-auto max-w-7xl px-4">
-          <span className="text-sm font-bold uppercase tracking-widest text-brand">
-            About Our Company
-          </span>
-          <h1 className="mt-2 max-w-3xl text-3xl font-black leading-tight md:text-5xl">
-            A trusted partner in{" "}
-            <span className="text-accent">industrial hand protection</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-zinc-300">
-            Professional importer and supplier of industrial work gloves and
-            safety supplies — dedicated to quality, reliability and honest B2B
-            service.
+      <PageHero
+        size="lg"
+        photo="containers"
+        eyebrow="About Moongoon"
+        title="The importer behind the glove aisle."
+        crumbs={[{ href: "/", label: "Home" }, { label: "About" }]}
+        description={
+          <p>
+            {siteConfig.company} imports industrial work gloves and safety
+            supplies from Vietnam and Korea and distributes them wholesale from
+            Little Ferry, New Jersey.
           </p>
+        }
+      />
+
+      {/* Story */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 lg:grid-cols-12">
+          <div className="photo-frame relative aspect-[4/5] lg:col-span-5">
+            <Image
+              src="/images/hero-jobsite.jpg"
+              alt="Mason laying block while wearing red-dipped work gloves"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="photo-zoom object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="eyebrow text-brand-dark">Who we are</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              Factory sourcing, US stock, wholesale terms.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+              From general-purpose knit gloves to wet-work rubber, examination
+              disposables, hi-vis apparel and jobsite consumables, our catalog
+              covers the everyday needs of working crews.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-zinc-600">
+              We import from established factories in{" "}
+              <strong className="text-panel">Vietnam</strong> and{" "}
+              <strong className="text-panel">Korea</strong>, hold the stock in
+              New Jersey and sell to distributors, retailers, contractors and
+              industrial buyers.
+            </p>
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-zinc-200 pt-8 sm:max-w-md">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse gap-1">
+                  <dt className="text-sm text-zinc-500">{s.label}</dt>
+                  <dd className="font-display text-5xl font-bold text-panel">
+                    <StatCounter value={s.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
-      {/* Story + image */}
-      <section className="py-16">
+      {/* Values */}
+      <section className="bg-[#f4f3f0] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="grid items-start gap-12 lg:grid-cols-2">
-            <Reveal>
-              <div className="relative">
-                <div className="wedge relative aspect-[4/3] overflow-hidden rounded-xl border border-zinc-200">
-                  <Image
-                    src="/images/hero-jobsite.jpg"
-                    alt="Worker laying block while wearing red-dipped work gloves"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-5 left-6 rounded-sm bg-brand px-5 py-3 shadow-lg shadow-brand/30">
-                  <p className="text-xs font-bold uppercase tracking-wider text-panel">
-                    Wholesale &amp; B2B
-                  </p>
-                  <p className="text-sm font-extrabold text-panel">
-                    Serving buyers worldwide
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <h2 className="text-3xl font-black text-panel">
-                Who <span className="text-accent">We Are</span>
-              </h2>
-              <p className="mt-5 max-w-xl leading-relaxed text-zinc-600">
-                We are a professional importer and supplier of industrial work
-                gloves, dedicated to providing high-quality hand protection
-                solutions to businesses worldwide. From general-purpose knit
-                gloves to wet-work rubber, examination disposables, hi-vis
-                apparel and jobsite consumables, our catalog covers the everyday
-                needs of working crews.
-              </p>
-              <p className="mt-4 max-w-xl leading-relaxed text-zinc-600">
-                With a strong commitment to reliability, quality and customer
-                satisfaction, we serve B2B and wholesale customers — importing
-                and distributing products from{" "}
-                <strong className="text-panel">Vietnam</strong> and{" "}
-                <strong className="text-panel">Korea</strong> to buyers in the
-                USA and worldwide.
-              </p>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {VALUES.map((v, i) => (
-                  <Reveal key={v.title} delay={220 + i * 90}>
-                    <div className="h-full rounded-lg border border-zinc-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-md">
-                      <h3 className="flex items-center gap-2 font-bold text-panel">
-                        <span className="h-2 w-2 rounded-full bg-brand" />
-                        {v.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                        {v.body}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </Reveal>
+          <div className="max-w-3xl">
+            <p className="eyebrow text-brand-dark">How we work</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              Four things our customers count on.
+            </h2>
           </div>
-
-          {/* Stats */}
-          <Reveal delay={100}>
-            <div
-              className={`mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-panel px-6 py-10 text-center${
-                stats.length > 2 ? " md:grid-cols-4" : ""
-              }`}
-            >
-              {stats.map((s) => (
-                <div key={s.label} className="text-white">
-                  <div className="text-3xl font-black md:text-4xl">
-                    <StatCounter value={s.value} />
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-zinc-400">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-zinc-300 bg-zinc-300 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((v, i) => (
+              <li key={v.title} className="bg-[#f4f3f0] p-8 transition-colors duration-300 hover:bg-white">
+                <p className="text-sm font-semibold text-brand-dark">0{i + 1}</p>
+                <h3 className="mt-3 text-2xl text-panel">{v.title}</h3>
+                <p className="mt-3 leading-relaxed text-zinc-600">{v.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Mission & vision */}
-      <section className="stripe-bg py-16">
-        <div className="mx-auto grid max-w-5xl gap-6 px-4 md:grid-cols-2">
-          <Reveal>
-            <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8">
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-dark">
-                Our Mission
-              </span>
-              <p className="mt-4 leading-relaxed text-zinc-600">
-                To be the dependable supply partner behind safe, productive
-                crews — delivering consistent quality, honest lead times and
-                pricing that works for wholesale buyers.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="h-full rounded-2xl border border-zinc-200 bg-white p-8">
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-dark">
-                Our Vision
-              </span>
-              <p className="mt-4 leading-relaxed text-zinc-600">
-                To be the importer of choice for industrial work gloves and
-                safety supplies — recognized for quality products, reliable
-                service and long-term partnerships with distributors and
-                industrial buyers.
-              </p>
-            </div>
-          </Reveal>
+      <section className="bg-panel py-24 text-white md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-16 px-4 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow text-brand">Our mission</p>
+            <p className="mt-6 font-display text-3xl leading-tight md:text-4xl">
+              To be the dependable supply partner behind safe, productive crews,
+              with consistent quality, honest lead times and pricing that works
+              for wholesale buyers.
+            </p>
+          </div>
+          <div className="lg:border-l lg:border-white/15 lg:pl-16">
+            <p className="eyebrow text-brand">Our vision</p>
+            <p className="mt-6 font-display text-3xl leading-tight text-zinc-300 md:text-4xl">
+              To be the importer of choice for work gloves and safety supplies,
+              known for quality products, reliable service and long-term
+              partnerships.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Who we serve */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4">
-          <Reveal>
-            <h2 className="text-center text-3xl font-black text-panel">
-              Who <span className="text-accent">We Serve</span>
+      <section className="bg-white py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-brand-dark">Who we serve</p>
+            <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+              Ten kinds of business we supply.
             </h2>
-          </Reveal>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {AUDIENCE.map((a, i) => (
-              <Reveal key={a} delay={i * 60}>
-                <span className="inline-block rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:border-brand">
-                  {a}
-                </span>
-              </Reveal>
-            ))}
+            <Link href="/products" className="btn-ghost-dark mt-10">
+              Explore the catalog <ArrowRight size={17} />
+            </Link>
+            <p className="mt-4 text-sm text-zinc-500">
+              {TOTAL_PRODUCTS} products across {TOTAL_CATEGORIES} categories, including{" "}
+              {CATEGORIES.slice(0, 3)
+                .map((c) => c.name)
+                .join(", ")}
+              .
+            </p>
           </div>
-
-          <Reveal delay={200}>
-            <div className="mt-12 text-center">
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded bg-brand px-6 py-3 font-bold text-black transition-colors hover:bg-brand-dark"
+          <ul className="grid self-start border-t border-zinc-200 sm:grid-cols-2 lg:col-span-7">
+            {AUDIENCE.map((a, i) => (
+              <li
+                key={a}
+                className="flex items-baseline gap-4 border-b border-zinc-200 py-5 text-xl text-panel sm:odd:pr-6 sm:even:pl-6"
               >
-                Explore the catalog <ArrowRight size={16} />
-              </Link>
-              <p className="mt-3 text-sm text-zinc-500">
-                {TOTAL_PRODUCTS} products across {TOTAL_CATEGORIES} categories —{" "}
-                {CATEGORIES.slice(0, 3)
-                  .map((c) => c.name)
-                  .join(", ")}
-                …
-              </p>
-            </div>
-          </Reveal>
+                <span className="w-8 shrink-0 text-sm font-semibold text-brand-dark">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {a}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <CtaBand photo="roadAerial" />
     </>
   );
 }

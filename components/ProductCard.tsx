@@ -28,13 +28,10 @@ export default function ProductCard({
   const chips = [v?.sizes, v?.label].filter(Boolean) as string[];
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-[0_18px_40px_-14px_rgba(35,31,32,0.28)]">
-      {/* Orange accent bar sweeps in on hover */}
-      <span className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100" />
-
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_20px_40px_-24px_rgba(20,18,19,0.35)]">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden bg-gradient-to-b from-zinc-50 to-zinc-100"
+        className="relative block aspect-square overflow-hidden bg-[#f4f5f7]"
         aria-label={product.name}
       >
         <ProductImage
@@ -42,23 +39,23 @@ export default function ProductCard({
           alt={product.name}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           priority={priority}
-          className="transition-transform duration-500 ease-out group-hover:scale-110"
+          className="p-[8%] mix-blend-multiply transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
         />
         {origin && (
-          <span className="origin-tag absolute left-3 top-3 rounded-sm px-2 py-1 text-[10px] font-bold uppercase tracking-wider">
-            <span>Made in {origin}</span>
+          <span className="absolute left-3 top-3 rounded-full bg-panel px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+            Made in {origin}
           </span>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-4">
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
           {getCategory(product.categorySlug)?.name ?? "Product"} ·{" "}
           {product.variants.length > 1
             ? `${product.variants.length} SKUs`
             : v?.sku}
         </span>
-        <h3 className="mt-1.5 text-[15px] font-semibold leading-snug text-zinc-800 transition-colors group-hover:text-zinc-950">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-panel">
           <Link href={`/product/${product.slug}`}>{product.name}</Link>
         </h3>
 
@@ -84,7 +81,7 @@ export default function ProductCard({
         <div className="mt-auto flex items-center justify-between pt-3">
           <Link
             href={`/product/${product.slug}`}
-            className="text-sm font-semibold text-zinc-700 transition-colors hover:text-brand-dark"
+            className="link-draw text-sm font-semibold text-panel"
           >
             View details
           </Link>
@@ -103,7 +100,7 @@ export default function ProductCard({
                 image: v.image,
               })
             }
-            className="inline-flex items-center gap-1 rounded bg-brand px-2.5 py-1.5 text-xs font-bold text-black transition-colors hover:bg-brand-dark"
+            className="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-xs font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] active:translate-y-0 active:scale-95"
             aria-label={`Add ${product.name} to quote list`}
           >
             <Plus size={13} /> Quote

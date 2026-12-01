@@ -5,8 +5,8 @@ import { Phone, Mail, ChevronLeft, ChevronRight } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import ProductTabs from "@/components/ProductTabs";
 import VariantsTable from "@/components/VariantsTable";
+import CtaBand from "@/components/CtaBand";
 import ProductCard from "@/components/ProductCard";
-import Reveal from "@/components/Reveal";
 import { getCategory } from "@/data/categories";
 import {
   ALL_PRODUCTS,
@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <section className="py-10">
+      <section className="bg-white pb-20 pt-10 md:pt-14">
         <div className="mx-auto max-w-7xl px-4">
           {/* Breadcrumb + prev/next */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -117,24 +117,24 @@ export default async function ProductPage({ params }: Params) {
               {prev ? (
                 <Link
                   href={`/product/${prev.slug}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:border-brand"
+                  className="inline-flex h-10 items-center gap-1 rounded-full border border-zinc-300 px-4 text-sm font-semibold text-zinc-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-panel"
                 >
                   <ChevronLeft size={15} /> Previous
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 px-3 py-1.5 text-sm text-zinc-300">
+                <span className="inline-flex h-10 items-center gap-1 rounded-full border border-zinc-200 px-4 text-sm text-zinc-300">
                   <ChevronLeft size={15} /> Previous
                 </span>
               )}
               {next ? (
                 <Link
                   href={`/product/${next.slug}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-semibold text-zinc-600 transition-colors hover:border-brand"
+                  className="inline-flex h-10 items-center gap-1 rounded-full border border-zinc-300 px-4 text-sm font-semibold text-zinc-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-panel"
                 >
                   Next <ChevronRight size={15} />
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 px-3 py-1.5 text-sm text-zinc-300">
+                <span className="inline-flex h-10 items-center gap-1 rounded-full border border-zinc-200 px-4 text-sm text-zinc-300">
                   Next <ChevronRight size={15} />
                 </span>
               )}
@@ -154,12 +154,12 @@ export default async function ProductPage({ params }: Params) {
               {category && (
                 <Link
                   href={`/category/${category.slug}`}
-                  className="text-sm font-bold uppercase tracking-wider text-brand-dark hover:underline"
+                  className="eyebrow link-draw text-brand-dark"
                 >
                   {category.name}
                 </Link>
               )}
-              <h1 className="mt-2 text-3xl font-black text-panel md:text-4xl">
+              <h1 className="mt-4 text-4xl leading-[1.05] text-panel md:text-6xl">
                 {product.name}
               </h1>
 
@@ -172,18 +172,18 @@ export default async function ProductPage({ params }: Params) {
               {/* Badges (data-only) */}
               <div className="mt-4 flex flex-wrap gap-2">
                 {product.origin && (
-                  <span className="origin-tag rounded-sm px-2.5 py-1 text-xs font-bold uppercase tracking-wider">
-                    <span>Made in {product.origin}</span>
+                  <span className="rounded-full bg-panel px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
+                    Made in {product.origin}
                   </span>
                 )}
                 {product.categorySlug === "rubber-pvc-gloves" && (
-                  <span className="rounded-sm bg-panel px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand">
+                  <span className="rounded-full border border-panel px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-panel">
                     ISO 9001 Certified
                   </span>
                 )}
               </div>
 
-              <p className="mt-5 max-w-2xl rounded-lg bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-700">
+              <p className="mt-6 max-w-2xl border-l-2 border-brand pl-4 text-sm font-semibold text-zinc-700">
                 {siteConfig.pricing} · Wholesale &amp; bulk orders welcome
               </p>
 
@@ -191,19 +191,19 @@ export default async function ProductPage({ params }: Params) {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={CONTACT.tel}
-                  className="inline-flex items-center gap-2 rounded-sm bg-brand px-5 py-3 font-bold text-black transition-colors hover:bg-brand-dark"
+                  className="btn-primary"
                 >
                   <Phone size={16} /> Call to order
                 </a>
                 <a
                   href={CONTACT.mail}
-                  className="inline-flex items-center gap-2 rounded-sm border border-zinc-300 px-5 py-3 font-semibold text-zinc-700 transition-colors hover:border-brand"
+                  className="btn-ghost-dark"
                 >
                   <Mail size={16} /> Email inquiry
                 </a>
                 <Link
                   href={`/category/${product.categorySlug}`}
-                  className="inline-flex items-center rounded-sm px-2 py-3 text-sm font-semibold text-brand-dark hover:underline"
+                  className="link-draw inline-flex items-center self-center text-sm font-semibold text-panel"
                 >
                   More in {category?.name} →
                 </Link>
@@ -211,7 +211,7 @@ export default async function ProductPage({ params }: Params) {
 
               {/* Variants */}
               <div className="mt-8">
-                <h2 className="mb-3 text-lg font-bold text-panel">
+                <h2 className="mb-4 text-2xl text-panel">
                   Variants &amp; Packaging
                 </h2>
                 <VariantsTable product={product} />
@@ -228,23 +228,21 @@ export default async function ProductPage({ params }: Params) {
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="stripe-bg py-14">
+        <section className="bg-[#f4f3f0] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-4">
-            <Reveal>
-              <h2 className="mb-6 text-2xl font-black text-panel">
-                More in <span className="text-accent">{category?.name}</span>
-              </h2>
-            </Reveal>
+            <p className="eyebrow text-brand-dark">Same category</p>
+            <h2 className="mb-10 mt-3 text-4xl leading-[1.05] text-panel md:text-5xl">
+              More {category?.name}
+            </h2>
             <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-              {related.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 80}>
-                  <ProductCard product={p} />
-                </Reveal>
+              {related.map((p) => (
+                <ProductCard key={p.slug} product={p} />
               ))}
             </div>
           </div>
         </section>
       )}
+      <CtaBand />
     </>
   );
 }

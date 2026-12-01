@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CategoryExplorer from "@/components/CategoryExplorer";
 import CollectionsNav from "@/components/CollectionsNav";
-import ProductCard from "@/components/ProductCard";
-import Reveal from "@/components/Reveal";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import CtaBand from "@/components/CtaBand";
 import { CATEGORIES } from "@/data/categories";
 import { productsByCategory } from "@/data/products";
 import { getCategory } from "@/data/categories";
@@ -43,95 +45,85 @@ export default async function CategoryPage({ params }: Params) {
 
   return (
     <>
-      {/* Hero banner */}
-      <section className="panel-bg relative overflow-hidden py-14 text-white">
-        <span className="absolute inset-y-0 left-0 w-1.5 bg-brand" aria-hidden />
-        <div className="mx-auto max-w-7xl px-4">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-zinc-400">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-brand">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li>
-                <Link href="/products" className="hover:text-brand">
-                  Products
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li className="text-zinc-200">{cat.name}</li>
-            </ol>
-          </nav>
-
-          <div className="flex max-w-4xl flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-black md:text-4xl">
-                {cat.name.split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="text-accent">
-                  {cat.name.split(" ").slice(-1)}
-                </span>
-              </h1>
-              <p className="mt-3 max-w-2xl text-zinc-300">{cat.description}</p>
+      <PageHero
+        photo="containers"
+        eyebrow={`Distribution category · ${products.length} product${products.length === 1 ? "" : "s"}`}
+        title={cat.name}
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/products", label: "Products" },
+          { label: cat.name },
+        ]}
+        description={<p>{cat.description}</p>}
+        aside={
+          cat.image ? (
+            <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#f4f5f7]">
+              <Image
+                src={cat.image}
+                alt={cat.name}
+                fill
+                priority
+                sizes="420px"
+                className="object-contain p-[10%] mix-blend-multiply"
+              />
             </div>
-            <span className="rounded-sm bg-brand px-3 py-1.5 text-sm font-bold text-panel">
-              {products.length} Product{products.length === 1 ? "" : "s"}
-            </span>
-          </div>
-        </div>
-      </section>
+          ) : undefined
+        }
+      />
 
       {/* Explorer */}
-      <section className="py-12">
+      <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
+          <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
             <CollectionsNav active={slug} />
-            <Reveal>
-              <CategoryExplorer products={products} />
-            </Reveal>
+            <CategoryExplorer products={products} />
           </div>
         </div>
       </section>
 
       {/* Related categories */}
-      <section className="stripe-bg py-14">
+      <section className="bg-[#f4f3f0] py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl font-black text-panel">
-              More from the <span className="text-accent">Catalog</span>
-            </h2>
-            <Link
-              href="/products"
-              className="text-sm font-bold text-brand-dark hover:underline"
-            >
-              View all products →
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-brand-dark">Also distributed</p>
+              <h2 className="mt-3 text-4xl leading-[1.05] md:text-5xl">More from the catalog</h2>
+            </div>
+            <Link href="/products" className="btn-ghost-dark">
+              View all products <ArrowUpRight size={17} />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {CATEGORIES.filter((c) => c.slug !== slug)
               .slice(0, 4)
-              .map((c, i) => {
-                const cover = productsByCategory(c.slug)[0];
-                return (
-                  <Reveal key={c.slug} delay={i * 80}>
-                    {cover ? (
-                      <ProductCard product={cover} />
-                    ) : (
-                      <Link
-                        href={`/category/${c.slug}`}
-                        className="block rounded-2xl border border-zinc-200 bg-white p-6 text-center font-semibold text-panel hover:border-brand"
-                      >
-                        {c.name}
-                      </Link>
+              .map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/category/${c.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-xl bg-white transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  <div className="relative aspect-square bg-[#f4f5f7]">
+                    {c.image && (
+                      <Image
+                        src={c.image}
+                        alt={c.name}
+                        fill
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-contain p-[12%] mix-blend-multiply transition-transform duration-[600ms] group-hover:scale-[1.04]"
+                      />
                     )}
-                  </Reveal>
-                );
-              })}
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4">
+                    <h3 className="text-lg leading-tight text-panel">{c.name}</h3>
+                    <ArrowUpRight size={17} className="shrink-0 text-zinc-400 transition-colors group-hover:text-brand-dark" />
+                  </div>
+                </Link>
+              ))}
           </div>
         </div>
       </section>
+
+      <CtaBand photo="roadAerial" />
     </>
   );
 }
