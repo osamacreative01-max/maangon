@@ -53,7 +53,7 @@ export default function PageHero({
   return (
     <section
       className={`relative isolate -mt-[var(--header-h)] flex flex-col overflow-hidden bg-panel text-white ${
-        size === "lg" ? "min-h-[78svh]" : "min-h-[58svh]"
+        size === "lg" ? "min-h-[100svh]" : "min-h-[62svh]"
       }`}
     >
       <div className="absolute inset-0 -z-10">

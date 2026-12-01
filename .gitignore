@@ -42,3 +42,7 @@ next-env.d.ts
 
 # 4x catalog page renders (regenerate with mupdf; see scripts/crop-grid.cjs)
 /_pdf_pages_hd/
+
+# design checks (screenshots, chrome profile)
+/.taste-skill/
+/shots/

@@ -24,24 +24,28 @@ const VALUES: Value[] = [
     title: "Checked before it ships",
     body: "Reliable, durable and cost-effective gloves and safety supplies, with packaging, sizing and finish checked before an order leaves the warehouse.",
     photo: "warehouseAisle",
+    points: ["Packaging checked", "Sizing and finish checked", "ISO 9001:2015 rubber line"],
   },
   {
     tag: "Customers",
     title: "Partners, not one-off orders",
     body: "We build long-term relationships through trust, steady stock and a sales team that picks up the phone.",
     photo: "forkliftLoading",
+    points: ["One sales desk, one invoice", "Reply within one business day", "Mon–Fri, 8 AM–4 PM EST"],
   },
   {
     tag: "Supply",
     title: "Import handled end to end",
     body: "We buy from the factory, bring the containers in and hold the stock, so you buy from a US company on wholesale terms.",
     photo: "shipCranes",
+    points: ["Factories in Vietnam and Korea", "Stock held in Little Ferry, NJ", "Case, bundle or pallet orders"],
   },
   {
     tag: "Responsibility",
     title: "Responsible by default",
     body: "We are committed to responsible and sustainable practices across sourcing and operations.",
     photo: "roadAerial",
+    points: ["Established factory partners", "Country of origin on every item", "Documented claims only"],
   },
 ];
 
@@ -109,7 +113,7 @@ export default function AboutPage() {
       <section className="bg-[#f4f3f0] py-24 md:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 lg:grid-cols-12">
           {/* Photo collage */}
-          <div className="grid grid-cols-6 grid-rows-6 gap-4 lg:col-span-6 aspect-[1/1]">
+          <div className="grid aspect-[7/6] grid-cols-6 grid-rows-6 gap-3 md:gap-4 lg:col-span-7">
             <div className="photo-frame relative col-span-4 row-span-4">
               <Image
                 src="/images/hero-jobsite.jpg"
@@ -133,7 +137,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="lg:col-span-5">
             <p className="eyebrow text-brand-dark">Who we are</p>
             <h2 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
               Factory sourcing, US stock, wholesale terms.
@@ -183,14 +187,14 @@ export default function AboutPage() {
 
       {/* 5. Mission & vision */}
       <section className="relative isolate overflow-hidden bg-panel py-28 text-white md:py-36">
-        <div className="absolute inset-0 -z-10 opacity-25">
+        <div className="absolute inset-0 -z-10 opacity-60">
           <StockImage photo="portDusk" sizes="100vw" />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#141213] via-[#141213]/80 to-[#141213]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#141213] via-[#141213]/80 to-[#141213]/60" />
         <div className="mx-auto grid max-w-7xl gap-16 px-4 lg:grid-cols-2">
           <div>
             <p className="eyebrow text-brand">Our mission</p>
-            <p className="mt-6 font-display text-3xl leading-tight md:text-[2.6rem]">
+            <p className="mt-6 font-display text-2xl leading-snug md:text-[2.6rem] md:leading-tight">
               To be the dependable supply partner behind safe, productive crews,
               with consistent quality, honest lead times and pricing that works
               for wholesale buyers.
@@ -198,7 +202,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:border-l lg:border-white/15 lg:pl-16">
             <p className="eyebrow text-brand">Our vision</p>
-            <p className="mt-6 font-display text-3xl leading-tight text-zinc-300 md:text-[2.6rem]">
+            <p className="mt-6 font-display text-2xl leading-snug text-zinc-300 md:text-[2.6rem] md:leading-tight">
               To be the importer of choice for work gloves and safety supplies,
               known for quality products, reliable service and long-term
               partnerships.
@@ -224,12 +228,12 @@ export default function AboutPage() {
               <StockImage photo="truckDusk" sizes="40vw" className="photo-zoom" />
             </div>
           </div>
-          <ul className="grid self-start border-t border-zinc-200 sm:grid-cols-2 lg:col-span-7">
+          <ul className="self-stretch border-t border-zinc-200 lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col">
             {AUDIENCE.map((a, i) => (
-              <li key={a} className="border-b border-zinc-200 sm:odd:pr-6 sm:even:pl-6">
+              <li key={a} className="border-b border-zinc-200 lg:flex-1">
                 <Link
                   href="/contact"
-                  className="group flex min-h-[72px] items-center gap-4 py-5 text-xl text-panel"
+                  className="group flex h-full min-h-[64px] items-center gap-5 py-4 text-xl text-panel md:text-2xl"
                 >
                   <span className="w-8 shrink-0 text-sm font-semibold text-brand-dark">
                     {String(i + 1).padStart(2, "0")}

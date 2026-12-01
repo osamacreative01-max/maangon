@@ -11,7 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="panel-bg text-zinc-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:pr-28">
         {/* Brand */}
         <div className="lg:col-span-1">
           <Image
@@ -119,7 +119,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-zinc-500 flex flex-wrap justify-between gap-2">
+        <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 text-xs text-zinc-500 flex flex-wrap justify-between gap-2 md:pb-6 md:pr-28">
           <span>© {YEAR} {siteConfig.company}. All rights reserved.</span>
           <span>
             Wholesale &amp; bulk orders welcome. Call for pricing. Logistics
