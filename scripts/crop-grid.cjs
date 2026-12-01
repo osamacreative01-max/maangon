@@ -8,6 +8,8 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SRC = (n) => path.join(ROOT, "_pdf_pages", `page-${String(n).padStart(3, "0")}.png`);
+const SRC_HD = (n) => path.join(ROOT, "_pdf_pages_hd", `page-${String(n).padStart(3, "0")}.png`);
+const HD_SCALE = 4764 / 1191;
 const OUT = path.join(ROOT, "public", "products");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -146,10 +148,20 @@ async function main() {
         const top = Math.max(0, bandY + seg.yTop - pad);
         const right = Math.min(1191, seg.x + seg.w + pad);
         const bottom = Math.min(1684, bandY + seg.yBot + pad);
-        const buf = await sharp(src)
-          .extract({ left, top, width: right - left, height: bottom - top })
+        // Boxes are found on the 1191px render; pixels come from the 4x render
+        // (_pdf_pages_hd, made by mupdf) so the crops stay sharp on retina screens.
+        const hd = SRC_HD(page);
+        const useHd = fs.existsSync(hd);
+        const k = useHd ? HD_SCALE : 1;
+        const buf = await sharp(useHd ? hd : src)
+          .extract({
+            left: Math.round(left * k),
+            top: Math.round(top * k),
+            width: Math.round((right - left) * k),
+            height: Math.round((bottom - top) * k),
+          })
           .flatten({ background: "#f4f5f7" })
-          .resize(600, 600, { fit: "inside", withoutEnlargement: true })
+          .resize(1000, 1000, { fit: "inside", withoutEnlargement: true })
           .webp({ quality: 82 })
           .toBuffer();
         if (sheet) tiles.push(buf);

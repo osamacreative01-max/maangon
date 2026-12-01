@@ -1,0 +1,65 @@
+/**
+ * Logistics photographs used on the home page.
+ *
+ * STAND-INS: these are free-licence Unsplash photographs (unsplash.com/license),
+ * served straight from Unsplash's image CDN at the exact width each screen
+ * needs. They show the kind of work Moongoon does (import, warehouse, freight)
+ * but are NOT Moongoon's own port, warehouse or trucks. Replace each one with
+ * the client's own photograph when available — keep the same key.
+ */
+export type StockPhoto = {
+  id: string; // Unsplash CDN id ("photo-…")
+  alt: string;
+  /** object-position of the subject, so phone crops keep it */
+  focus?: string;
+};
+
+export const PHOTOS = {
+  portDusk: {
+    id: "photo-1590496793907-4d66e2994b4d",
+    alt: "Container terminal at dusk with gantry cranes over a loaded ship",
+    focus: "60% 55%",
+  },
+  containers: {
+    id: "photo-1601897690942-bcacbad33e55",
+    alt: "Stacked blue, red and green shipping containers",
+    focus: "center",
+  },
+  shipCranes: {
+    id: "photo-1578575437130-527eed3abbec",
+    alt: "Container ship under port cranes being loaded",
+    focus: "55% center",
+  },
+  warehouseAisle: {
+    id: "photo-1553413077-190dd305871c",
+    alt: "Long warehouse aisle with racks of boxed stock",
+    focus: "center",
+  },
+  warehouseWarm: {
+    id: "photo-1741655262435-4890ab9918fa",
+    alt: "Warehouse floor with wrapped pallets of goods",
+    focus: "center",
+  },
+  forkliftLoading: {
+    id: "photo-1532635026-d12867005472",
+    alt: "Forklift loading a pallet into a trailer at the dock",
+    focus: "center",
+  },
+  dockDoors: {
+    id: "photo-1504376830547-506dedfe1fe9",
+    alt: "Row of loading dock doors at a distribution warehouse",
+    focus: "center",
+  },
+  truckDusk: {
+    id: "photo-1592838064575-70ed626d3a0e",
+    alt: "Box truck on an open highway at sunset",
+    focus: "55% 60%",
+  },
+  roadAerial: {
+    id: "photo-1618582948377-cd7eb0e8cb14",
+    alt: "Aerial view of a freight truck on a country highway",
+    focus: "center",
+  },
+} satisfies Record<string, StockPhoto>;
+
+export type PhotoKey = keyof typeof PHOTOS;

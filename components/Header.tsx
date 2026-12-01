@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown, ClipboardList, Download } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
 import { siteConfig, CONTACT } from "@/data/site";
@@ -25,11 +26,13 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const mounted = useMounted();
+  const pathname = usePathname();
+  const overHero = pathname === "/" && !scrolled && !megaOpen;
   const items = useQuoteStore((s) => s.items);
   const setDrawerOpen = useQuoteStore((s) => s.setOpen);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,51 +51,36 @@ export default function Header() {
 
   return (
     <>
-      {/* Top utility bar */}
-      <div className="bg-panel text-zinc-300 text-xs sm:text-sm">
-        <div className="mx-auto max-w-7xl px-4 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <span className="tracking-wide">{siteConfig.tagline}</span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <a href={CONTACT.tel} className="hover:text-brand transition-colors">
-              T: {siteConfig.phone}
-            </a>
-            <a href={CONTACT.mail} className="hover:text-brand transition-colors hidden sm:inline">
-              {siteConfig.email}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Masthead */}
+      {/* Masthead: transparent over the home hero, dark glass everywhere else */}
       <header
-        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-          scrolled
-            ? "bg-white/85 backdrop-blur-md border-zinc-200 shadow-sm py-2"
-            : "bg-white border-zinc-200 py-3"
-        }`}
+        className={`sticky top-0 z-40 h-[var(--header-h)] transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          overHero
+            ? "border-b border-transparent bg-transparent"
+            : "border-b border-white/10 bg-[#141213]/90 backdrop-blur-md"
+        } text-white`}
         onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="mx-auto max-w-7xl px-4 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4">
+          <Link href="/" className="flex shrink-0 items-center" aria-label={`${siteConfig.company} home`}>
             <Image
               src="/logo.webp"
               alt={`${siteConfig.company} logo`}
               width={194}
               height={50}
-              className={`w-auto transition-all duration-300 ${scrolled ? "h-11" : "h-14"}`}
+              className="h-10 w-auto md:h-12"
               priority
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 text-base font-semibold" aria-label="Main">
+          <nav className="hidden items-center gap-1 text-[15px] font-medium lg:flex" aria-label="Main">
             {NAV.map((link) =>
               link.download ? (
                 <a
                   key={link.href}
                   href={link.href}
                   download
-                  className="px-3 py-2 rounded inline-flex items-center gap-1 font-semibold text-brand-dark hover:bg-zinc-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <Download size={15} />
                   {link.label}
@@ -101,7 +89,7 @@ export default function Header() {
                 <div key={link.href} className="relative" onMouseEnter={() => setMegaOpen(true)}>
                   <Link
                     href={link.href}
-                    className="px-3 py-2 rounded inline-flex items-center gap-1 hover:bg-zinc-100 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     aria-haspopup="true"
                     aria-expanded={megaOpen}
                     onFocus={() => setMegaOpen(true)}
@@ -114,7 +102,9 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="px-3 py-2 rounded hover:bg-zinc-100 transition-colors"
+                  className={`rounded-full px-3.5 py-2 transition-colors hover:bg-white/10 hover:text-white ${
+                    pathname === link.href ? "text-brand" : "text-white/85"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -123,17 +113,23 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href={CONTACT.tel}
+              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-white/85 transition-colors hover:text-brand xl:inline-flex"
+            >
+              <Phone size={15} /> {siteConfig.phone}
+            </a>
             {/* Quote list button */}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative inline-flex items-center gap-2 rounded border border-zinc-300 px-3.5 py-2 text-base font-semibold hover:border-brand transition-colors"
+              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
               aria-label={`Quote list, ${count} item${count === 1 ? "" : "s"}`}
             >
-              <ClipboardList size={18} />
-              <span className="hidden sm:inline">Quote List</span>
+              <ClipboardList size={17} />
+              <span className="hidden sm:inline">Quote list</span>
               {count > 0 && (
-                <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-dark px-1 text-xs font-bold text-black">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold text-black">
                   {count}
                 </span>
               )}
@@ -142,17 +138,18 @@ export default function Header() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-black font-semibold px-4 py-2 rounded transition-colors text-base"
+              className="hidden h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] sm:inline-flex"
             >
-              Request a Quote
+              Request a quote
             </Link>
 
             {/* Mobile hamburger */}
             <button
               type="button"
-              className="lg:hidden inline-flex items-center justify-center rounded border border-zinc-300 p-2"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
               <Menu size={20} />
             </button>
@@ -167,8 +164,8 @@ export default function Header() {
           onMouseEnter={() => setMegaOpen(true)}
         >
           <div className="mx-auto max-w-7xl px-4">
-            <div className="rounded-b-2xl border border-t-0 border-zinc-200 bg-white shadow-xl shadow-zinc-900/10 p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand-dark mb-4">
+            <div className="rounded-b-2xl border border-t-0 border-white/10 bg-[#141213] p-6 shadow-2xl shadow-black/40">
+              <p className="eyebrow mb-4 text-brand">
                 Product Categories
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-1">
@@ -176,7 +173,7 @@ export default function Header() {
                   <Link
                     key={c.slug}
                     href={`/category/${c.slug}`}
-                    className="rounded px-2 py-1.5 text-base text-zinc-700 hover:bg-zinc-100 hover:text-brand-dark transition-colors"
+                    className="rounded px-2 py-1.5 text-base text-zinc-300 transition-colors hover:bg-white/5 hover:text-brand"
                     onClick={() => setMegaOpen(false)}
                   >
                     {c.name}

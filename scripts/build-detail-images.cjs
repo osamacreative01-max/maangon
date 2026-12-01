@@ -7,6 +7,7 @@ const ROOT = path.join(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const PAGES = path.join(ROOT, '_pdf_pages');
 const IMGS = path.join(ROOT, '_pdf_images');
+const PAGES_HD = path.join(ROOT, '_pdf_pages_hd');
 
 // type: 'extract' -> convert an extracted embedded image
 // type: 'crop'    -> tight-crop a region out of a page render (auto bbox)
@@ -131,7 +132,7 @@ async function save(pipeline, out, max, quality, allowEnlarge) {
       let info;
       if (j.type === 'extract') {
         const src = path.join(IMGS, j.src);
-        info = await save(sharp(src), j.out, j.max ?? 900, j.quality ?? 80);
+        info = await save(sharp(src), j.out, Math.max(j.max ?? 0, 1400), j.quality ?? 82);
       } else if (j.type === 'crop') {
         const file = path.join(PAGES, `page-${String(j.page).padStart(3, '0')}.png`);
         const meta = await sharp(file).metadata();
@@ -149,7 +150,18 @@ async function save(pipeline, out, max, quality, allowEnlarge) {
           console.log(`  page ${j.page} region [${j.region}] -> tight ${JSON.stringify(tb)}`);
           box = tb;
         }
-        info = await save(sharp(file).extract(box), j.out, j.max ?? 900, j.quality ?? 80);
+        // Box found on the 1191px render; pixels taken from the 4x mupdf render.
+        const hd = path.join(PAGES_HD, `page-${String(j.page).padStart(3, '0')}.png`);
+        if (fs.existsSync(hd)) {
+          const k = 4764 / meta.width;
+          const hb = {
+            left: Math.round(box.left * k), top: Math.round(box.top * k),
+            width: Math.round(box.width * k), height: Math.round(box.height * k),
+          };
+          info = await save(sharp(hd).extract(hb), j.out, j.max === null ? null : Math.max(j.max ?? 0, 1400), j.quality ?? 82);
+        } else {
+          info = await save(sharp(file).extract(box), j.out, j.max ?? 900, j.quality ?? 80);
+        }
       } else throw new Error('unknown type ' + j.type);
       console.log('wrote', info);
       manifest.push({ page: j.page, file: j.out, product: j.product, note: j.note });

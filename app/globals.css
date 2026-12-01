@@ -283,3 +283,112 @@ h4 {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* Importer / distributor redesign                                    */
+/* ---------------------------------------------------------------- */
+:root {
+  /* Height of the sticky masthead; the home hero slides under it. */
+  --header-h: 76px;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* One button pair across the site: solid orange + light outline on dark. */
+.btn-primary,
+.btn-ghost-light,
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #121010;
+}
+.btn-primary:hover {
+  background: #ffb73d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(248, 165, 27, 0.65);
+}
+.btn-ghost-light {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.btn-ghost-light:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  transform: translateY(-2px);
+}
+.btn-ghost-dark {
+  border: 1px solid #d4d4d8;
+  color: var(--panel);
+}
+.btn-ghost-dark:hover {
+  border-color: var(--panel);
+  transform: translateY(-2px);
+}
+.btn-primary:active,
+.btn-ghost-light:active,
+.btn-ghost-dark:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Underline that draws in from the left on hover. */
+.link-draw {
+  position: relative;
+  padding-bottom: 2px;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover::after {
+  transform: scaleX(1);
+}
+
+/* Photograph frames: one radius, zoom inside the mask on hover. */
+.photo-frame {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #2a2627;
+}
+.photo-zoom {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photo-frame:hover .photo-zoom {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-ghost-light:hover,
+  .btn-ghost-dark:hover,
+  .photo-frame:hover .photo-zoom {
+    transform: none;
+  }
+}

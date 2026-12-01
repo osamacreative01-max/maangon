@@ -22,9 +22,9 @@ export default function Footer() {
             className="h-11 w-auto mb-4"
           />
           <p className="text-sm leading-6 text-zinc-400">
-            Professional importer and supplier of industrial work gloves and
-            safety supplies, serving distributors, retailers, contractors and
-            industrial buyers worldwide.
+            Importer and wholesale distributor of work gloves, safety apparel
+            and jobsite supplies, shipping from Little Ferry, New Jersey to
+            distributors, retailers and contractors.
           </p>
           <a
             href={siteConfig.catalogPdf}
@@ -121,7 +121,14 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-zinc-500 flex flex-wrap justify-between gap-2">
           <span>© {YEAR} {siteConfig.company}. All rights reserved.</span>
-          <span>Wholesale &amp; bulk orders welcome. Call for pricing.</span>
+          <span>
+            Wholesale &amp; bulk orders welcome. Call for pricing. Logistics
+            photographs via{" "}
+            <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand">
+              Unsplash
+            </a>
+            .
+          </span>
         </div>
       </div>
     </footer>
