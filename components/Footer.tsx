@@ -53,11 +53,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Quick links</h3>
+          <h3 className="footer-heading">Quick Links</h3>
           <ul className="space-y-1">
             {QUICK_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-9 items-center transition-colors hover:text-brand">
+                <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] text-zinc-400 transition-colors hover:text-brand">
                   {l.label}
                 </Link>
               </li>
@@ -66,11 +66,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Categories</h3>
+          <h3 className="footer-heading">Categories</h3>
           <ul className="space-y-1">
             {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link href={`/category/${c.slug}`} className="inline-flex min-h-9 items-center transition-colors hover:text-brand">
+                <Link href={`/category/${c.slug}`} className="inline-flex min-h-9 items-center text-[15px] text-zinc-400 transition-colors hover:text-brand">
                   {c.name}
                 </Link>
               </li>
@@ -79,8 +79,8 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-white">Contact info</h3>
-          <ul className="space-y-3">
+          <h3 className="footer-heading">Contact Info</h3>
+          <ul className="space-y-3 text-[15px]">
             <li className="flex items-start gap-3">
               <Phone size={16} className="mt-1 shrink-0 text-brand" />
               <span>

@@ -535,3 +535,24 @@ h4 {
     animation: none !important;
   }
 }
+
+/* Footer column headings: clearly larger and brighter than the links. */
+.footer-heading {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.85rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--brand);
+}
