@@ -31,7 +31,8 @@ export default function ProductsPage() {
         }
       >
         <a href={siteConfig.catalogPdf} download className="btn-ghost-light">
-          <Download size={17} /> Download the PDF catalog ({siteConfig.catalogPdfSize})
+          <Download size={17} /> Download the PDF catalog
+          <span className="hidden text-white/60 sm:inline">({siteConfig.catalogPdfSize})</span>
         </a>
       </PageHero>
 

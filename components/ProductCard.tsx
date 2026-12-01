@@ -48,8 +48,8 @@ export default function ProductCard({
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        <span className="block truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
           {getCategory(product.categorySlug)?.name ?? "Product"} ·{" "}
           {product.variants.length > 1
             ? `${product.variants.length} SKUs`
@@ -78,10 +78,10 @@ export default function ProductCard({
           </span>
         )}
 
-        <div className="mt-auto flex items-center justify-between pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
           <Link
             href={`/product/${product.slug}`}
-            className="link-draw text-sm font-semibold text-panel"
+            className="link-draw hidden whitespace-nowrap text-sm font-semibold text-panel sm:inline"
           >
             View details
           </Link>
@@ -100,10 +100,10 @@ export default function ProductCard({
                 image: v.image,
               })
             }
-            className="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-xs font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] active:translate-y-0 active:scale-95"
+            className="inline-flex h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand px-4 text-sm font-semibold sm:h-10 sm:w-auto sm:text-xs text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffb73d] active:translate-y-0 active:scale-95"
             aria-label={`Add ${product.name} to quote list`}
           >
-            <Plus size={13} /> Quote
+            <Plus size={14} /> Add to quote
           </button>
         </div>
       </div>
