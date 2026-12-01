@@ -27,15 +27,15 @@ export default function BrandsPage() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="tag">Featured brands</span>
-            <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+            <span data-reveal="up" className="tag">Featured brands</span>
+            <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
               Explore our portfolio of brands across industrial safety, hand
               protection, and workplace supplies. At Moongoon, we are committed
               to expanding our product offerings and building long-term business
               relationships with quality brands and manufacturers.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 lg:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 lg:grid-cols-4">
             {BRANDS.map((b) => (
               <BrandTile key={b.slug} brand={b} />
             ))}
@@ -50,14 +50,14 @@ export default function BrandsPage() {
           <div className="absolute inset-0 bg-[#111]/75" />
         </div>
         <div className="mx-auto max-w-4xl px-4 py-24 text-center md:py-32">
-          <span className="tag !border-brand !bg-brand/15 !text-brand">Brand partnership</span>
-          <h2 className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Grow Together</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
+          <span data-reveal="up" className="tag tag-light">Brand partnership</span>
+          <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Grow Together</h2>
+          <p data-reveal="up-3" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
             We welcome opportunities to collaborate with brands and
             manufacturers looking to develop new distribution opportunities and
             build long-term business relationships.
           </p>
-          <div className="mt-10 flex justify-center">
+          <div data-reveal="up-3" className="mt-10 flex justify-center">
             <Link href="/contact?type=brand" className="btn-primary">
               Partner With Us <ArrowRight size={17} />
             </Link>

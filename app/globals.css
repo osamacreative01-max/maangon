@@ -288,19 +288,27 @@ h4 {
   text-transform: uppercase;
 }
 
-/* Small boxed section tag (e.g. "ABOUT US") in the catalog yellow. */
+/* Section label: uppercase text led by a short yellow rule (no box). */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--brand);
-  border-radius: 4px;
-  background: #fff6e3;
+  gap: 0.75rem;
   color: var(--panel);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+.tag::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--brand);
+}
+/* On dark grounds. */
+.tag-light {
+  color: var(--brand);
 }
 
 /* One button pair across the site: solid orange + light outline on dark. */
@@ -409,5 +417,114 @@ h4 {
   .btn-ghost-dark:hover,
   .photo-frame:hover .photo-zoom {
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Scroll reveal (CSS scroll-driven) + load entrance                 */
+/* ---------------------------------------------------------------- */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revealImage {
+  from {
+    opacity: 0;
+    clip-path: inset(22% 0 0 0 round 12px);
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 12px);
+    transform: none;
+  }
+}
+@keyframes heroZoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Scroll reveals use CSS scroll-driven animations: each marked element
+   animates as it enters the viewport, tied to scroll position. No script, so
+   nothing can fight React; browsers without support (and reduced motion)
+   just show the content. Animations touch `transform`, `opacity` and
+   `clip-path` only — Tailwind's hover lift uses the separate `translate` /
+   `scale` properties, so hover effects keep working.
+
+   data-reveal="up" | "up-2" | "up-3"  rise in (-2 / -3 start a little later)
+   data-reveal="image"                  photo opens from the bottom
+   data-reveal-stagger="up"             each child rises in, left to right  */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal^="up"],
+    [data-reveal-stagger] > * {
+      animation: revealUp linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 75%;
+    }
+    [data-reveal="up-2"] {
+      animation-range: entry 12% entry 82%;
+    }
+    [data-reveal="up-3"] {
+      animation-range: entry 18% entry 88%;
+    }
+    [data-reveal-stagger] > :nth-child(4n + 2) {
+      animation-range: entry 12% entry 82%;
+    }
+    [data-reveal-stagger] > :nth-child(4n + 3) {
+      animation-range: entry 18% entry 88%;
+    }
+    [data-reveal-stagger] > :nth-child(4n + 4) {
+      animation-range: entry 24% entry 94%;
+    }
+    [data-reveal="image"] {
+      animation: revealImage linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+/* Banner content rises in once on page load (no script needed). */
+.enter-1,
+.enter-2,
+.enter-3,
+.enter-4 {
+  animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.enter-1 {
+  animation-delay: 0.1s;
+}
+.enter-2 {
+  animation-delay: 0.22s;
+}
+.enter-3 {
+  animation-delay: 0.36s;
+}
+.enter-4 {
+  animation-delay: 0.5s;
+}
+/* Banner photograph settles from a slight zoom on load. */
+.hero-zoom {
+  animation: heroZoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-1,
+  .enter-2,
+  .enter-3,
+  .enter-4,
+  .hero-zoom {
+    animation: none !important;
   }
 }

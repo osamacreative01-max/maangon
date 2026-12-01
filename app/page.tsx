@@ -91,22 +91,22 @@ export default function Home() {
       {/* 1. Hero */}
       <section className="relative isolate overflow-hidden bg-panel text-white">
         <div className="absolute inset-0 -z-10">
-          <StockImage photo="gloveWorker" sizes="100vw" priority />
+          <StockImage photo="gloveWorker" sizes="100vw" priority className="hero-zoom" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#111]/90 via-[#111]/70 to-[#111]/25" />
         </div>
         <div className="mx-auto flex min-h-[calc(100svh-var(--header-h))] max-w-7xl flex-col justify-center px-4 py-20 md:min-h-[640px] lg:min-h-[calc(100svh-var(--header-h))] lg:max-h-[820px]">
-          <span className="tag w-fit !border-brand !bg-brand/15 !text-brand">Importer &amp; distributor · Little Ferry, NJ</span>
-          <h1 className="mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04]">
+          <span className="enter-1 tag tag-light">Importer &amp; distributor · Little Ferry, NJ</span>
+          <h1 className="enter-2 mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.04]">
             Your Partner in Industrial <span className="text-brand">Hand Protection</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-200">
+          <p className="enter-3 mt-6 max-w-2xl text-lg leading-relaxed text-zinc-200">
             {siteConfig.shortName} Corp. specializes in the import and distribution of
             industrial safety work gloves, personal protective equipment and
             industrial supplies, connecting quality products with business
             customers and building long-term partnerships with brands and
             manufacturers.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="enter-4 mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/products" className="btn-primary">
               Explore Our Products <ArrowRight size={17} />
             </Link>
@@ -120,10 +120,10 @@ export default function Home() {
       {/* 2. Brand logos */}
       <section className="bg-[#f6f4ef] py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <h2 className="mx-auto max-w-2xl text-center text-2xl leading-snug text-panel md:text-3xl">
+          <h2 data-reveal="up-2" className="mx-auto max-w-2xl text-center text-2xl leading-snug text-panel md:text-3xl">
             Building partnerships with quality brands across hand protection and workplace supplies
           </h2>
-          <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
             {BRANDS.map((b) => (
               <BrandTile key={b.slug} brand={b} compact />
             ))}
@@ -139,7 +139,7 @@ export default function Home() {
       {/* 3. Company introduction */}
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
-          <div className="photo-frame relative aspect-[4/3]">
+          <div data-reveal="image" className="photo-frame relative aspect-[4/3]">
             <Image
               src="/images/hero-jobsite.jpg"
               alt="Mason laying block while wearing red-dipped work gloves"
@@ -149,22 +149,22 @@ export default function Home() {
             />
           </div>
           <div>
-            <span className="tag">About us</span>
-            <h2 className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <span data-reveal="up" className="tag">About us</span>
+            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
               Your Trusted Partner in Industrial Hand Protection
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+            <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
               {siteConfig.shortName} Corp. is an importer and distributor specializing in
               industrial safety work gloves, hand protection solutions, personal
               protective equipment and industrial supplies.
             </p>
-            <p className="mt-4 leading-relaxed text-zinc-600">
+            <p data-reveal="up-3" className="mt-4 leading-relaxed text-zinc-600">
               We connect quality products from manufacturers and trusted brands
               with the needs of businesses and industrial professionals, with a
               commitment to reliable products, competitive solutions and
               professional business service.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul data-reveal-stagger="up" className="mt-8 grid gap-3 sm:grid-cols-2">
               {["Industrial safety work gloves", "Personal protective equipment", "Packaging & shipping supplies", "General industrial supplies"].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-panel">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand">
@@ -185,19 +185,19 @@ export default function Home() {
       <section className="bg-[#f6f4ef] py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="tag">Product categories</span>
-            <h2 className="mt-5 text-3xl leading-tight text-panel md:text-5xl">What we distribute</h2>
-            <p className="mt-4 text-lg text-zinc-600">
+            <span data-reveal="up" className="tag">Product categories</span>
+            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">What we distribute</h2>
+            <p data-reveal="up-3" className="mt-4 text-lg text-zinc-600">
               {ALL_PRODUCTS.length} catalog products across eight categories of
               hand protection, PPE and industrial supplies.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <div data-reveal-stagger="up" className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {CATEGORIES.map((c) => (
               <CategoryTile key={c.slug} category={c} count={productsByCategory(c.slug).length} />
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <div data-reveal="up" className="mt-10 text-center">
             <Link href="/products" className="btn-primary">
               Explore all categories <ArrowRight size={17} />
             </Link>
@@ -210,14 +210,14 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <span className="tag">Featured products</span>
-              <h2 className="mt-5 text-3xl leading-tight text-panel md:text-5xl">From the Moongoon catalog</h2>
+              <span data-reveal="up" className="tag">Featured products</span>
+              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">From the Moongoon catalog</h2>
             </div>
             <Link href="/products" className="link-draw text-sm font-semibold uppercase tracking-[0.1em] text-panel">
               View all products
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
             {featured.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
@@ -230,8 +230,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
-              <span className="tag !border-brand !bg-brand/15 !text-brand">What we do</span>
-              <h2 className="mt-5 text-3xl leading-tight md:text-5xl">
+              <span data-reveal="up" className="tag tag-light">What we do</span>
+              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">
                 Our business approach and distribution capabilities
               </h2>
             </div>
@@ -241,7 +241,7 @@ export default function Home() {
               strong business partnerships.
             </p>
           </div>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {APPROACH.map((a, i) => (
               <div key={a.title} className="group bg-panel p-8 transition-colors duration-300 hover:bg-[#2c2829]">
                 <div className="flex items-center justify-between">
@@ -262,25 +262,25 @@ export default function Home() {
       <section className="bg-[#f6f4ef] py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
           <div className="lg:order-2">
-            <div className="photo-frame relative aspect-[4/3]">
+            <div data-reveal="image" className="photo-frame relative aspect-[4/3]">
               <StockImage photo="leatherGloves" sizes="(max-width: 1024px) 100vw, 50vw" className="photo-zoom" />
             </div>
           </div>
           <div>
-            <span className="tag">Brand partnership</span>
-            <h2 className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
+            <span data-reveal="up" className="tag">Brand partnership</span>
+            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">
               Supplier and brand partnership opportunities
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+            <p data-reveal="up-3" className="mt-6 text-lg leading-relaxed text-zinc-600">
               We welcome opportunities to collaborate with manufacturers,
               established brands and business partners who share our commitment
               to quality, workplace safety and sustainable growth.
             </p>
-            <p className="mt-4 leading-relaxed text-zinc-600">
+            <p data-reveal="up-3" className="mt-4 leading-relaxed text-zinc-600">
               Together, we aim to build stronger partnerships and bring better
               industrial safety solutions to the market.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div data-reveal="up-3" className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact?type=supplier" className="btn-primary">
                 Become a Supplier Partner <ArrowRight size={17} />
               </Link>
@@ -296,10 +296,10 @@ export default function Home() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="tag">Why Moongoon</span>
-            <h2 className="mt-5 text-3xl leading-tight text-panel md:text-5xl">Why partner with Moongoon</h2>
+            <span data-reveal="up" className="tag">Why Moongoon</span>
+            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-5xl">Why partner with Moongoon</h2>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w) => (
               <div
                 key={w.title}
@@ -326,14 +326,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-[#111]/75" />
         </div>
         <div className="mx-auto max-w-4xl px-4 py-24 text-center md:py-32">
-          <span className="tag !border-brand !bg-brand/15 !text-brand">Business inquiries</span>
-          <h2 className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Connect</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
+          <span data-reveal="up" className="tag tag-light">Business inquiries</span>
+          <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight md:text-5xl">Let&apos;s Connect</h2>
+          <p data-reveal="up-3" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-200">
             Whether you are interested in our products, wholesale opportunities
             or becoming a business partner, we welcome the opportunity to
             connect with you.
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <div data-reveal="up-3" className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/contact" className="btn-primary">
               Contact Us <ArrowRight size={17} />
             </Link>

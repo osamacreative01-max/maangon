@@ -88,7 +88,7 @@ export default function CategoryExplorer({
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
+        <div data-reveal-stagger="up" className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
           {filtered.map((p, i) => (
             <ProductCard key={p.slug} product={p} priority={i < 4} />
           ))}

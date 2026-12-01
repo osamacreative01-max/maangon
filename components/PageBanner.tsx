@@ -29,20 +29,20 @@ export default function PageBanner({
     <section className="relative isolate overflow-hidden bg-panel text-white">
       <div className="absolute inset-0 -z-10">
         {photo ? (
-          <StockImage photo={photo} sizes="100vw" priority />
+          <StockImage photo={photo} sizes="100vw" priority className="hero-zoom" />
         ) : src ? (
-          <Image src={src} alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image src={src} alt="" fill priority sizes="100vw" className="hero-zoom object-cover" />
         ) : null}
         <div className="absolute inset-0 bg-[#111]/70" />
       </div>
       <div className="mx-auto flex min-h-[340px] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center md:min-h-[420px]">
-        <span className="inline-flex items-center rounded border border-brand bg-brand/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+        <span className="enter-1 tag tag-light">
           {tag}
         </span>
-        <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.1] md:text-6xl">{title}</h1>
-        {text && <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-200 md:text-lg">{text}</p>}
+        <h1 className="enter-2 mt-5 max-w-4xl text-4xl font-medium leading-[1.1] md:text-6xl">{title}</h1>
+        {text && <p className="enter-3 mt-5 max-w-2xl text-base leading-relaxed text-zinc-200 md:text-lg">{text}</p>}
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mt-6 text-sm text-zinc-300">
+          <nav aria-label="Breadcrumb" className="enter-4 mt-6 text-sm text-zinc-300">
             <ol className="flex flex-wrap items-center justify-center gap-2">
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">

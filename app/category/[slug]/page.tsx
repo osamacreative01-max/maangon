@@ -65,14 +65,14 @@ export default async function CategoryPage({ params }: Params) {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="tag">More categories</span>
-              <h2 className="mt-5 text-3xl leading-tight text-panel md:text-4xl">Explore other categories</h2>
+              <span data-reveal="up" className="tag">More categories</span>
+              <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-4xl">Explore other categories</h2>
             </div>
             <Link href="/products" className="btn-dark">
               All categories <ArrowRight size={17} />
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <div data-reveal-stagger="up" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {others.map((c) => (
               <CategoryTile key={c.slug} category={c} count={productsByCategory(c.slug).length} />
             ))}

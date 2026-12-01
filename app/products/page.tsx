@@ -25,7 +25,7 @@ export default function ProductCategoriesPage() {
 
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <div data-reveal-stagger="up" className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {CATEGORIES.map((c, i) => (
               <CategoryTile key={c.slug} category={c} count={productsByCategory(c.slug).length} priority={i < 4} />
             ))}
@@ -33,7 +33,7 @@ export default function ProductCategoriesPage() {
 
           <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-xl bg-[#f6f4ef] p-8 md:flex-row md:items-center md:p-10">
             <div>
-              <h2 className="text-2xl text-panel md:text-3xl">Need the full printed catalog?</h2>
+              <h2 data-reveal="up-2" className="text-2xl text-panel md:text-3xl">Need the full printed catalog?</h2>
               <p className="mt-2 text-zinc-600">
                 Download the Moongoon product catalog ({siteConfig.catalogPdfSize}) or ask our team for
                 wholesale pricing.

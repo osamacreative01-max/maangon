@@ -39,11 +39,11 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-12 lg:gap-16">
           {/* Company information */}
           <div className="lg:col-span-5">
-            <span className="tag">Get in touch</span>
-            <h2 className="mt-5 text-3xl leading-tight text-panel md:text-4xl">
+            <span data-reveal="up" className="tag">Get in touch</span>
+            <h2 data-reveal="up-2" className="mt-5 text-3xl leading-tight text-panel md:text-4xl">
               Explore how we can work together
             </h2>
-            <p className="mt-4 leading-relaxed text-zinc-600">
+            <p data-reveal="up-3" className="mt-4 leading-relaxed text-zinc-600">
               Please contact us to learn more about Moongoon and explore how we
               can work together.
             </p>
@@ -82,7 +82,7 @@ export default function ContactPage() {
           {/* Inquiry form */}
           <div className="lg:col-span-7">
             <div className="rounded-xl border border-zinc-200 bg-[#f6f4ef] p-6 md:p-10">
-              <h2 className="text-2xl text-panel md:text-3xl">Business inquiry form</h2>
+              <h2 data-reveal="up-2" className="text-2xl text-panel md:text-3xl">Business inquiry form</h2>
               <p className="mb-8 mt-2 text-zinc-600">
                 Fields marked * are required. We usually reply within one business day.
               </p>

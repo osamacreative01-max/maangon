@@ -158,7 +158,7 @@ export default async function ProductPage({ params }: Params) {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 {category && (
-                  <Link href={`/category/${category.slug}`} className="tag transition-colors hover:bg-brand">
+                  <Link href={`/category/${category.slug}`} className="tag transition-colors hover:text-brand-dark">
                     {category.name}
                   </Link>
                 )}
@@ -171,13 +171,13 @@ export default async function ProductPage({ params }: Params) {
               </h1>
 
               {product.description && (
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600">
+                <p data-reveal="up-3" className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600">
                   {product.description}
                 </p>
               )}
 
               {brand && (
-                <p className="mt-4 text-sm text-zinc-600">
+                <p data-reveal="up-3" className="mt-4 text-sm text-zinc-600">
                   Brand: <span className="font-semibold text-panel">{brand.name}</span>
                 </p>
               )}
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: Params) {
                 )}
               </div>
 
-              <p className="mt-6 max-w-2xl border-l-2 border-brand pl-4 text-sm font-semibold text-zinc-700">
+              <p data-reveal="up-3" className="mt-6 max-w-2xl border-l-2 border-brand pl-4 text-sm font-semibold text-zinc-700">
                 {siteConfig.pricing} · Wholesale &amp; bulk orders welcome
               </p>
 
@@ -212,7 +212,7 @@ export default async function ProductPage({ params }: Params) {
 
               {/* Variants */}
               <div className="mt-8">
-                <h2 className="mb-4 text-2xl text-panel">
+                <h2 data-reveal="up-2" className="mb-4 text-2xl text-panel">
                   Item numbers, sizes &amp; packaging
                 </h2>
                 <VariantsTable product={product} />
@@ -231,11 +231,11 @@ export default async function ProductPage({ params }: Params) {
       {related.length > 0 && (
         <section className="bg-[#f6f4ef] py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-4">
-            <span className="tag">Same category</span>
-            <h2 className="mb-10 mt-5 text-3xl leading-tight text-panel md:text-4xl">
+            <span data-reveal="up" className="tag">Same category</span>
+            <h2 data-reveal="up-2" className="mb-10 mt-5 text-3xl leading-tight text-panel md:text-4xl">
               More {category?.name}
             </h2>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            <div data-reveal-stagger="up" className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
               {related.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}

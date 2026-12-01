@@ -57,10 +57,10 @@ export default function SizingGuidePage() {
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
           <p className="eyebrow text-brand-dark">How to measure</p>
-          <h2 className="mt-4 max-w-3xl text-4xl leading-[1.05] md:text-6xl">
+          <h2 data-reveal="up-2" className="mt-4 max-w-3xl text-4xl leading-[1.05] md:text-6xl">
             Three steps, one tape measure.
           </h2>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-3">
+          <ol data-reveal-stagger="up" className="mt-14 grid gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-3">
             {STEPS.map((st, i) => (
               <li key={st.title} className="bg-white p-8 transition-colors duration-300 hover:bg-[#f4f3f0]">
                 <div className="flex items-center justify-between">
@@ -84,7 +84,7 @@ export default function SizingGuidePage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-4 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow text-brand-dark">Size chart</p>
-            <h2 className="mt-4 text-4xl leading-[1.05] md:text-5xl">Palm measurement by size.</h2>
+            <h2 data-reveal="up-2" className="mt-4 text-4xl leading-[1.05] md:text-5xl">Palm measurement by size.</h2>
             <div className="mt-10 overflow-hidden rounded-xl border border-zinc-300 bg-white">
               <table className="w-full text-left">
                 <thead>
@@ -121,7 +121,7 @@ export default function SizingGuidePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div data-reveal="up-3" className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href="/products" className="btn-primary">
                 Browse gloves <ArrowRight size={17} />
               </Link>
