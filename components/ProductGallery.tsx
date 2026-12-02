@@ -24,7 +24,7 @@ export default function ProductGallery({
 
   return (
     <div className="min-w-0 lg:max-w-[640px]">
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-b from-zinc-50 to-zinc-100">
+      <div className="relative aspect-square overflow-hidden rounded-xl border border-zinc-200 bg-white">
         <button
           type="button"
           onClick={() => setZoom(true)}
@@ -36,7 +36,7 @@ export default function ProductGallery({
             alt={alt}
             sizes="(max-width: 1024px) 100vw, 40vw"
             priority
-            className="transition-transform duration-500 hover:scale-105"
+            className="p-[3%] transition-transform duration-500 hover:scale-105"
           />
         </button>
 
@@ -88,7 +88,7 @@ export default function ProductGallery({
             <X size={20} />
           </button>
           <div
-            className="relative h-[82vh] w-[92vw] max-w-4xl"
+            className="relative h-[82vh] w-[92vw] max-w-4xl overflow-hidden rounded-xl bg-white"
             onClick={(e) => e.stopPropagation()}
           >
             <ProductImage src={list[active]} alt={alt} sizes="92vw" />

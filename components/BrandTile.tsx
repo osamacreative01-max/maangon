@@ -14,7 +14,7 @@ import type { Brand } from "@/data/brands";
  * gets roughly the same visual area instead, capped to the 200 × 80 area.
  */
 function logoBox(size: [number, number] | undefined, compact: boolean) {
-  const maxW = compact ? 168 : 210;
+  const maxW = compact ? 160 : 200;
   const maxH = compact ? 64 : 80;
   if (!size) return { width: maxW, height: maxH };
   const ratio = size[0] / size[1];

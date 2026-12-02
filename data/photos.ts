@@ -76,7 +76,7 @@ export const PHOTOS = {
     focus: "center 40%",
   },
   catHand: { id: "photo-1793286528958-f11858e55856", alt: "Gloved hands laying paving stones on a worksite", focus: "center" },
-  catEye: { id: "photo-1702625835613-ad7fa6bb5194", alt: "Safety glasses resting on a steel diamond plate", focus: "center" },
+  catEye: { id: "photo-1776597172681-1d893349e719", alt: "Site worker in a hard hat wearing safety glasses", focus: "center 35%" },
   catApparel: { id: "photo-1707307316720-2ec59066f6dc", alt: "Close-up of hi-vis safety jackets with reflective stripes", focus: "center" },
   catFootwear: { id: "photo-1582481455314-5fd9fecd06b3", alt: "Work boot stepping on a rough jobsite surface", focus: "center 70%" },
   catRain: { id: "photo-1527192250228-1ece59813102", alt: "Person in a yellow raincoat with the hood up", focus: "center 35%" },
