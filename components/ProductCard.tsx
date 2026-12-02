@@ -27,13 +27,13 @@ export default function ProductCard({
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)]">
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-[#f4f5f7]" tabIndex={-1} aria-hidden>
+      <Link href={href} className="relative block aspect-square overflow-hidden border-b border-zinc-100 bg-white" tabIndex={-1} aria-hidden>
         <ProductImage
           src={img}
           alt=""
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           priority={priority}
-          className="p-[9%] mix-blend-multiply transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
+          className="p-[3%] transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]"
         />
         {product.group && (
           <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-brand px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-panel sm:text-[11px]">

@@ -46,3 +46,6 @@ next-env.d.ts
 # design checks (screenshots, chrome profile)
 /.taste-skill/
 /shots/
+
+# Client original product photos (large; processed copies live in public/products)
+/_originals/

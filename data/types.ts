@@ -64,6 +64,8 @@ export type Category = {
   page: number;
   /** Cover image path for the category card. */
   image?: string;
+  /** In-use photograph (data/photos.ts key) for the category tile. */
+  photo?: string;
   /** Highlight tags surfaced as filter chips on the category page. */
   filters?: ProductTag[];
 };

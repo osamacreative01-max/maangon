@@ -16,6 +16,7 @@ export const CATEGORIES: Category[] = [
       "Every glove in the Moongoon catalog: coated and cotton work gloves, heavy-duty rubber, SHOWA Atlas, latex, vinyl and nitrile disposables, leather drivers and lined winter gloves.",
     page: 3,
     image: "/products/red-coated-work-gloves.webp",
+    photo: "catHand",
   },
   {
     slug: "eye-protection",
@@ -25,6 +26,7 @@ export const CATEGORIES: Category[] = [
       "SAS Safety Corp safety eyewear in clear and tinted lenses for construction, industrial and general jobsite use.",
     page: 12,
     image: "/products/p12-sas5330.webp",
+    photo: "catEye",
   },
   {
     slug: "safety-apparel",
@@ -34,6 +36,7 @@ export const CATEGORIES: Category[] = [
       "Hi-vis hoodies, reflective long and short sleeves, fur-lined and fleece winter wear, jackets, work pants, socks and winter hats.",
     page: 13,
     image: "/products/p14-th0518x-lm.webp",
+    photo: "catApparel",
   },
   {
     slug: "safety-footwear",
@@ -43,6 +46,7 @@ export const CATEGORIES: Category[] = [
       "Jacata work and steel-toe boots, army and waterproof boots, and tall slush boots for wet jobsites.",
     page: 15,
     image: "/products/p15-b8605-br.webp",
+    photo: "catFootwear",
   },
   {
     slug: "rainwear",
@@ -51,6 +55,7 @@ export const CATEGORIES: Category[] = [
     description: "Raincoats and multi-piece rain suits that keep crews dry on wet sites.",
     page: 12,
     image: "/products/p12-rw300.webp",
+    photo: "catRain",
   },
   {
     slug: "packaging-shipping",
@@ -60,6 +65,7 @@ export const CATEGORIES: Category[] = [
       "Sigma cast stretch film and heavy-duty warehouse and packaging tape for palletizing and shipping.",
     page: 10,
     image: "/products/stretch-film.webp",
+    photo: "warehouseWarm",
   },
   {
     slug: "site-safety",
@@ -68,6 +74,7 @@ export const CATEGORIES: Category[] = [
     description: "Traffic safety cones, including reflective cones, and orange construction flags.",
     page: 12,
     image: "/products/p12-cone28.webp",
+    photo: "catSite",
   },
   {
     slug: "general-industrial",
@@ -77,6 +84,7 @@ export const CATEGORIES: Category[] = [
       "Woven polypropylene sandbags and heavy-duty blue poly tarps for construction, logistics and outdoor storage.",
     page: 8,
     image: "/products/blue-poly-tarp.webp",
+    photo: "catIndustrial",
   },
 ];
 
