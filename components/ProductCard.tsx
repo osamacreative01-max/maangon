@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Product } from "@/data/types";
 import { productImage } from "@/data/products";
 import ProductImage from "./ProductImage";
+import BrandMark from "./BrandMark";
+import { getBrand } from "@/data/brands";
 
 /**
  * Product card in the reference site's style: a small tag with the product's
@@ -24,6 +26,7 @@ export default function ProductCard({
     .filter(Boolean)
     .join(" · ");
   const href = `/product/${product.slug}`;
+  const brand = product.brand ? getBrand(product.brand) : undefined;
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)]">
@@ -38,6 +41,11 @@ export default function ProductCard({
         {product.group && (
           <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-brand px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-panel sm:text-[11px]">
             {product.group}
+          </span>
+        )}
+        {brand && (
+          <span className="absolute bottom-2.5 right-2.5 flex min-h-8 items-center py-1 rounded-md border border-zinc-100 bg-white/95 px-2 shadow-[0_2px_8px_-4px_rgba(0,0,0,0.25)]">
+            <BrandMark brand={brand} height={20} maxWidth={72} />
           </span>
         )}
       </Link>

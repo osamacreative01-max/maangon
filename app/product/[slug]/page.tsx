@@ -8,6 +8,7 @@ import VariantsTable from "@/components/VariantsTable";
 import ProductCard from "@/components/ProductCard";
 import { getCategory } from "@/data/categories";
 import { getBrand } from "@/data/brands";
+import BrandMark from "@/components/BrandMark";
 import {
   ALL_PRODUCTS,
   adjacentProducts,
@@ -68,7 +69,7 @@ export default async function ProductPage({ params }: Params) {
     description: product.description ?? `${product.name} — wholesale supply.`,
     sku: product.variants.map((v) => v.sku).join(", "),
     image: images.map((img) => `https://www.moongooncorp.com${img}`),
-    brand: { "@type": "Brand", name: siteConfig.company },
+    brand: { "@type": "Brand", name: brand?.name ?? siteConfig.company },
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
@@ -153,6 +154,18 @@ export default async function ProductPage({ params }: Params) {
 
             {/* Info */}
             <div className="min-w-0">
+              {brand && (
+                <Link
+                  href={`/brands/${brand.slug}`}
+                  className="group mb-5 inline-flex items-center gap-4 rounded-lg border border-zinc-200 bg-white px-4 py-3 transition-colors duration-300 hover:border-brand"
+                  aria-label={`See all ${brand.name} products`}
+                >
+                  <BrandMark brand={brand} height={44} maxWidth={170} />
+                  <span className="border-l border-zinc-200 pl-4 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 transition-colors group-hover:text-brand-dark">
+                    All {brand.name} products
+                  </span>
+                </Link>
+              )}
               <h1 className="text-4xl leading-[1.08] text-panel md:text-5xl">
                 {product.name}
               </h1>
@@ -160,15 +173,6 @@ export default async function ProductPage({ params }: Params) {
               {product.description && (
                 <p data-reveal="up-3" className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600">
                   {product.description}
-                </p>
-              )}
-
-              {brand && (
-                <p data-reveal="up-3" className="mt-4 text-sm text-zinc-600">
-                  Brand:{" "}
-                  <Link href={`/brands/${brand.slug}`} className="link-draw font-semibold text-panel">
-                    {brand.name}
-                  </Link>
                 </p>
               )}
 
