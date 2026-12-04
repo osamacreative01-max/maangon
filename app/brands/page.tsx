@@ -35,7 +35,7 @@ export default function BrandsPage() {
               relationships with quality brands and manufacturers.
             </p>
           </div>
-          <div data-reveal-stagger="up" className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 lg:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 lg:grid-cols-5">
             {BRANDS.map((b) => (
               <BrandTile key={b.slug} brand={b} />
             ))}

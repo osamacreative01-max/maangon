@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { LEGACY_CATEGORY_REDIRECTS } from "./data/categories";
+import { LEGACY_PRODUCT_REDIRECTS } from "./data/products";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,6 +19,12 @@ const nextConfig: NextConfig = {
       ...Object.entries(LEGACY_CATEGORY_REDIRECTS).map(([from, to]) => ({
         source: `/category/${from}`,
         destination: `/category/${to}`,
+        permanent: true,
+      })),
+      // Products split into one listing per colour / model.
+      ...Object.entries(LEGACY_PRODUCT_REDIRECTS).map(([from, to]) => ({
+        source: `/product/${from}`,
+        destination: `/product/${to}`,
         permanent: true,
       })),
       { source: "/quote", destination: "/contact", permanent: false },

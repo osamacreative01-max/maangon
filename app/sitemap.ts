@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES } from "@/data/categories";
 import { ALL_PRODUCTS } from "@/data/products";
+import { BRANDS } from "@/data/brands";
 
 const BASE = "https://www.moongooncorp.com";
 
@@ -23,6 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const brandRoutes: MetadataRoute.Sitemap = BRANDS.map((b) => ({
+    url: `${BASE}/brands/${b.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   const productRoutes: MetadataRoute.Sitemap = ALL_PRODUCTS.map((p) => ({
     url: `${BASE}/product/${p.slug}`,
     lastModified: now,
@@ -30,5 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...productRoutes];
 }

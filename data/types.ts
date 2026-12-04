@@ -34,6 +34,12 @@ export type Product = {
   categorySlug: string;
   /** Sub-group inside the category (e.g. "Latex Gloves"), used as a filter. */
   group?: string;
+  /** Brand slug (data/brands.ts), when the product has one. */
+  brand?: string;
+  /** Extra gallery photos shown after the variant photos. */
+  images?: string[];
+  /** Set on a listing split out of a multi-colour product: the original slug. */
+  parentSlug?: string;
   /** Origin / theme tags for filtering. */
   tags: ProductTag[];
   /** One-line description used on cards. */

@@ -61,7 +61,7 @@ export default function BrandTile({ brand, compact = false }: { brand: Brand; co
       {!compact && brand.line && (
         <span className="mt-6 flex w-full items-center justify-center gap-2 text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500 sm:gap-3 sm:text-xs">
           <span aria-hidden className="hidden h-px w-5 shrink-0 bg-zinc-300 sm:block" />
-          <span className="min-w-0 lg:whitespace-nowrap">{brand.line}</span>
+          <span className="min-w-0 text-balance">{brand.line}</span>
           <span aria-hidden className="hidden h-px w-5 shrink-0 bg-zinc-300 sm:block" />
         </span>
       )}
@@ -72,15 +72,14 @@ export default function BrandTile({ brand, compact = false }: { brand: Brand; co
     compact ? "h-28 md:h-32" : "h-52 md:h-56"
   }`;
 
-  return brand.category ? (
+  // Every brand opens its own page, which lists only that brand's products.
+  return (
     <Link
-      href={`/category/${brand.category}`}
+      href={`/brands/${brand.slug}`}
       aria-label={`${brand.name}: ${brand.line ?? "products"}`}
       className={`${cls} hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-20px_rgba(0,0,0,0.35)]`}
     >
       {inner}
     </Link>
-  ) : (
-    <div className={cls}>{inner}</div>
   );
 }

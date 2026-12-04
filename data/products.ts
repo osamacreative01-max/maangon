@@ -86,17 +86,87 @@ const ASSIGN: Record<string, [category: string, group: string]> = {
 
 const ORDER = Object.keys(ASSIGN);
 
+/**
+ * Brand of each catalog product (data/brands.ts slugs). Products not listed
+ * have no brand page. Assigned from the brand printed on the product or its
+ * photo (e.g. the Safeguard shield on the PVC and SG gloves).
+ */
+const BRAND_OF: Record<string, string> = {
+  "sigma-stretch-film": "sigma",
+  "showa-atlas-451": "showa",
+  "showa-atlas-300-blue": "showa",
+  "showa-atlas-300-black": "showa",
+  "heng-rui-coated-gloves": "hengrui",
+  "sg-nitrile-gloves": "safeguard",
+  "sg-winter-gloves": "safeguard",
+  "heavy-pvc-gloves": "safeguard",
+  "emerald-3-mil-nitrile-gloves": "emerald",
+  "emerald-6-mil-nitrile-gloves": "emerald",
+  "emerald-4-mil-vinyl-gloves": "emerald",
+  "total-max-15-mil-high-risk-gloves": "emerald",
+  "shamrock-5-mil-exam-latex-gloves": "shamrock",
+  "sas-eyewear": "sas",
+  "jacata-work-boots": "jacata",
+  "jacata-steel-toe-boots": "jacata",
+  "golden-elephant-foam-gloves": "golden-elephant",
+};
+
+/** Clearer listing names where a variant's label alone reads oddly. */
+const LISTING_NAME: Record<string, string> = {
+  RW300: "3-Piece Rain Suit",
+  RC300: "2-Piece Raincoat",
+  "B061-CL": "Jacata Classic Work Boots",
+};
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * Client request: list each colour / model as its own product instead of one
+ * product with variations. Variants are grouped by photo — a variant with its
+ * own photo starts a new listing; variants without a photo (extra sizes or
+ * pack sizes) stay with the listing before them. Products whose variants all
+ * share one photo (sizes, packaging) stay a single listing.
+ */
+function toListings(p: Product): Product[] {
+  const groups: Variant[][] = [];
+  for (const v of p.variants) {
+    const last = groups[groups.length - 1];
+    const newLook = v.image && (!last || last.some((x) => x.image && x.image !== v.image));
+    if (!last || newLook) groups.push([v]);
+    else last.push(v);
+  }
+  if (groups.length < 2) return [p];
+  return groups.map((vs) => {
+    const first = vs[0];
+    const name = LISTING_NAME[first.sku] ?? `${p.name} – ${first.label || first.sku}`;
+    return { ...p, slug: `${p.slug}-${slugify(first.sku)}`, name, parentSlug: p.slug, variants: vs };
+  });
+}
+
 // Deduplicate by slug (last occurrence wins) so a SKU is never listed twice,
-// then assign each product to its brief category and sort by the table order.
-const bySlug = new Map<string, Product>();
+// assign each product to its brief category and brand, sort by the table
+// order, then split colour / model variants into their own listings.
+const byParent = new Map<string, Product>();
 for (const p of PRODUCTS) {
   const a = ASSIGN[p.slug];
   if (!a) throw new Error(`Product "${p.slug}" has no category in data/products.ts ASSIGN`);
-  bySlug.set(p.slug, { ...p, categorySlug: a[0], group: a[1] });
+  byParent.set(p.slug, { ...p, categorySlug: a[0], group: a[1], brand: BRAND_OF[p.slug] });
 }
-export const ALL_PRODUCTS: Product[] = Array.from(bySlug.values()).sort(
-  (x, y) => ORDER.indexOf(x.slug) - ORDER.indexOf(y.slug)
-);
+export const ALL_PRODUCTS: Product[] = Array.from(byParent.values())
+  .sort((x, y) => ORDER.indexOf(x.slug) - ORDER.indexOf(y.slug))
+  .flatMap(toListings);
+
+const bySlug = new Map<string, Product>(ALL_PRODUCTS.map((p) => [p.slug, p]));
+
+/** Old product URLs (before listings were split) → first listing. */
+export const LEGACY_PRODUCT_REDIRECTS: Record<string, string> = {};
+for (const p of ALL_PRODUCTS)
+  if (p.parentSlug && !(p.parentSlug in LEGACY_PRODUCT_REDIRECTS)) LEGACY_PRODUCT_REDIRECTS[p.parentSlug] = p.slug;
+
+/** Products of one brand, in catalog order. */
+export function productsByBrand(brandSlug: string): Product[] {
+  return ALL_PRODUCTS.filter((p) => p.brand === brandSlug);
+}
 
 /** Sub-groups of a category, in table order. */
 export function groupsOf(categorySlug: string): string[] {
@@ -109,8 +179,9 @@ export function groupsOf(categorySlug: string): string[] {
 // ---------------------------------------------------------------------------
 // Lookups
 // ---------------------------------------------------------------------------
+/** Looks up a listing; an old (pre-split) slug returns its first listing. */
 export function getProduct(slug: string): Product | undefined {
-  return bySlug.get(slug);
+  return bySlug.get(slug) ?? bySlug.get(LEGACY_PRODUCT_REDIRECTS[slug] ?? "");
 }
 
 export function productsByCategory(categorySlug: string): Product[] {
@@ -161,6 +232,7 @@ export function productImage(p: Product): string | undefined {
 export function productImages(p: Product): string[] {
   const seen = new Set<string>();
   for (const v of p.variants) if (v.image) seen.add(v.image);
+  for (const img of p.images ?? []) seen.add(img);
   return Array.from(seen);
 }
 

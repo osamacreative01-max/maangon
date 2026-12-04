@@ -352,6 +352,7 @@ export const DETAIL_PRODUCTS: Product[] = [
       "Heavy-duty packaging",
       "General-purpose use",
     ],
+    images: ["/products/stretch-film-rolls.webp"],
     variants: [
       { sku: "SG1880-4R", sizes: "18″ × 1500 ft × 0.80 mil", packaging: "4 rolls/box", image: "/products/stretch-film.webp" },
       { sku: "SG1890-4R", sizes: "18″ × 1500 ft × 0.90 mil", packaging: "4 rolls/box", image: "/products/stretch-film.webp" },

@@ -7,7 +7,7 @@ import ProductTabs from "@/components/ProductTabs";
 import VariantsTable from "@/components/VariantsTable";
 import ProductCard from "@/components/ProductCard";
 import { getCategory } from "@/data/categories";
-import { BRANDS } from "@/data/brands";
+import { getBrand } from "@/data/brands";
 import {
   ALL_PRODUCTS,
   adjacentProducts,
@@ -58,11 +58,7 @@ export default async function ProductPage({ params }: Params) {
     .filter((p) => p.slug !== product.slug)
     .slice(0, 4);
   const isGlove = product.categorySlug === "hand-protection";
-  const brandKey = (n: string) => n.toLowerCase().replace(/[^a-z]/g, "");
-  const brand = BRANDS.find((b) => {
-    const first = brandKey(b.name.split(" ")[0]);
-    return brandKey(product.name).includes(first) || (b.slug === "hengrui" && /heng ?rui/i.test(product.name)) || (b.slug === "safeguard" && /^SG /.test(product.name));
-  });
+  const brand = product.brand ? getBrand(product.brand) : undefined;
 
   // Product structured data (no prices anywhere — quote model).
   const productJsonLd = {
@@ -169,7 +165,10 @@ export default async function ProductPage({ params }: Params) {
 
               {brand && (
                 <p data-reveal="up-3" className="mt-4 text-sm text-zinc-600">
-                  Brand: <span className="font-semibold text-panel">{brand.name}</span>
+                  Brand:{" "}
+                  <Link href={`/brands/${brand.slug}`} className="link-draw font-semibold text-panel">
+                    {brand.name}
+                  </Link>
                 </p>
               )}
 

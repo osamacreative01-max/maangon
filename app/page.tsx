@@ -123,7 +123,7 @@ export default function Home() {
           <h2 data-reveal="up-2" className="mx-auto max-w-2xl text-center text-2xl leading-snug text-panel md:text-3xl">
             Building partnerships with quality brands across hand protection and workplace supplies
           </h2>
-          <div data-reveal-stagger="up" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-4">
+          <div data-reveal-stagger="up" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 md:grid-cols-5">
             {BRANDS.map((b) => (
               <BrandTile key={b.slug} brand={b} compact />
             ))}

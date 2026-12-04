@@ -30,4 +30,10 @@ export const BRANDS: Brand[] = [
   { slug: "shamrock", name: "Shamrock", line: "Latex exam gloves", logo: "/brands/shamrock.webp", logoSize: [300, 56], category: "hand-protection" },
   { slug: "jumuk", name: "Jumuk Supplies", line: "Industrial & general supplies", logo: "/brands/jumuk.webp", logoSize: [575, 169] },
   { slug: "sas", name: "SAS Safety Corp", line: "Safety eyewear", logo: "/brands/sas.svg", logoSize: [108.3, 65.8], category: "eye-protection" },
+  { slug: "jacata", name: "Jacata", line: "Work & safety boots", logo: "/brands/jacata.webp", logoSize: [360, 103], category: "safety-footwear" },
+  { slug: "golden-elephant", name: "Golden Elephant", line: "Foam-coated work gloves", logo: "/brands/golden-elephant.webp", logoSize: [279, 97], category: "hand-protection" },
 ];
+
+export function getBrand(slug: string): Brand | undefined {
+  return BRANDS.find((b) => b.slug === slug);
+}

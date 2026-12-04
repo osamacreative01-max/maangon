@@ -36,6 +36,7 @@ export const GRID_PRODUCTS: Product[] = [
       { sku: "CHGY240", label: "Grey / Blue", packaging: "240/case", image: "/products/p11-chgy240.webp" },
       { sku: "CHOR240", label: "Grey / Orange", packaging: "240/case", image: "/products/p11-chor240.webp" },
       { sku: "CHRD240", label: "White / Red", packaging: "240/case", image: "/products/p11-chrd240.webp" },
+      { sku: "CHBL240", label: "Blue / White", packaging: "240/case", image: "/products/p11-chbl240.webp" },
     ],
   },
   {
@@ -147,7 +148,7 @@ export const GRID_PRODUCTS: Product[] = [
     description: '17" tall waterproof slush boots for snow, slush and wet conditions.',
     features: ['17" tall', "Waterproof"],
     variants: [
-      { sku: "S-BOOT", label: "Clear / natural", sizes: "6–15", packaging: "6/case", image: "/products/p12-s-boot.webp" },
+      { sku: "S-BOOT", label: "Yellow", sizes: "6–15", packaging: "6/case", image: "/products/p12-s-boot.webp" },
       { sku: "B-BOOT", label: "Black", sizes: "6–15", packaging: "6/case", image: "/products/p12-b-boot.webp" },
     ],
   },
