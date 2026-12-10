@@ -3,6 +3,7 @@ import { Saira } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 import { siteConfig } from "@/data/site";
 
 // Saira — the same open-licence (SIL OFL) family the client's reference site
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
 
         <Footer />
+        <ChatWidget />
       </body>
     </html>
   );

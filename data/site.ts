@@ -82,7 +82,7 @@ export const siteConfig = {
   // Feature flags — flip to true only once the client confirms.
   features: {
     whatsapp: false, // TODO confirm WhatsApp number with client
-    chatWidget: false, // Phase 6 opt-in
+    chatWidget: true, // website assistant (components/ChatWidget, /api/chat)
   },
 
   social: {
