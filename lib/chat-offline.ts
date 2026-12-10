@@ -104,7 +104,7 @@ function isUrdu(q: string): boolean {
     q,
     "hai", "hain", "kya", "kia", "chahiye", "chahye", "chaiye", "mujhe", "muje", "aap", "ap", "apke", "apka", "batao", "bataen",
     "btao", "kitne", "kitna", "kahan", "kaise", "kese", "nahi", "nhi", "shukriya", "iska", "iski", "wala", "wali", "dastane", "joote",
-    "milega", "milenge", "mil", "wale", "ki", "ka", "ke", "salam", "aoa", "theek", "acha", "dikhao", "karen", "hy", "hn",
+    "milega", "milenge", "mil", "wale", "ki", "ka", "ke", "salam", "salaam", "slam", "asalam", "assalam", "alaikum", "aoa", "theek", "acha", "dikhao", "karen", "hy", "hn",
   );
 }
 
@@ -129,6 +129,71 @@ const productIndex = ALL_PRODUCTS.map((p) => ({
     .join(" ")
     .toLowerCase(),
 }));
+
+// ---------------------------------------------------------------------------
+// Spelling: visitors type "glovs", "nitril", "shwoa". Unknown words are
+// corrected to the closest word the catalog uses (1 typo for short words,
+// 2 for long ones; swapped letters count as one).
+// ---------------------------------------------------------------------------
+
+const GREETINGS = new Set(
+  "hi hii hiii hey hay hey hy hye hai hello helo hellow hallo hlo hola yo sup howdy greetings salam slam salaam assalam asalam aslam assalamualaikum asalamualaikum alaikum alaykum alekum walaikum o wa aoa".split(" "),
+);
+
+const VOCAB = new Map<string, number>();
+for (const text of [
+  ...productIndex.map((e) => e.text),
+  ...BRANDS.map((b) => `${b.name} ${b.slug} ${b.line ?? ""}`),
+  ...CATEGORIES.map((c) => `${c.name} ${c.tagline}`),
+  Object.values(SYNONYMS).join(" "),
+  Object.keys(SYNONYMS).join(" "),
+  // Everyday words (English and Roman Urdu) that must never be "corrected".
+  "kitne kitna kitni kahan kaise kese nahi shukriya shukria milega milenge theek acha accha haal jazakallah hafiz allah khuda thank thanks great perfect goodbye bye help need want price prices pricing quote order wholesale bulk buy khareed qeemat kimat number rabta office timing whatsapp ship deliver delivery stock available catalog catalogue download brochure certificate certification about company what where when which with have your",
+  Array.from(INTENT_WORDS).join(" "),
+  Array.from(GREETINGS).join(" "),
+  "price quote contact phone email address catalog shipping delivery brand brands thanks hello",
+]) {
+  for (const w of tokens(text)) if (w.length >= 3 && !/^\d+$/.test(w)) VOCAB.set(w, (VOCAB.get(w) ?? 0) + 1);
+}
+
+/** Edit distance with swapped neighbours counted as one edit. */
+function distance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+function spell(w: string): string {
+  if (w.length < 4 || /\d/.test(w) || VOCAB.has(w) || (w.endsWith("s") && VOCAB.has(w.slice(0, -1)))) return w;
+  const max = w.length >= 7 ? 2 : 1;
+  let best = w;
+  let bestD = max + 1;
+  let bestN = 0;
+  for (const [v, n] of VOCAB) {
+    const dd = distance(w, v, max);
+    if (dd < bestD || (dd === bestD && n > bestN)) {
+      best = v;
+      bestD = dd;
+      bestN = n;
+    }
+  }
+  return bestD <= max ? best : w;
+}
+
+function isGreeting(q: string): boolean {
+  const t = tokens(q);
+  if (!t.length || t.length > 4) return false;
+  if (/^good (morning|afternoon|evening)/.test(q) || /^(how are you|kaise ho|kese ho|kya haal|kia haal)/.test(q)) return true;
+  return GREETINGS.has(t[0]) || distance(t[0], "hello", 1) <= 1 || distance(t[0], "salam", 1) <= 1;
+}
 
 function searchProducts(qWords: string[], pool = productIndex) {
   const all = pool.map((e) => {
@@ -312,14 +377,16 @@ export function answerOffline(input: Turn[] | string): string {
   const lastList =
     [...turns].reverse().filter((t) => t.role === "assistant").map((t) => productsInText(t.content)).find((l) => l.length > 1) ?? context;
 
-  const q = question.toLowerCase().trim();
-  const ur = isUrdu(q);
+  const raw = question.toLowerCase().trim();
+  const ur = isUrdu(raw);
+  // Correct typos once; every check below reads the corrected text.
+  const q = tokens(raw).map((w) => (STOP.has(w) ? w : spell(w))).join(" ") + (raw.match(/[?]$/) ? "?" : "");
   const qWords = words(q);
-  const searchWords = qWords.filter((w) => !INTENT_WORDS.has(w) && !/^\d{1,2}$/.test(w));
+  const searchWords = qWords.filter((w) => !INTENT_WORDS.has(w) && !GREETINGS.has(w) && !/^\d{1,2}$/.test(w));
   const intent = intentOf(q);
 
   // Small talk.
-  if (/^(hi|hello|hey|salam|assalam|aoa|good (morning|afternoon|evening))\b/.test(q) && searchWords.length <= 2) {
+  if (isGreeting(raw) && searchWords.filter((w) => !GREETINGS.has(w)).length <= 1) {
     return ur
       ? `Assalam o Alaikum! Main ${siteConfig.company} ka assistant hoon. Gloves, PPE, brands, item numbers ya quote ke baare mein poochhen.`
       : `Hello! I can help you find gloves, PPE and supplies from ${siteConfig.company}, or tell you how to get a quote. What are you looking for?`;
@@ -425,6 +492,13 @@ export function answerOffline(input: Turn[] | string): string {
     return ur
       ? `[${category.name}](/category/${category.slug}) dekhen: ${category.tagline.toLowerCase()}.`
       : `Take a look at [${category.name}](/category/${category.slug}): ${category.tagline.toLowerCase()}.`;
+  }
+
+  // A word or two we can't place: treat it like an opener, not an error.
+  if (tokens(raw).length <= 2) {
+    return ur
+      ? `Main ${siteConfig.company} ka assistant hoon. Aap kya dhoondh rahe hain? Maslan "nitrile gloves", "safety joote", "SHOWA" ya "quote kaise milega".`
+      : `I'm the ${siteConfig.company} assistant. What are you looking for? Try "nitrile gloves", "steel toe boots", "SHOWA" or "how do I get a quote".`;
   }
 
   return ur
