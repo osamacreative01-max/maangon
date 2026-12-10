@@ -86,9 +86,10 @@ export async function POST(req: Request) {
   const messages = parseMessages(body);
   if (!messages) return textResponse("Sorry, I couldn't read that message.", "offline", 400);
 
-  const question = messages[messages.length - 1].content as string;
+  const turns = messages.map((m) => ({ role: m.role as "user" | "assistant", content: m.content as string }));
+  const offline = () => answerOffline(turns);
   if (!process.env.ANTHROPIC_API_KEY) {
-    return textResponse(answerOffline(question), "offline");
+    return textResponse(offline(), "offline");
   }
 
   const client = new Anthropic();
@@ -106,7 +107,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[chat] could not start Claude request", err);
-    return textResponse(answerOffline(question), "offline");
+    return textResponse(offline(), "offline");
   }
 
   const encoder = new TextEncoder();
@@ -122,7 +123,7 @@ export async function POST(req: Request) {
         }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal" && !sent) {
-          controller.enqueue(encoder.encode(answerOffline(question)));
+          controller.enqueue(encoder.encode(offline()));
         }
       } catch (err) {
         if (err instanceof Anthropic.AuthenticationError) {
@@ -135,7 +136,7 @@ export async function POST(req: Request) {
           console.error("[chat] stream failed", err);
         }
         // Fall back to the built-in answer so the visitor still gets a reply.
-        if (!sent) controller.enqueue(encoder.encode(answerOffline(question)));
+        if (!sent) controller.enqueue(encoder.encode(offline()));
       } finally {
         controller.close();
       }
