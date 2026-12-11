@@ -1,13 +1,27 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const NAME = siteConfig.assistantName;
+
+/** Max's picture: the moon-and-fist mark from the Moongoon logo. */
+function Avatar({ size, className = "" }: { size: number; className?: string }) {
+  return (
+    <Image
+      src="/max-avatar.webp"
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 rounded-full bg-white object-cover ${className}`}
+    />
+  );
+}
 
 const GREETING: Msg = {
   role: "assistant",
@@ -204,8 +218,8 @@ export default function ChatWidget() {
         >
           <div className="flex items-center justify-between gap-3 bg-panel px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
             <div className="flex items-center gap-3">
-              <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-brand text-panel">
-                <MessageCircle size={18} />
+              <span className="relative shrink-0">
+                <Avatar size={40} className="size-10 ring-2 ring-brand" />
                 <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-panel bg-emerald-400" aria-hidden />
               </span>
               <div>
@@ -306,7 +320,7 @@ export default function ChatWidget() {
       {welcome && !open && (
         <div
           role="status"
-          className="fixed bottom-[5.5rem] right-4 z-40 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-md border border-zinc-200 bg-white p-4 pr-9 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)] transition duration-500 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none sm:right-6"
+          className="fixed bottom-[6.25rem] right-4 z-40 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-md border border-zinc-200 bg-white p-4 pr-9 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)] transition duration-500 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none sm:right-6"
         >
           <button
             type="button"
@@ -317,7 +331,10 @@ export default function ChatWidget() {
             <X size={15} />
           </button>
           <button type="button" onClick={() => setOpen(true)} className="block text-left">
-            <span className="block text-[15px] font-semibold text-panel">Hi there! I&apos;m {NAME} 👋</span>
+            <span className="flex items-center gap-2.5">
+              <Avatar size={36} className="size-9 ring-2 ring-brand" />
+              <span className="text-[15px] font-semibold text-panel">Hi there! I&apos;m {NAME} 👋</span>
+            </span>
             <span className="mt-1 block text-sm leading-relaxed text-zinc-600">
               Welcome to Moongoon Corp. Looking for gloves, PPE or a quote? Ask me anything.
             </span>
@@ -329,13 +346,16 @@ export default function ChatWidget() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`fixed bottom-5 right-4 z-40 size-14 ${open ? "hidden sm:grid" : "grid"} place-items-center rounded-full bg-brand text-panel shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-105 sm:right-6`}
+        className={`fixed bottom-5 right-4 z-40 size-16 ${open ? "hidden bg-panel text-white sm:grid" : "grid bg-white"} place-items-center rounded-full shadow-[0_12px_30px_-8px_rgba(0,0,0,0.55)] ring-[3px] ring-brand transition-transform duration-300 hover:scale-105 sm:right-6`}
         aria-label={open ? "Close chat" : `Chat with ${NAME}`}
         aria-expanded={open}
       >
-        {open ? <X size={24} /> : <MessageCircle size={26} />}
-        {welcome && !open && (
-          <span className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-white bg-red-500" aria-hidden />
+        {open ? <X size={24} /> : <Avatar size={64} className="size-full" />}
+        {!open && (
+          <span
+            className={`absolute right-0 top-0 size-4 rounded-full border-2 border-white ${welcome ? "bg-red-500" : "bg-emerald-400"}`}
+            aria-hidden
+          />
         )}
       </button>
     </>
