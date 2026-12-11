@@ -23,7 +23,10 @@ import type { Turn } from "@/lib/chat-offline";
  */
 
 const CLAUDE_MODEL = "claude-opus-5-5";
-const TIMEOUT_MS = 25_000; // per free-service request, including the reply
+// A free service that hasn't started answering within this time (busy or
+// overloaded) is skipped for the next one, so visitors aren't kept waiting.
+const START_TIMEOUT_MS = 9_000;
+const TOTAL_TIMEOUT_MS = 30_000; // per request, including the whole reply
 const MAX_TURNS = 12; // most recent messages kept per request
 const MAX_CHARS = 1000; // per visitor message
 
@@ -166,6 +169,9 @@ function freeProviders(): Provider[] {
 
 /** Starts a streamed reply; null if the service refuses (quota, bad key, down). */
 async function openAiCompatible(p: Provider, turns: Turn[]): Promise<Response | null> {
+  const abort = new AbortController();
+  const startTimer = setTimeout(() => abort.abort(new Error("no answer in time")), START_TIMEOUT_MS);
+  setTimeout(() => abort.abort(new Error("reply took too long")), TOTAL_TIMEOUT_MS);
   try {
     const res = await fetch(p.url, {
       method: "POST",
@@ -177,12 +183,13 @@ async function openAiCompatible(p: Provider, turns: Turn[]): Promise<Response | 
         max_tokens: 700,
         messages: [{ role: "system", content: p.compact ? compactSystemPrompt(turns) : SYSTEM_PROMPT }, ...turns],
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: abort.signal,
     });
+    clearTimeout(startTimer);
     if (res.ok && res.body) return res;
     console.error(`[chat] ${p.name} (${p.model}) returned ${res.status}`, (await res.text()).slice(0, 300));
   } catch (err) {
-    console.error(`[chat] ${p.name} (${p.model}) unreachable`, err);
+    console.error(`[chat] ${p.name} (${p.model}) unreachable or too slow`, err);
   }
   return null;
 }

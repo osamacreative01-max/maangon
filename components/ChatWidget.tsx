@@ -87,6 +87,8 @@ function Rich({ text }: { text: string }) {
   return <div className="space-y-1.5">{blocks.map((b, i) => <Fragment key={i}>{b}</Fragment>)}</div>;
 }
 
+const isPhone = () => window.matchMedia("(max-width: 639px)").matches;
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
@@ -110,7 +112,17 @@ export default function ChatWidget() {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open]);
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    // On phones the chat fills the screen: hold the page still behind it, and
+    // don't pop the keyboard up until the visitor taps the box.
+    if (isPhone()) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+    inputRef.current?.focus();
   }, [open]);
 
   async function send(text: string) {
@@ -160,31 +172,45 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Moongoon assistant"
-          className="fixed bottom-24 right-4 z-40 flex h-[min(600px,calc(100dvh-8rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:right-6"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-24 sm:right-6 sm:z-40 sm:h-[min(600px,calc(100dvh-8rem))] sm:w-[380px] sm:rounded-2xl sm:border sm:border-zinc-200 sm:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]"
         >
-          <div className="flex items-center justify-between gap-3 bg-panel px-4 py-3 text-white">
-            <div>
+          <div className="flex items-center justify-between gap-3 bg-panel px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-panel sm:hidden">
+                <MessageCircle size={18} />
+              </span>
+              <div>
               <p className="text-base font-semibold leading-tight">Moongoon Assistant</p>
               <p className="text-xs text-zinc-300">Products, brands &amp; quotes</p>
+              </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="grid size-9 place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="grid size-10 place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Close chat"
             >
               <X size={18} />
             </button>
           </div>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#f6f4ef] px-3 py-4" aria-live="polite">
+          <div
+            ref={listRef}
+            className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#f6f4ef] px-3 py-4"
+            aria-live="polite"
+            onClick={(e) => {
+              // On phones a tapped link opens the page; close the chat so it shows.
+              if ((e.target as HTMLElement).closest("a") && isPhone()) setOpen(false);
+            }}
+          >
             {messages.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3.5 py-2.5 text-sm leading-relaxed text-panel"
-                      : "max-w-[90%] rounded-2xl rounded-bl-md border border-zinc-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-zinc-700"
+                      ? "max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3.5 py-2.5 text-[15px] leading-relaxed text-panel sm:text-sm"
+                      : "max-w-[90%] rounded-2xl rounded-bl-md border border-zinc-200 bg-white px-3.5 py-2.5 text-[15px] leading-relaxed text-zinc-700 sm:text-sm"
                   }
                 >
                   {m.content ? (
@@ -206,7 +232,7 @@ export default function ChatWidget() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-left text-xs font-medium text-zinc-700 transition-colors hover:border-brand hover:bg-[#fff6e3]"
+                    className="rounded-full border border-zinc-300 bg-white px-3 py-2 text-left text-[13px] font-medium sm:py-1.5 sm:text-xs text-zinc-700 transition-colors hover:border-brand hover:bg-[#fff6e3]"
                   >
                     {s}
                   </button>
@@ -220,7 +246,7 @@ export default function ChatWidget() {
               e.preventDefault();
               send(input);
             }}
-            className="flex items-end gap-2 border-t border-zinc-200 bg-white p-3"
+            className="flex items-end gap-2 border-t border-zinc-200 bg-white px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <textarea
               ref={inputRef}
@@ -236,7 +262,7 @@ export default function ChatWidget() {
               maxLength={1000}
               placeholder="Type your question…"
               aria-label="Your question"
-              className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-zinc-300 px-3 py-2.5 text-sm text-panel outline-none transition-colors focus:border-brand"
+              className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-zinc-300 px-3 py-2.5 text-base text-panel outline-none sm:text-sm transition-colors focus:border-brand"
             />
             <button
               type="submit"
@@ -253,7 +279,7 @@ export default function ChatWidget() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-5 right-4 z-40 grid size-14 place-items-center rounded-full bg-brand text-panel shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-105 sm:right-6"
+        className={`fixed bottom-5 right-4 z-40 size-14 ${open ? "hidden sm:grid" : "grid"} place-items-center rounded-full bg-brand text-panel shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-105 sm:right-6`}
         aria-label={open ? "Close chat" : "Chat with us"}
         aria-expanded={open}
       >
