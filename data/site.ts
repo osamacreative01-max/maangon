@@ -12,6 +12,8 @@ export const siteConfig = {
   company: "Moongoon Corp.",
   shortName: "Moongoon",
   tagline: "Industrial Hand Protection, PPE & Industrial Supplies",
+  // The website chat assistant's name (components/ChatWidget, lib/chat-knowledge).
+  assistantName: "Max",
   description:
     "Moongoon Corp. imports and distributes industrial safety work gloves, personal protective equipment, packaging supplies and general industrial supplies for business customers.",
 

@@ -3,13 +3,16 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { MessageCircle, Send, X } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 type Msg = { role: "user" | "assistant"; content: string };
+
+const NAME = siteConfig.assistantName;
 
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the Moongoon assistant. Ask me about our gloves, PPE, brands, item numbers or how to get a quote.",
+    `Hi! I'm ${NAME}, the Moongoon assistant. Ask me about our gloves, PPE, brands, item numbers or how to get a quote.`,
 };
 
 const SUGGESTIONS = [
@@ -20,6 +23,8 @@ const SUGGESTIONS = [
 ];
 
 const STORE_KEY = "moongoon-chat";
+const WELCOMED_KEY = "moongoon-chat-welcomed";
+const WELCOME_DELAY_MS = 3500;
 
 /** Renders the assistant's simple markdown: [links](/path), **bold**, "- " lists. */
 function inline(text: string, key: string): ReactNode[] {
@@ -94,8 +99,30 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [welcome, setWelcome] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Welcome a new visitor: a few seconds after they arrive, Max says hello
+  // above the chat button (once per visit, and not if they already chatted).
+  useEffect(() => {
+    let seen = true;
+    try {
+      seen = !!sessionStorage.getItem(WELCOMED_KEY) || (sessionStorage.getItem(STORE_KEY) ?? "").includes('"role":"user"');
+    } catch {}
+    if (seen) return;
+    const t = setTimeout(() => {
+      setWelcome(true);
+      try {
+        sessionStorage.setItem(WELCOMED_KEY, "1");
+      } catch {}
+    }, WELCOME_DELAY_MS);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the welcome goes once the chat is opened
+    if (open) setWelcome(false);
+  }, [open]);
 
   // Keep the conversation while the visitor moves between pages.
   useEffect(() => {
@@ -171,18 +198,19 @@ export default function ChatWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="Moongoon assistant"
+          aria-label={`${NAME}, Moongoon assistant`}
           aria-modal="true"
           className="fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-24 sm:right-6 sm:z-40 sm:h-[min(600px,calc(100dvh-8rem))] sm:w-[380px] sm:rounded-2xl sm:border sm:border-zinc-200 sm:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]"
         >
           <div className="flex items-center justify-between gap-3 bg-panel px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
             <div className="flex items-center gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-panel sm:hidden">
+              <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-brand text-panel">
                 <MessageCircle size={18} />
+                <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-panel bg-emerald-400" aria-hidden />
               </span>
               <div>
-              <p className="text-base font-semibold leading-tight">Moongoon Assistant</p>
-              <p className="text-xs text-zinc-300">Products, brands &amp; quotes</p>
+                <p className="text-base font-semibold leading-tight">{NAME}</p>
+                <p className="text-xs text-zinc-300">Moongoon assistant · Online</p>
               </div>
             </div>
             <button
@@ -275,15 +303,40 @@ export default function ChatWidget() {
           </form>
         </div>
       )}
+      {welcome && !open && (
+        <div
+          role="status"
+          className="fixed bottom-[5.5rem] right-4 z-40 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-md border border-zinc-200 bg-white p-4 pr-9 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)] transition duration-500 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none sm:right-6"
+        >
+          <button
+            type="button"
+            onClick={() => setWelcome(false)}
+            className="absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+            aria-label="Dismiss"
+          >
+            <X size={15} />
+          </button>
+          <button type="button" onClick={() => setOpen(true)} className="block text-left">
+            <span className="block text-[15px] font-semibold text-panel">Hi there! I&apos;m {NAME} 👋</span>
+            <span className="mt-1 block text-sm leading-relaxed text-zinc-600">
+              Welcome to Moongoon Corp. Looking for gloves, PPE or a quote? Ask me anything.
+            </span>
+            <span className="mt-2.5 inline-block text-sm font-semibold text-brand-dark">Chat with {NAME} →</span>
+          </button>
+        </div>
+      )}
 
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={`fixed bottom-5 right-4 z-40 size-14 ${open ? "hidden sm:grid" : "grid"} place-items-center rounded-full bg-brand text-panel shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-105 sm:right-6`}
-        aria-label={open ? "Close chat" : "Chat with us"}
+        aria-label={open ? "Close chat" : `Chat with ${NAME}`}
         aria-expanded={open}
       >
         {open ? <X size={24} /> : <MessageCircle size={26} />}
+        {welcome && !open && (
+          <span className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-white bg-red-500" aria-hidden />
+        )}
       </button>
     </>
   );

@@ -421,8 +421,8 @@ export function answerOffline(input: Turn[] | string): string {
   // Small talk.
   if (isGreeting(raw) && searchWords.filter((w) => !GREETINGS.has(w)).length <= 1) {
     return ur
-      ? `Assalam o Alaikum! Main ${siteConfig.company} ka assistant hoon. Gloves, PPE, brands, item numbers ya quote ke baare mein poochhen.`
-      : `Hello! I can help you find gloves, PPE and supplies from ${siteConfig.company}, or tell you how to get a quote. What are you looking for?`;
+      ? `Assalam o Alaikum! Main ${siteConfig.assistantName} hoon, ${siteConfig.company} ka assistant. Gloves, PPE, brands, item numbers ya quote ke baare mein poochhen.`
+      : `Hello! I'm ${siteConfig.assistantName}. I can help you find gloves, PPE and supplies from ${siteConfig.company}, or tell you how to get a quote. What are you looking for?`;
   }
   if (hasWord(q, "thanks", "thank", "thx", "shukriya", "shukria", "jazakallah", "great", "perfect") && searchWords.length <= 3) {
     return ur ? `Khushi hui! Aur kuch chahiye to poochhen, ya call karen **${siteConfig.phone}**.` : `You're welcome! Anything else I can help with? You can also call us at **${siteConfig.phone}**.`;
@@ -530,8 +530,8 @@ export function answerOffline(input: Turn[] | string): string {
   // A word or two we can't place: treat it like an opener, not an error.
   if (tokens(raw).length <= 2) {
     return ur
-      ? `Main ${siteConfig.company} ka assistant hoon. Aap kya dhoondh rahe hain? Maslan "nitrile gloves", "safety joote", "SHOWA" ya "quote kaise milega".`
-      : `I'm the ${siteConfig.company} assistant. What are you looking for? Try "nitrile gloves", "steel toe boots", "SHOWA" or "how do I get a quote".`;
+      ? `Main ${siteConfig.assistantName} hoon, ${siteConfig.company} ka assistant. Aap kya dhoondh rahe hain? Maslan "nitrile gloves", "safety joote", "SHOWA" ya "quote kaise milega".`
+      : `I'm ${siteConfig.assistantName}, the ${siteConfig.company} assistant. What are you looking for? Try "nitrile gloves", "steel toe boots", "SHOWA" or "how do I get a quote".`;
   }
 
   return ur
