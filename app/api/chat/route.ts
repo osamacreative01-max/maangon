@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { SYSTEM_PROMPT, answerOffline } from "@/lib/chat-knowledge";
+import { SYSTEM_PROMPT, answerOffline, compactSystemPrompt } from "@/lib/chat-knowledge";
+import type { Turn } from "@/lib/chat-offline";
 
 /**
  * POST /api/chat — the website assistant.
@@ -7,14 +8,22 @@ import { SYSTEM_PROMPT, answerOffline } from "@/lib/chat-knowledge";
  * Body: { messages: { role: "user" | "assistant"; content: string }[] }
  * Reply: plain text, streamed as it is written.
  *
- * With ANTHROPIC_API_KEY set (Vercel → Project → Settings → Environment
- * Variables), answers come from Claude using the whole catalog as its
- * reference (lib/chat-knowledge.ts). Without a key, or if the API fails, the
- * built-in search answers instead so the chat always responds.
- * The `x-chat-mode` response header says which one answered ("ai"/"offline").
+ * Answers come from the first AI service with a key set in the environment
+ * (Vercel → Project → Settings → Environment Variables), tried in this order:
+ *   ANTHROPIC_API_KEY   Claude (paid)
+ *   GEMINI_API_KEY      Google Gemini, free tier (aistudio.google.com/apikey)
+ *   GROQ_API_KEY        Groq, free tier (console.groq.com/keys)
+ *   OPENROUTER_API_KEY  OpenRouter free models (openrouter.ai/keys)
+ * The model can be changed with GEMINI_MODEL / GROQ_MODEL / OPENROUTER_MODEL.
+ * If a service is out of free quota or down, the next one is tried; with no
+ * key or no service answering, the built-in search answers (lib/chat-offline)
+ * so the chat always responds. The reference is built from /data
+ * (lib/chat-knowledge.ts). The `x-chat-mode` response header says who
+ * answered: "claude", "gemini", "groq", "openrouter" or "offline".
  */
 
-const MODEL = "claude-opus-5-5";
+const CLAUDE_MODEL = "claude-opus-5-5";
+const TIMEOUT_MS = 25_000; // per free-service request, including the reply
 const MAX_TURNS = 12; // most recent messages kept per request
 const MAX_CHARS = 1000; // per visitor message
 
@@ -61,7 +70,7 @@ function parseMessages(body: unknown): Anthropic.MessageParam[] | null {
   return list;
 }
 
-function textResponse(text: string, mode: "ai" | "offline", status = 200) {
+function textResponse(text: string, mode: string, status = 200) {
   return new Response(text, {
     status,
     headers: { "content-type": "text/plain; charset=utf-8", "x-chat-mode": mode, "cache-control": "no-store" },
@@ -86,17 +95,150 @@ export async function POST(req: Request) {
   const messages = parseMessages(body);
   if (!messages) return textResponse("Sorry, I couldn't read that message.", "offline", 400);
 
-  const turns = messages.map((m) => ({ role: m.role as "user" | "assistant", content: m.content as string }));
+  const turns: Turn[] = messages.map((m) => ({ role: m.role as Turn["role"], content: m.content as string }));
   const offline = () => answerOffline(turns);
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return textResponse(offline(), "offline");
+
+  if (process.env.ANTHROPIC_API_KEY) {
+    const stream = claudeStream(messages, offline);
+    if (stream) return streamResponse(stream, "claude");
   }
 
+  for (const provider of freeProviders()) {
+    const res = await openAiCompatible(provider, turns);
+    if (res) return streamResponse(sseText(res, provider.name, offline), provider.name);
+  }
+
+  return textResponse(offline(), "offline");
+}
+
+function streamResponse(body: ReadableStream<Uint8Array>, mode: string) {
+  return new Response(body, {
+    headers: { "content-type": "text/plain; charset=utf-8", "x-chat-mode": mode, "cache-control": "no-store" },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Free services (OpenAI-compatible chat APIs)
+// ---------------------------------------------------------------------------
+
+type Provider = { name: string; url: string; key: string; model: string; compact: boolean };
+
+function freeProviders(): Provider[] {
+  const env = process.env;
+  const list: Provider[] = [];
+  if (env.GEMINI_API_KEY) {
+    const url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+    // Gemini's free tier has a large context, so it gets the whole catalog.
+    list.push({ name: "gemini", url, key: env.GEMINI_API_KEY, model: env.GEMINI_MODEL || "gemini-flash-latest", compact: false });
+    // Flash-Lite has its own, larger free quota: used when Flash runs out.
+    list.push({ name: "gemini", url, key: env.GEMINI_API_KEY, model: "gemini-flash-lite-latest", compact: false });
+  }
+  if (env.GROQ_API_KEY) {
+    list.push({
+      name: "groq",
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      key: env.GROQ_API_KEY,
+      model: env.GROQ_MODEL || "llama-3.3-70b-versatile",
+      compact: true, // free tier allows only a few thousand tokens a minute
+    });
+  }
+  if (env.OPENROUTER_API_KEY) {
+    list.push({
+      name: "openrouter",
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      key: env.OPENROUTER_API_KEY,
+      model: env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free",
+      compact: true,
+    });
+  }
+  if (env.AI_API_KEY && env.AI_BASE_URL && env.AI_MODEL) {
+    // Any other OpenAI-compatible service (Cerebras, Mistral, Together, ...).
+    list.push({
+      name: "custom",
+      url: `${env.AI_BASE_URL.replace(/\/+$/, "")}/chat/completions`,
+      key: env.AI_API_KEY,
+      model: env.AI_MODEL,
+      compact: env.AI_COMPACT !== "false",
+    });
+  }
+  return list;
+}
+
+/** Starts a streamed reply; null if the service refuses (quota, bad key, down). */
+async function openAiCompatible(p: Provider, turns: Turn[]): Promise<Response | null> {
+  try {
+    const res = await fetch(p.url, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` },
+      body: JSON.stringify({
+        model: p.model,
+        stream: true,
+        temperature: 0.4,
+        max_tokens: 700,
+        messages: [{ role: "system", content: p.compact ? compactSystemPrompt(turns) : SYSTEM_PROMPT }, ...turns],
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (res.ok && res.body) return res;
+    console.error(`[chat] ${p.name} (${p.model}) returned ${res.status}`, (await res.text()).slice(0, 300));
+  } catch (err) {
+    console.error(`[chat] ${p.name} (${p.model}) unreachable`, err);
+  }
+  return null;
+}
+
+/** Turns a server-sent-events chat stream into plain text. */
+function sseText(res: Response, name: string, offline: () => string): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let sent = false;
+      let buffer = "";
+      try {
+        const reader = res.body!.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() ?? "";
+          for (const line of lines) {
+            const data = line.trim();
+            if (!data.startsWith("data:")) continue;
+            const json = data.slice(5).trim();
+            if (!json || json === "[DONE]") continue;
+            try {
+              const text = JSON.parse(json)?.choices?.[0]?.delta?.content;
+              if (typeof text === "string" && text) {
+                sent = true;
+                controller.enqueue(encoder.encode(text));
+              }
+            } catch {
+              // ignore keep-alive or partial lines
+            }
+          }
+        }
+      } catch (err) {
+        console.error(`[chat] ${name} stream failed`, err);
+      }
+      // Nothing came through: give the built-in answer so the visitor still gets a reply.
+      if (!sent) controller.enqueue(encoder.encode(offline()));
+      controller.close();
+    },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Claude (paid, when ANTHROPIC_API_KEY is set)
+// ---------------------------------------------------------------------------
+
+function claudeStream(messages: Anthropic.MessageParam[], offline: () => string): ReadableStream<Uint8Array> | null {
   const client = new Anthropic();
   let stream;
   try {
     stream = client.beta.messages.stream({
-      model: MODEL,
+      model: CLAUDE_MODEL,
       max_tokens: 2048,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
@@ -107,11 +249,11 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[chat] could not start Claude request", err);
-    return textResponse(offline(), "offline");
+    return null;
   }
 
   const encoder = new TextEncoder();
-  const body$ = new ReadableStream<Uint8Array>({
+  return new ReadableStream<Uint8Array>({
     async start(controller) {
       let sent = false;
       try {
@@ -141,9 +283,5 @@ export async function POST(req: Request) {
         controller.close();
       }
     },
-  });
-
-  return new Response(body$, {
-    headers: { "content-type": "text/plain; charset=utf-8", "x-chat-mode": "ai", "cache-control": "no-store" },
   });
 }

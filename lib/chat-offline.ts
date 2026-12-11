@@ -1,6 +1,6 @@
 /**
- * The assistant's built-in answers, used when no Anthropic API key is set or
- * the API fails. A small rule-based engine over the catalog data:
+ * The assistant's built-in answers, used when no AI key is set or the AI
+ * services fail. A small rule-based engine over the catalog data:
  * - remembers the products it just showed, so follow-ups work ("what sizes?",
  *   "tell me about the first one", "iska packing kya hai?")
  * - gives full product details when one product is meant
@@ -216,6 +216,39 @@ function searchProducts(qWords: string[], pool = productIndex) {
   if (!scored.length) return [];
   const top = scored[0].score;
   return scored.filter((x) => x.score >= Math.max(2, top - 1)).map((x) => x.p);
+}
+
+/**
+ * The products most related to a conversation, best first: those the
+ * assistant linked in its last reply, then those matching the visitor's
+ * recent words (typos corrected). Used to give small AI models only the part
+ * of the catalog a question is about.
+ */
+export function relevantProducts(turns: Turn[], limit = 12): Product[] {
+  const lastBot = [...turns].reverse().find((t) => t.role === "assistant");
+  const out = lastBot ? productsInText(lastBot.content).slice(0, 6) : [];
+  const recent = turns.filter((t) => t.role === "user").slice(-3);
+  const qWords = recent.flatMap((t, i) =>
+    words(t.content.toLowerCase())
+      .map(spell)
+      .map((w) => SYNONYMS[w] ?? w)
+      .filter((w) => w.length >= 3 && !INTENT_WORDS.has(w) && !GREETINGS.has(w))
+      // The newest message counts most.
+      .map((w) => ({ w, weight: i === recent.length - 1 ? 2 : 1 })),
+  );
+  if (qWords.length) {
+    productIndex
+      .map((e) => ({
+        p: e.p,
+        score: qWords.reduce((s, { w, weight }) => s + (hit(e.name, w) ? 3 : hit(e.text, w) ? 1 : 0) * weight, 0),
+      }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .forEach((x) => {
+        if (out.length < limit && !out.includes(x.p)) out.push(x.p);
+      });
+  }
+  return out;
 }
 
 /** Products the assistant linked in its last reply, in order. */
